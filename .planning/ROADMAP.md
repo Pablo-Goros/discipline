@@ -12,11 +12,11 @@ Discipline reaches its MVP through five delivery boundaries: establish public Go
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Account Foundation, Data Contracts, and Persistent Deployment** - Establish public Google accounts, isolated data, and responsive persistent storage.
-- [ ] **Phase 2: Habit Tracking** - Deliver scheduled habits, completion/undo, and durable dated history.
-- [ ] **Phase 3: Task Lifecycle and Backburner** - Deliver capture, scheduling, completion, deletion, and overdue task workflows.
-- [ ] **Phase 4: Dated Daily Planning and Today** - Deliver constrained Must/Should plans and a unified daily view.
-- [ ] **Phase 5: Cross-Device Reliability and Release Validation** - Make the full daily workflow trustworthy, accessible, and reliable on PC and phone.
+- [ ] **Phase 1: Account Foundation, Data Contracts, and Persistent Deployment** - Implementation complete; awaiting live Google OAuth acceptance with deployment credentials.
+- [ ] **Phase 2: Habit Tracking** - Implementation complete; awaiting deployment-database and live-account acceptance.
+- [ ] **Phase 3: Task Lifecycle and Backburner** - Implementation complete; awaiting deployment-database and live-account acceptance.
+- [ ] **Phase 4: Dated Daily Planning and Today** - Implementation complete; awaiting deployment-database and live-account acceptance.
+- [ ] **Phase 5: Cross-Device Reliability and Release Validation** - Implementation complete; awaiting live two-device release acceptance.
 
 ## Phase Details
 
@@ -95,8 +95,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation, Data Contracts, and Safe Deployment | 0/TBD | Not started | - |
-| 2. Habit Tracking | 0/TBD | Not started | - |
-| 3. Task Lifecycle and Backburner | 0/TBD | Not started | - |
-| 4. Dated Daily Planning and Today | 0/TBD | Not started | - |
-| 5. Cross-Device Reliability and Release Validation | 0/TBD | Not started | - |
+| 1. Foundation, Data Contracts, and Safe Deployment | 4/4 | In verification | - |
+| 2. Habit Tracking | 1/1 | In verification | - |
+| 3. Task Lifecycle and Backburner | 1/1 | In verification | - |
+| 4. Dated Daily Planning and Today | 1/1 | In verification | - |
+| 5. Cross-Device Reliability and Release Validation | 1/1 | In verification | - |

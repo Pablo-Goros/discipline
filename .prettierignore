@@ -1,0 +1,9 @@
+.planning/
+.next/
+AGENTS.md
+coverage/
+node_modules/
+playwright-report/
+pnpm-lock.yaml
+src/generated/
+test-results/

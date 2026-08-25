@@ -1,0 +1,20 @@
+# Dependencies and build outputs
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+
+# Local environment and database state
+.env
+.env.local
+.env.*.local
+!.env.example
+postgres-data/
+
+# Tooling
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
