@@ -21,7 +21,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Phase Details
 
 ### Phase 1: Account Foundation, Data Contracts, and Persistent Deployment
-**Goal**: Users can create accounts with Google, access isolated data from PC or phone, and retain that data through application restarts on self-owned PostgreSQL.
+**Goal**: Users can create accounts with Google, access isolated data from PC or phone, and retain that data in Supabase-managed PostgreSQL independently of application restarts.
 **Mode:** mvp
 **Depends on**: Nothing (first phase)
 **Requirements**: AUTH-01, AUTH-02, AUTH-03, AUTH-04, AUTH-05, SYNC-01, SYNC-04
@@ -30,7 +30,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. First-time users must confirm their detected IANA timezone before reaching the responsive signed-in home.
   3. Sessions last up to 30 days; sign-out revokes access, and one account cannot access another account's data.
   4. Account settings show Google identity and timezone, support confirmed timezone changes, and permanently delete the account and its owned data.
-  5. PostgreSQL data survives application restarts and application-container replacement; disaster recovery is not promised.
+  5. PostgreSQL data remains independent of application restarts and redeployments; recovery guarantees follow the selected Supabase plan.
 **Plans**: TBD
 **UI hint**: yes
 

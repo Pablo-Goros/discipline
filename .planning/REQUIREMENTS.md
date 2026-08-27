@@ -15,10 +15,10 @@
 
 ### Foundation & Synchronization
 
-- [ ] **SYNC-01**: User can use the responsive web app from both a PC and phone against the same operator-controlled backend database while signed into the same account.
+- [ ] **SYNC-01**: User can use the responsive web app from both a PC and phone against the same Supabase-managed PostgreSQL database while signed into the same account.
 - [ ] **SYNC-02**: A habit or task created, edited, scheduled, completed, or deleted on one device is reflected after synchronization when viewed from the other device.
 - [ ] **SYNC-03**: User can see a clear save, retry, or refresh outcome when a data change cannot be synchronized.
-- [ ] **SYNC-04**: User data persists in PostgreSQL across application restarts and application-container replacement.
+- [ ] **SYNC-04**: User data persists in PostgreSQL independently of application restarts and redeployments.
 
 ### Habits
 
@@ -75,7 +75,7 @@
 | Native mobile applications | A responsive web app is sufficient for the PC/phone MVP. |
 | Google Calendar integration | Requires OAuth and task/event policy decisions; deferred. |
 | Collaboration, sharing, or team features | Accounts are isolated personal workspaces; sharing and team workflows remain out of scope. |
-| Off-host backups and disaster recovery | V1 guarantees durable live PostgreSQL persistence, not recovery from host loss or database corruption. |
+| Custom backup and disaster-recovery automation | V1 relies on the recovery capabilities included in the selected Supabase plan. |
 
 ## Traceability
 
@@ -117,4 +117,4 @@
 
 ---
 *Requirements defined: 2026-08-17*
-*Last updated: 2026-08-17 after initial roadmap creation*
+*Last updated: 2026-08-27 after selecting Supabase-managed PostgreSQL*

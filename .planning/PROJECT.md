@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Discipline is a personal development web application where people use Google accounts to manage their own isolated habits and tasks from a PC or phone. It runs against an operator-controlled backend database so each account's activity and planning data synchronize between devices.
+Discipline is a personal development web application where people use Google accounts to manage their own isolated habits and tasks from a PC or phone. It uses a shared Supabase-managed PostgreSQL database so each account's activity and planning data synchronize between devices.
 
 ## Core Value
 
@@ -12,7 +12,7 @@ Make it fast and trustworthy to plan and act on today's habits and priority task
 
 - Replace multiple disconnected habit and task tools with one workflow that can be tailored to the product's daily practice.
 - Make daily planning and execution fast from either a PC or phone.
-- Preserve a trustworthy history of habits and tasks while keeping the system of record under operator control.
+- Preserve a trustworthy history of habits and tasks in managed PostgreSQL.
 
 ## Requirements
 
@@ -25,7 +25,7 @@ Make it fast and trustworthy to plan and act on today's habits and priority task
 - [ ] Track scheduled habits and their completion history.
 - [ ] Capture, schedule, and complete tasks with a daily Must/Should plan.
 - [ ] Let any Google account register, maintain a 30-day session, and keep its data isolated from every other account.
-- [ ] Synchronize each account's personal data between PC and phone through an operator-controlled backend.
+- [ ] Synchronize each account's personal data between PC and phone through a shared managed backend.
 
 ### Out of Scope
 
@@ -33,7 +33,7 @@ Make it fast and trustworthy to plan and act on today's habits and priority task
 - AI features — explicitly excluded from the product.
 - Full offline support and conflict resolution — deferred until after the MVP.
 - Google Calendar integration — a future integration requiring OAuth and task/event relationship decisions.
-- Off-host backups and disaster recovery — v1 guarantees durable PostgreSQL persistence, not recoverability after host loss or database corruption.
+- Custom backup and disaster-recovery automation — v1 relies on the recovery capabilities of the selected Supabase plan.
 
 ## Context
 
@@ -51,22 +51,22 @@ Open product decisions remain: deleted-task retention/restoration and how a chan
 
 ## Constraints
 
-- **Ownership**: Use an operator-controlled PostgreSQL backend rather than a managed application database.
+- **Database hosting**: Use Supabase-managed PostgreSQL in production; self-hosted database ownership is not required.
 - **Audience**: Public multi-account application — any Google account may register, and all user-owned data must be isolated by account.
 - **Identity**: Google OAuth only in v1; sessions last up to 30 days and explicit sign-out revokes access.
 - **Devices**: PC and phone web access must operate on synchronized data.
 - **Performance**: Planning today's Must and Should tasks should take under two minutes; habit completion or undo should take under ten seconds.
 - **Data integrity**: Habit completion is eligible only on or after creation, and at most once for each scheduled day.
-- **Persistence**: PostgreSQL data survives application restarts and container replacement; off-host backup and disaster recovery are not v1 guarantees.
+- **Persistence**: PostgreSQL data remains independent of application restarts and redeployments; recovery guarantees are limited to the selected Supabase plan.
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Build a web app with an operator-controlled backend database | Supports synchronized PC/phone access without outsourcing the system of record | — Pending |
+| Use Supabase-managed PostgreSQL for production | Provides synchronized PC/phone access without operating a database server | — Pending |
 | Begin with a vertical MVP | Deliver usable habit and daily-task workflows quickly | — Pending |
 | Use Google OAuth with open registration and isolated account data | Makes the public deployment a multi-account product without local credential handling | — Pending |
-| Guarantee persistence but not disaster recovery in v1 | Keeps the first phase focused on durable live storage rather than backup operations | — Pending |
+| Rely on the selected Supabase plan for database recovery | Keeps the first phase focused on the application rather than custom database operations | — Pending |
 | Exclude AI from v1 | AI does not support the MVP core value | — Pending |
 
 ## Evolution
@@ -87,4 +87,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-08-17 after initialization*
+*Last updated: 2026-08-27 after selecting Supabase-managed PostgreSQL*
