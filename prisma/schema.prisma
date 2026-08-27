@@ -132,6 +132,7 @@ model Session {
 model Account {
   id                    String    @id
   accountId             String
+  issuer                String
   providerId            String
   userId                String
   accessToken           String?
@@ -146,7 +147,7 @@ model Account {
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
-  @@unique([providerId, accountId])
+  @@unique([issuer, accountId])
   @@map("accounts")
 }
 

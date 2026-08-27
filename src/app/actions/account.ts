@@ -4,16 +4,11 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import type { AccountActionState } from "@/lib/account-action-state";
 import { prisma } from "@/lib/prisma";
 import { requireCurrentUser } from "@/lib/session";
 import { timezoneChangePreview } from "@/lib/timezone";
 import { timezoneConfirmationSchema } from "@/lib/validation";
-
-export type AccountActionState = {
-  error: string | null;
-};
-
-export const initialAccountActionState: AccountActionState = { error: null };
 
 function readString(formData: FormData, field: string): string {
   const value = formData.get(field);

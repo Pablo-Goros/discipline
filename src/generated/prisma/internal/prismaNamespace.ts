@@ -1301,6 +1301,7 @@ export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeo
 export const AccountScalarFieldEnum = {
   id: 'id',
   accountId: 'accountId',
+  issuer: 'issuer',
   providerId: 'providerId',
   userId: 'userId',
   accessToken: 'accessToken',

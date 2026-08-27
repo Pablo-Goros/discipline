@@ -1,11 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useMemo, useState } from "react";
-import {
-  changeTimezone,
-  confirmInitialTimezone,
-  initialAccountActionState,
-} from "@/app/actions/account";
+import { changeTimezone, confirmInitialTimezone } from "@/app/actions/account";
+import { initialAccountActionState } from "@/lib/account-action-state";
 import { isIanaTimeZone, timezoneChangePreview } from "@/lib/timezone";
 
 type TimezoneFormProps = {

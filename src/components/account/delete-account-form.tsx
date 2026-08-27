@@ -1,10 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import {
-  initialAccountActionState,
-  permanentlyDeleteAccount,
-} from "@/app/actions/account";
+import { permanentlyDeleteAccount } from "@/app/actions/account";
+import { initialAccountActionState } from "@/lib/account-action-state";
 
 type DeleteAccountFormProps = {
   email: string;
