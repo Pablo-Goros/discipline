@@ -43,7 +43,6 @@ export function HabitFields({ habit }: HabitFieldsProps) {
           className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 font-normal"
         />
       </label>
-      <HabitIconPicker defaultValue={habit?.icon ?? ""} />
       <label className="grid gap-1.5 text-sm font-semibold text-slate-800">
         Schedule
         <select
@@ -57,6 +56,7 @@ export function HabitFields({ habit }: HabitFieldsProps) {
           <option value="MONTHLY">Day of the month</option>
         </select>
       </label>
+      <HabitIconPicker defaultValue={habit?.icon ?? ""} />
       {scheduleKind === "MONTHLY" && (
         <label className="grid gap-1.5 text-sm font-semibold text-slate-800">
           Day of the month

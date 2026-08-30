@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Plus, Scale, Target, TrendingDown } from "lucide-react";
+import { Scale, Target, TrendingDown } from "lucide-react";
 import {
   createWeightEntry,
   deleteWeightEntry,
   updateWeightEntry,
   updateWeightGoal,
 } from "@/app/actions/weight";
+import { FormDialog } from "@/components/forms/form-dialog";
 import { WeightChart } from "@/components/weight/weight-chart";
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedUser } from "@/lib/session";
@@ -79,10 +80,50 @@ export default async function WeightPage({
               Track your trend
             </p>
           </div>
-          <a href="#new-entry" className="btn-primary">
-            <Plus size={20} />
-            {todayEntry ? "Edit today’s entry" : "Add weight"}
-          </a>
+          <FormDialog
+            action={todayEntry ? updateWeightEntry : createWeightEntry}
+            title={todayEntry ? "Edit today’s entry" : "New weight entry"}
+            description="Record your weight for a day and add an optional note."
+            submitLabel={todayEntry ? "Save today’s entry" : "Add entry"}
+            triggerLabel={todayEntry ? "Edit today’s entry" : "Add weight"}
+          >
+            {todayEntry && <input type="hidden" name="id" value={todayEntry.id} />}
+            <div className="grid gap-3">
+              <label className="grid gap-1 text-sm font-semibold">
+                Date
+                <input
+                  className="field"
+                  type="date"
+                  name="recordedOn"
+                  max={today}
+                  required
+                  defaultValue={todayEntry?.recordedOn ?? today}
+                />
+              </label>
+              <label className="grid gap-1 text-sm font-semibold">
+                Weight (kg)
+                <input
+                  className="field"
+                  type="number"
+                  name="weightKg"
+                  min="0.01"
+                  max="1000"
+                  step="0.01"
+                  required
+                  defaultValue={todayEntry?.weightKg}
+                />
+              </label>
+              <label className="grid gap-1 text-sm font-semibold">
+                Notes
+                <textarea
+                  className="field min-h-24"
+                  name="notes"
+                  maxLength={500}
+                  defaultValue={todayEntry?.notes ?? ""}
+                />
+              </label>
+            </div>
+          </FormDialog>
         </header>
         <section className="grid gap-3 sm:grid-cols-3" aria-label="Weight summary">
           {[
@@ -241,53 +282,6 @@ export default async function WeightPage({
             )}
           </section>
           <div className="space-y-6">
-            <section id="new-entry" className="surface-card scroll-mt-24 p-5">
-              <h2 className="text-xl font-semibold">
-                {todayEntry ? "Edit today’s entry" : "New entry"}
-              </h2>
-              <form
-                action={todayEntry ? updateWeightEntry : createWeightEntry}
-                className="mt-4 grid gap-3"
-              >
-                {todayEntry && <input type="hidden" name="id" value={todayEntry.id} />}
-                <label className="grid gap-1 text-sm font-semibold">
-                  Date
-                  <input
-                    className="field"
-                    type="date"
-                    name="recordedOn"
-                    max={today}
-                    required
-                    defaultValue={todayEntry?.recordedOn ?? today}
-                  />
-                </label>
-                <label className="grid gap-1 text-sm font-semibold">
-                  Weight (kg)
-                  <input
-                    className="field"
-                    type="number"
-                    name="weightKg"
-                    min="0.01"
-                    max="1000"
-                    step="0.01"
-                    required
-                    defaultValue={todayEntry?.weightKg}
-                  />
-                </label>
-                <label className="grid gap-1 text-sm font-semibold">
-                  Notes
-                  <textarea
-                    className="field min-h-24"
-                    name="notes"
-                    maxLength={500}
-                    defaultValue={todayEntry?.notes ?? ""}
-                  />
-                </label>
-                <button className="btn-primary">
-                  {todayEntry ? "Save today’s entry" : "Add entry"}
-                </button>
-              </form>
-            </section>
             <section className="surface-card p-5">
               <h2 className="text-xl font-semibold">Goal</h2>
               <form action={updateWeightGoal} className="mt-4 flex gap-2">

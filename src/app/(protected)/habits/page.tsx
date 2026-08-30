@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { createHabit } from "@/app/actions/habits";
+import { FormDialog } from "@/components/forms/form-dialog";
 import { HabitActions } from "@/components/habits/habit-actions";
 import { HabitFields } from "@/components/habits/habit-fields";
 import { HabitIcon } from "@/components/habits/habit-icons";
@@ -34,20 +34,18 @@ export default async function HabitsPage() {
   return (
     <main className="page-shell">
       <div className="page-inner max-w-4xl">
-        <Link
-          className="text-sm font-semibold text-[var(--accent)] hover:underline"
-          href="/home"
-        >
-          ← Today
-        </Link>
-        <h1 className="display-title mt-3">Habits</h1>
-        <form action={createHabit} className="surface-card mt-6 p-5 sm:p-6">
-          <h2 className="text-lg font-bold">New habit</h2>
-          <div className="mt-4">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="display-title">Habits</h1>
+          <FormDialog
+            action={createHabit}
+            title="New habit"
+            description="Choose a name, icon, and schedule for your habit."
+            submitLabel="Create habit"
+            triggerLabel="New habit"
+          >
             <HabitFields />
-          </div>
-          <button className="btn-primary mt-5">Create habit</button>
-        </form>
+          </FormDialog>
+        </header>
         <section className="mt-8 grid gap-5">
           {habits.map((habit) => (
             <article

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   completeTask,
   createTask,
@@ -6,6 +5,7 @@ import {
   reopenTask,
   updateTask,
 } from "@/app/actions/tasks";
+import { FormDialog } from "@/components/forms/form-dialog";
 import { TaskFields } from "@/components/tasks/task-fields";
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedUser } from "@/lib/session";
@@ -100,23 +100,23 @@ export default async function TasksPage() {
   return (
     <main className="page-shell">
       <div className="page-inner max-w-4xl">
-        <Link
-          className="text-sm font-semibold text-[var(--accent)] hover:underline"
-          href="/home"
-        >
-          ← Today
-        </Link>
-        <h1 className="display-title mt-3">Tasks</h1>
-        <p className="mt-2 text-slate-600">
-          Capture it now, schedule it when ready, and keep overdue work visible.
-        </p>
-        <form action={createTask} className="surface-card mt-6 p-5 sm:p-6">
-          <h2 className="text-lg font-bold">New task</h2>
-          <div className="mt-4">
-            <TaskFields />
+        <header className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="display-title">Tasks</h1>
+            <p className="mt-2 text-slate-600">
+              Capture it now, schedule it when ready, and keep overdue work visible.
+            </p>
           </div>
-          <button className="btn-primary mt-5">Add task</button>
-        </form>
+          <FormDialog
+            action={createTask}
+            title="New task"
+            description="Capture a task now and optionally choose when to do it."
+            submitLabel="Add task"
+            triggerLabel="New task"
+          >
+            <TaskFields />
+          </FormDialog>
+        </header>
         <div className="mt-8 grid gap-8">
           {sections.map(([title, items, isOverdue]) => (
             <section key={title}>

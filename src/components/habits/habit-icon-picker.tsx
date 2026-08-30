@@ -27,12 +27,12 @@ export function HabitIconPicker({ defaultValue = "" }: { defaultValue?: string }
   )?.label;
 
   return (
-    <div className="grid gap-1.5 text-sm font-semibold text-slate-800">
+    <div className="grid gap-1.5 text-sm font-semibold text-slate-800 sm:col-span-2">
       <span>Icon (optional)</span>
       <input type="hidden" name="icon" value={selected} />
       <details
         ref={details}
-        className="group relative [&_summary::-webkit-details-marker]:hidden"
+        className="group [&_summary::-webkit-details-marker]:hidden"
       >
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-xl border border-slate-300 bg-white px-3 font-normal hover:border-slate-400">
           <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--surface-subtle)] text-[var(--accent)]">
@@ -42,7 +42,12 @@ export function HabitIconPicker({ defaultValue = "" }: { defaultValue?: string }
             {selected ? (selectedLabel ?? selected) : "Choose an icon"}
           </span>
         </summary>
-        <div className="absolute top-[calc(100%+0.5rem)] left-0 z-30 w-[min(22rem,calc(100vw-3rem))] rounded-2xl border border-[var(--border)] bg-white p-3 shadow-xl">
+        <div
+          aria-label="Choose a habit icon"
+          className="mt-2 w-full rounded-2xl border border-[var(--border)] bg-white p-3 shadow-sm"
+          data-habit-icon-panel
+          role="group"
+        >
           <div className="flex min-h-10 items-center gap-2 rounded-xl border border-slate-300 px-3 focus-within:border-[var(--accent)]">
             <Search aria-hidden="true" className="text-slate-500" size={17} />
             <input
@@ -53,7 +58,7 @@ export function HabitIconPicker({ defaultValue = "" }: { defaultValue?: string }
               className="min-w-0 flex-1 border-0 py-2 font-normal outline-none"
             />
           </div>
-          <div className="mt-3 grid max-h-64 grid-cols-7 gap-1 overflow-y-auto pr-1 sm:grid-cols-8">
+          <div className="mt-3 grid max-h-64 grid-cols-5 gap-1 overflow-y-auto pr-1 min-[400px]:grid-cols-6 sm:grid-cols-8">
             <button
               type="button"
               onClick={() => chooseIcon("")}

@@ -35,4 +35,15 @@ describe("HabitFields", () => {
 
     expect(container.querySelector('input[name="icon"]')).toHaveValue("dumbbell");
   });
+
+  it("keeps the icon tray in the dialog flow so it is not clipped", () => {
+    const { container } = render(<HabitFields />);
+
+    const panel = container.querySelector("[data-habit-icon-panel]");
+
+    expect(panel).not.toBeNull();
+    expect(panel).toHaveClass("mt-2", "w-full");
+    expect(panel).not.toHaveClass("absolute");
+    expect(panel?.closest("details")?.parentElement).toHaveClass("sm:col-span-2");
+  });
 });
