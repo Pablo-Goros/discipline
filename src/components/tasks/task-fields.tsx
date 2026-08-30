@@ -1,6 +1,15 @@
 type TaskFieldsProps = {
-  task?: { title: string; scheduledFor: Date | null; scheduledTime: string | null };
+  task?: {
+    title: string;
+    scheduledFor: Date | string | null;
+    scheduledTime: string | null;
+  };
 };
+
+function dateValue(date: Date | string | null | undefined) {
+  if (!date) return undefined;
+  return typeof date === "string" ? date : date.toISOString().slice(0, 10);
+}
 
 export function TaskFields({ task }: TaskFieldsProps) {
   return (
@@ -21,7 +30,7 @@ export function TaskFields({ task }: TaskFieldsProps) {
         <input
           name="scheduledFor"
           type="date"
-          defaultValue={task?.scheduledFor?.toISOString().slice(0, 10)}
+          defaultValue={dateValue(task?.scheduledFor)}
           className="field font-normal"
         />
       </label>

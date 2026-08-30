@@ -4,13 +4,18 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Plus, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 type FormDialogProps = {
   action: (formData: FormData) => Promise<void>;
   children: ReactNode;
   description: string;
+  destructiveAction?: (formData: FormData) => Promise<void>;
+  destructiveLabel?: string;
   submitLabel: string;
   title: string;
+  trigger?: ReactNode;
+  triggerClassName?: string;
   triggerLabel: string;
 };
 
@@ -18,23 +23,44 @@ export function FormDialog({
   action,
   children,
   description,
+  destructiveAction,
+  destructiveLabel,
   submitLabel,
   title,
+  trigger,
+  triggerClassName,
   triggerLabel,
 }: FormDialogProps) {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
 
   async function submit(formData: FormData) {
     await action(formData);
     setOpen(false);
+    router.refresh();
+  }
+
+  async function submitDestructive(formData: FormData) {
+    if (!destructiveAction) return;
+    await destructiveAction(formData);
+    setOpen(false);
+    router.refresh();
   }
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <button type="button" className="btn-primary">
-          <Plus aria-hidden="true" size={20} />
-          {triggerLabel}
+        <button
+          type="button"
+          aria-label={trigger ? triggerLabel : undefined}
+          className={triggerClassName ?? "btn-primary"}
+        >
+          {trigger ?? (
+            <>
+              <Plus aria-hidden="true" size={20} />
+              {triggerLabel}
+            </>
+          )}
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -61,7 +87,21 @@ export function FormDialog({
           </div>
           <form action={submit} className="mt-5">
             {children}
-            <button className="btn-primary mt-5">{submitLabel}</button>
+            <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+              {destructiveAction && destructiveLabel && (
+                <button
+                  type="submit"
+                  formAction={submitDestructive}
+                  formNoValidate
+                  className="min-h-11 rounded-xl px-4 font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                >
+                  {destructiveLabel}
+                </button>
+              )}
+              <button type="submit" className="btn-primary min-h-11 sm:ml-auto">
+                {submitLabel}
+              </button>
+            </div>
           </form>
         </Dialog.Content>
       </Dialog.Portal>
