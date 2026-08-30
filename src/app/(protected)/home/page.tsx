@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Plus } from "lucide-react";
+import { Check, ChevronDown, Plus } from "lucide-react";
 import { completeHabit, undoHabitCompletion } from "@/app/actions/habits";
 import { completeTask, reopenTask } from "@/app/actions/tasks";
 import { HabitIcon } from "@/components/habits/habit-icons";
@@ -229,12 +229,11 @@ export default async function HomePage() {
 
             <details className="group mt-5 border-t border-[var(--border)] pt-5">
               <summary className="flex min-h-11 cursor-pointer list-none items-center font-semibold text-slate-700">
-                <span
-                  className="mr-2 inline-block transition-transform group-open:rotate-90"
+                <ChevronDown
                   aria-hidden="true"
-                >
-                  ›
-                </span>
+                  size={20}
+                  className="mr-2 shrink-0 -rotate-90 transition-transform group-open:rotate-0"
+                />
                 Completed · {completedTasks.length}
               </summary>
               <div className="mt-2 divide-y divide-[var(--border)]">

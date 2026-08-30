@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, MoreHorizontal } from "lucide-react";
+import { Check, ChevronDown, MoreHorizontal } from "lucide-react";
 import { completeTask, deleteTask, reopenTask, updateTask } from "@/app/actions/tasks";
 import { FormDialog } from "@/components/forms/form-dialog";
 import { TaskFields } from "@/components/tasks/task-fields";
@@ -169,11 +169,13 @@ export function TaskList({ tasks }: { tasks: TaskListTask[] }) {
         </section>
       ))}
       <details className="group">
-        <summary className="cursor-pointer list-none text-lg font-bold text-slate-950">
-          <span className="inline-block transition-transform group-open:rotate-90">
-            ›
-          </span>{" "}
-          Completed · {completed.length}
+        <summary className="flex min-h-11 cursor-pointer list-none items-center text-lg font-bold text-slate-950">
+          <ChevronDown
+            aria-hidden="true"
+            size={20}
+            className="mr-2 shrink-0 -rotate-90 transition-transform group-open:rotate-0"
+          />
+          <span>Completed · {completed.length}</span>
         </summary>
         <div className="mt-3 divide-y divide-[var(--border)]">
           {completed.map((task) => (
