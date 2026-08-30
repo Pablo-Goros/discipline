@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Check, Plus } from "lucide-react";
 import { completeHabit, undoHabitCompletion } from "@/app/actions/habits";
 import { completeTask, reopenTask } from "@/app/actions/tasks";
 import { HabitIcon } from "@/components/habits/habit-icons";
@@ -25,53 +26,59 @@ function taskDate(task: TodayTask) {
 
 function TaskRow({ task }: { task: TodayTask }) {
   const complete = Boolean(task.completedAt);
+
   return (
-    <article className="flex items-center justify-between gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
-      <div>
+    <article className="flex min-h-14 items-center gap-3 py-2">
+      <form action={complete ? reopenTask : completeTask} className="shrink-0">
+        <input type="hidden" name="id" value={task.id} />
+        <button
+          aria-label={complete ? `Reopen ${task.title}` : `Complete ${task.title}`}
+          aria-pressed={complete}
+          className={`grid size-11 place-items-center rounded-full transition-colors ${
+            complete
+              ? "text-white"
+              : "text-[var(--accent)] hover:bg-[var(--accent-soft)]"
+          }`}
+        >
+          <span
+            className={
+              complete
+                ? "grid size-7 place-items-center rounded-full bg-[var(--accent)]"
+                : "size-7 rounded-full border-2 border-current"
+            }
+            aria-hidden="true"
+          >
+            {complete && <Check size={17} strokeWidth={3} />}
+          </span>
+        </button>
+      </form>
+      <div className="min-w-0 flex-1">
         <h3
-          className={`font-bold ${complete ? "text-slate-500 line-through" : "text-slate-950"}`}
+          className={`font-semibold ${
+            complete ? "text-slate-500 line-through" : "text-slate-950"
+          }`}
         >
           {task.title}
         </h3>
         {task.scheduledTime && (
-          <p className="mt-1 text-sm text-slate-600">{task.scheduledTime}</p>
+          <p className="mt-0.5 text-sm text-[var(--muted)]">{task.scheduledTime}</p>
         )}
       </div>
-      <form action={complete ? reopenTask : completeTask}>
-        <input type="hidden" name="id" value={task.id} />
-        <button
-          className={
-            complete
-              ? "min-h-11 rounded-xl border border-slate-300 px-4 font-semibold text-slate-700 hover:bg-slate-100"
-              : "btn-primary"
-          }
-        >
-          {complete ? "Reopen" : "Complete"}
-        </button>
-      </form>
     </article>
   );
 }
 
-function TaskLane({
-  title,
-  tasks,
-  tone = "default",
-}: {
-  title: string;
-  tasks: TodayTask[];
-  tone?: "default" | "danger";
-}) {
-  if (!tasks.length) return null;
+function TaskGroup({ title, tasks }: { title: string; tasks: TodayTask[] }) {
+  const activeTasks = tasks.filter((task) => !task.completedAt);
+  if (!activeTasks.length) return null;
+
   return (
-    <section className="mt-8">
-      <h2
-        className={`text-xl font-bold ${tone === "danger" ? "text-red-800" : "text-slate-950"}`}
-      >
+    <section>
+      <h3 className="mb-1 text-xs font-bold tracking-[0.08em] text-[var(--muted)] uppercase">
         {title}
-      </h2>
-      <div className="mt-3 grid gap-3">
-        {tasks.map((task) => (
+      </h3>
+      <div className="divide-y divide-[var(--border)]">
+        {activeTasks.map((task) => (
           <TaskRow key={task.id} task={task} />
         ))}
       </div>
@@ -115,6 +122,7 @@ export default async function HomePage() {
       select: { weightGoalKg: true },
     }),
   ]);
+
   const weightPoints = weightEntries.map((entry) => ({
     recordedOn: entry.recordedOn.toISOString().slice(0, 10),
     weightKg: Number(entry.weightKg),
@@ -128,6 +136,9 @@ export default async function HomePage() {
       today,
     ),
   );
+  const completedHabits = eligibleHabits.filter(
+    (habit) => habit.completions.length > 0,
+  ).length;
   const must = plan?.mustTask && !plan.mustTask.deletedAt ? [plan.mustTask] : [];
   const should =
     plan?.shouldTasks.map((item) => item.task).filter((task) => !task.deletedAt) ?? [];
@@ -140,128 +151,228 @@ export default async function HomePage() {
       isTaskOverdue({ ...task, scheduledFor: taskDate(task) }, today) &&
       !plannedIds.has(task.id),
   );
+  const todayTasks = [...must, ...should, ...scheduled, ...overdue];
+  const completedTasks = todayTasks.filter((task) => task.completedAt);
+  const activeTasks = todayTasks.length - completedTasks.length;
+  const dateLabel = new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${today}T12:00:00.000Z`));
 
   return (
     <main className="page-shell">
       <div className="page-inner">
-        <section>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-semibold tracking-wide text-[var(--accent)] uppercase">
-                Today · {today}
-              </p>
-              <h1 className="display-title mt-2">Good to see you, {user.name}.</h1>
-            </div>
-            <Link
-              className="inline-flex min-h-11 items-center rounded-xl border border-[var(--accent)] px-4 py-2 font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)]"
-              href="/habits"
-            >
-              Habits
-            </Link>
+        <header className="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="text-sm font-semibold text-[var(--muted)]">{dateLabel}</p>
+            <h1 className="display-title mt-1">Today</h1>
           </div>
-          <Link
-            href="/weight"
-            className="surface-card mt-6 grid gap-4 p-5 transition hover:border-[var(--accent)] sm:grid-cols-3"
-            aria-label="View weight tracking"
-          >
-            <div>
-              <p className="eyebrow">Weight</p>
-              <p className="mt-2 text-xl font-semibold">
-                {latestWeight === null ? "No entries" : `${latestWeight.toFixed(2)} kg`}
-              </p>
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-[var(--muted)]">7-day average</p>
-              <p className="mt-2 text-xl font-semibold">
-                {sevenDayWeight === null ? "—" : `${sevenDayWeight.toFixed(2)} kg`}
-              </p>
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-[var(--muted)]">Goal</p>
-              <p className="mt-2 text-xl font-semibold">
-                {weightGoal === null ? "Not set" : `${weightGoal.toFixed(2)} kg`}
-              </p>
-            </div>
+          <Link href="/tasks" className="btn-primary">
+            <Plus aria-hidden="true" size={19} />
+            Add task
           </Link>
-          <div className="mt-8 flex items-baseline justify-between gap-3">
-            <h2 className="text-xl font-bold text-slate-950">
-              Today&apos;s priorities
-            </h2>
-            <Link
-              className="text-sm font-semibold text-[var(--accent)] hover:underline"
-              href="/plan"
-            >
-              Edit plan
-            </Link>
-          </div>
-          <TaskLane title="Must Accomplish" tasks={must} />
-          <TaskLane title="Should Accomplish" tasks={should} />
-          <TaskLane title="Scheduled today" tasks={scheduled} />
-          <TaskLane title="Overdue" tasks={overdue} tone="danger" />
-          <section className="mt-8">
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="text-xl font-bold text-slate-950">Habits</h2>
+        </header>
+
+        <div className="mt-8 grid items-start gap-6 min-[1180px]:grid-cols-[minmax(0,2.15fr)_minmax(17rem,1fr)]">
+          <section
+            className="surface-card min-h-[32rem] p-5 sm:p-7"
+            aria-labelledby="today-tasks-title"
+          >
+            <div className="flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-5">
+              <div>
+                <h2 id="today-tasks-title" className="text-xl font-bold text-slate-950">
+                  Today&apos;s tasks
+                </h2>
+                <p className="mt-1 text-sm text-[var(--muted)]">
+                  {activeTasks === 0
+                    ? "Everything is clear."
+                    : `${activeTasks} ${activeTasks === 1 ? "task" : "tasks"} remaining`}
+                </p>
+              </div>
               <Link
+                href="/plan"
                 className="text-sm font-semibold text-[var(--accent)] hover:underline"
-                href="/habits"
               >
-                Manage
+                Edit plan
               </Link>
             </div>
-            <div className="mt-3 grid gap-3">
-              {eligibleHabits.map((habit) => {
-                const complete = habit.completions.length > 0;
-                return (
-                  <article
-                    key={habit.id}
-                    className="flex items-center justify-between gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      {habit.icon && (
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
-                          <HabitIcon name={habit.icon} />
-                        </span>
-                      )}
-                      <div className="min-w-0">
-                        <h3 className="truncate text-lg font-bold text-slate-950">
-                          {habit.name}
-                        </h3>
-                        <p className="mt-1 text-sm text-slate-600">
-                          {habitScheduleText(habit)}
-                        </p>
-                      </div>
-                    </div>
-                    <form action={complete ? undoHabitCompletion : completeHabit}>
-                      <input type="hidden" name="id" value={habit.id} />
-                      <button
-                        className={
-                          complete
-                            ? "min-h-11 rounded-xl border border-slate-300 px-4 font-semibold text-slate-700 hover:bg-slate-100"
-                            : "btn-primary"
-                        }
-                      >
-                        {complete ? "Undo" : "Complete"}
-                      </button>
-                    </form>
-                  </article>
-                );
-              })}
-              {eligibleHabits.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
+
+            <div className="mt-6 grid gap-6">
+              <TaskGroup title="Must accomplish" tasks={must} />
+              <TaskGroup title="Should accomplish" tasks={should} />
+              <TaskGroup title="Scheduled today" tasks={scheduled} />
+              <TaskGroup title="Overdue" tasks={overdue} />
+              {activeTasks === 0 && (
+                <div className="rounded-2xl bg-[var(--surface-subtle)] px-5 py-10 text-center">
                   <p className="font-semibold text-slate-950">
-                    No habits scheduled for today.
+                    No active tasks for today.
                   </p>
                   <Link
-                    className="mt-3 inline-block font-semibold text-[var(--accent)] hover:underline"
-                    href="/habits"
+                    href="/tasks"
+                    className="mt-2 inline-block text-sm font-semibold text-[var(--accent)] hover:underline"
                   >
-                    Create a habit
+                    Add a task
                   </Link>
                 </div>
               )}
             </div>
+
+            <Link
+              href="/tasks"
+              className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl px-2 font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)]"
+            >
+              <Plus aria-hidden="true" size={19} />
+              Add a task
+            </Link>
+
+            <details className="group mt-5 border-t border-[var(--border)] pt-5">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center font-semibold text-slate-700">
+                <span
+                  className="mr-2 inline-block transition-transform group-open:rotate-90"
+                  aria-hidden="true"
+                >
+                  ›
+                </span>
+                Completed · {completedTasks.length}
+              </summary>
+              <div className="mt-2 divide-y divide-[var(--border)]">
+                {completedTasks.map((task) => (
+                  <TaskRow key={task.id} task={task} />
+                ))}
+              </div>
+            </details>
           </section>
-        </section>
+
+          <aside className="grid gap-6" aria-label="Today's supporting information">
+            <section
+              className="surface-card p-5 sm:p-6"
+              aria-labelledby="today-habits-title"
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <h2
+                  id="today-habits-title"
+                  className="text-lg font-bold text-slate-950"
+                >
+                  Today&apos;s habits
+                </h2>
+                <Link
+                  href="/habits"
+                  className="text-sm font-semibold text-[var(--accent)] hover:underline"
+                >
+                  Manage
+                </Link>
+              </div>
+              <div className="mt-4 divide-y divide-[var(--border)]">
+                {eligibleHabits.map((habit) => {
+                  const complete = habit.completions.length > 0;
+                  return (
+                    <article
+                      key={habit.id}
+                      className="flex min-h-16 items-center gap-3 py-2"
+                    >
+                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                        <HabitIcon name={habit.icon} size={19} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="truncate font-semibold text-slate-950">
+                          {habit.name}
+                        </h3>
+                        <p className="truncate text-xs text-[var(--muted)]">
+                          {habitScheduleText(habit)}
+                        </p>
+                      </div>
+                      <form action={complete ? undoHabitCompletion : completeHabit}>
+                        <input type="hidden" name="id" value={habit.id} />
+                        <button
+                          aria-label={
+                            complete ? `Undo ${habit.name}` : `Complete ${habit.name}`
+                          }
+                          aria-pressed={complete}
+                          className={`grid size-11 place-items-center rounded-full ${
+                            complete
+                              ? "text-white"
+                              : "text-[var(--accent)] hover:bg-[var(--accent-soft)]"
+                          }`}
+                        >
+                          <span
+                            className={
+                              complete
+                                ? "grid size-7 place-items-center rounded-full bg-[var(--accent)]"
+                                : "size-7 rounded-full border-2 border-current"
+                            }
+                            aria-hidden="true"
+                          >
+                            {complete && <Check size={17} strokeWidth={3} />}
+                          </span>
+                        </button>
+                      </form>
+                    </article>
+                  );
+                })}
+                {eligibleHabits.length === 0 && (
+                  <p className="py-6 text-sm text-[var(--muted)]">
+                    No habits scheduled for today.
+                  </p>
+                )}
+              </div>
+              <div className="mt-4 border-t border-[var(--border)] pt-4">
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  <span className="font-semibold text-slate-700">
+                    {completedHabits} of {eligibleHabits.length} complete
+                  </span>
+                  <span className="text-[var(--muted)]">
+                    {eligibleHabits.length
+                      ? `${Math.round(
+                          (completedHabits / eligibleHabits.length) * 100,
+                        )}%`
+                      : "0%"}
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                  <div
+                    className="h-full rounded-full bg-[var(--accent)]"
+                    style={{
+                      width: eligibleHabits.length
+                        ? `${(completedHabits / eligibleHabits.length) * 100}%`
+                        : "0%",
+                    }}
+                  />
+                </div>
+              </div>
+            </section>
+
+            <Link
+              href="/weight"
+              className="surface-card block p-5 transition-colors hover:border-[var(--accent)] sm:p-6"
+              aria-label="View weight tracking"
+            >
+              <h2 className="text-lg font-bold text-slate-950">Weight</h2>
+              <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
+                {latestWeight === null ? "No entries" : `${latestWeight.toFixed(2)} kg`}
+              </p>
+              <div className="mt-5 grid grid-cols-2 gap-4 border-t border-[var(--border)] pt-4">
+                <div>
+                  <p className="text-xs font-semibold tracking-wide text-[var(--muted)] uppercase">
+                    7-day avg
+                  </p>
+                  <p className="mt-1 font-semibold text-slate-800">
+                    {sevenDayWeight === null ? "—" : `${sevenDayWeight.toFixed(2)} kg`}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold tracking-wide text-[var(--muted)] uppercase">
+                    Goal
+                  </p>
+                  <p className="mt-1 font-semibold text-slate-800">
+                    {weightGoal === null ? "Not set" : `${weightGoal.toFixed(2)} kg`}
+                  </p>
+                </div>
+              </div>
+            </Link>
+          </aside>
+        </div>
       </div>
     </main>
   );
