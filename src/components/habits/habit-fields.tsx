@@ -72,7 +72,7 @@ export function HabitFields({ habit }: HabitFieldsProps) {
           {days.map(([value, label]) => (
             <label
               key={value}
-              className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 has-[:checked]:border-blue-700 has-[:checked]:bg-blue-50"
+              className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 has-[:checked]:border-[var(--accent)] has-[:checked]:bg-[var(--accent-soft)]"
             >
               <input
                 name="weekdays"

@@ -42,7 +42,7 @@ function TaskRow({ task }: { task: TodayTask }) {
           className={
             complete
               ? "min-h-11 rounded-xl border border-slate-300 px-4 font-semibold text-slate-700 hover:bg-slate-100"
-              : "min-h-11 rounded-xl bg-blue-700 px-4 font-semibold text-white hover:bg-blue-800"
+              : "btn-primary"
           }
         >
           {complete ? "Reopen" : "Complete"}
@@ -146,22 +146,19 @@ export default async function HomePage() {
         <section>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold tracking-wide text-blue-700 uppercase">
+              <p className="text-sm font-semibold tracking-wide text-[var(--accent)] uppercase">
                 Today · {today}
               </p>
               <h1 className="display-title mt-2">Good to see you, {user.name}.</h1>
             </div>
             <div className="flex gap-2">
               <Link
-                className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:bg-white"
+                className="inline-flex min-h-11 items-center rounded-xl border border-[var(--accent)] px-4 py-2 font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)]"
                 href="/habits"
               >
                 Habits
               </Link>
-              <Link
-                className="inline-flex min-h-11 items-center rounded-xl bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800"
-                href="/plan"
-              >
+              <Link className="btn-primary" href="/plan">
                 Plan today
               </Link>
             </div>
@@ -198,7 +195,7 @@ export default async function HomePage() {
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-xl font-bold text-slate-950">Habits</h2>
               <Link
-                className="text-sm font-semibold text-blue-700 hover:underline"
+                className="text-sm font-semibold text-[var(--accent)] hover:underline"
                 href="/habits"
               >
                 Manage
@@ -227,7 +224,7 @@ export default async function HomePage() {
                         className={
                           complete
                             ? "min-h-11 rounded-xl border border-slate-300 px-4 font-semibold text-slate-700 hover:bg-slate-100"
-                            : "min-h-11 rounded-xl bg-blue-700 px-4 font-semibold text-white hover:bg-blue-800"
+                            : "btn-primary"
                         }
                       >
                         {complete ? "Undo" : "Complete"}
@@ -242,7 +239,7 @@ export default async function HomePage() {
                     No habits scheduled for today.
                   </p>
                   <Link
-                    className="mt-3 inline-block font-semibold text-blue-700 hover:underline"
+                    className="mt-3 inline-block font-semibold text-[var(--accent)] hover:underline"
                     href="/habits"
                   >
                     Create a habit

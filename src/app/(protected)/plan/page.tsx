@@ -34,7 +34,7 @@ export default async function PlanPage({
     <main className="page-shell">
       <div className="page-inner max-w-4xl">
         <Link
-          className="text-sm font-semibold text-blue-700 hover:underline"
+          className="text-sm font-semibold text-[var(--accent)] hover:underline"
           href="/home"
         >
           ← Today

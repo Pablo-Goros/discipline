@@ -9,6 +9,7 @@
   --muted: #817c78;
   --accent: #af3a36;
   --accent-bright: #c84b4b;
+  --accent-soft: #f9e8e6;
   --danger: #a62f2f;
   --border: #e9e5e2;
   --success: #166534;
@@ -44,6 +45,15 @@ button,
 input,
 select {
   font: inherit;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+::selection {
+  background: var(--accent-soft);
 }
 
 button,

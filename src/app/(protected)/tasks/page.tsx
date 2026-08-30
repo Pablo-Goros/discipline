@@ -45,7 +45,7 @@ function TaskCard({ task, overdue = false }: { task: TaskRecord; overdue?: boole
             className={
               completed
                 ? "min-h-11 rounded-xl border border-slate-300 px-4 font-semibold text-slate-700 hover:bg-slate-100"
-                : "min-h-11 rounded-xl bg-blue-700 px-4 font-semibold text-white hover:bg-blue-800"
+                : "btn-primary"
             }
           >
             {completed ? "Reopen" : "Complete"}
@@ -53,7 +53,7 @@ function TaskCard({ task, overdue = false }: { task: TaskRecord; overdue?: boole
         </form>
       </div>
       <details className="mt-4">
-        <summary className="cursor-pointer text-sm font-semibold text-blue-700">
+        <summary className="cursor-pointer text-sm font-semibold text-[var(--accent)]">
           Edit task
         </summary>
         <form action={updateTask} className="mt-4">
@@ -101,7 +101,7 @@ export default async function TasksPage() {
     <main className="page-shell">
       <div className="page-inner max-w-4xl">
         <Link
-          className="text-sm font-semibold text-blue-700 hover:underline"
+          className="text-sm font-semibold text-[var(--accent)] hover:underline"
           href="/home"
         >
           ← Today

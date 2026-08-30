@@ -28,10 +28,7 @@ export default function ProtectedError({
           Refreshing first is safest if another device may have changed the same item.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <button
-            onClick={reset}
-            className="min-h-11 rounded-xl bg-blue-700 px-5 font-semibold text-white hover:bg-blue-800"
-          >
+          <button onClick={reset} className="btn-primary px-5">
             Retry
           </button>
           <button
