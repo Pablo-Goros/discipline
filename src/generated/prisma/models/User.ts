@@ -20,8 +20,18 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  weightGoalKg: runtime.Decimal | null
+}
+
+export type UserSumAggregateOutputType = {
+  weightGoalKg: runtime.Decimal | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -34,6 +44,7 @@ export type UserMinAggregateOutputType = {
   timezoneConfirmedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  weightGoalKg: runtime.Decimal | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -46,6 +57,7 @@ export type UserMaxAggregateOutputType = {
   timezoneConfirmedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  weightGoalKg: runtime.Decimal | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -58,9 +70,18 @@ export type UserCountAggregateOutputType = {
   timezoneConfirmedAt: number
   createdAt: number
   updatedAt: number
+  weightGoalKg: number
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  weightGoalKg?: true
+}
+
+export type UserSumAggregateInputType = {
+  weightGoalKg?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -72,6 +93,7 @@ export type UserMinAggregateInputType = {
   timezoneConfirmedAt?: true
   createdAt?: true
   updatedAt?: true
+  weightGoalKg?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -84,6 +106,7 @@ export type UserMaxAggregateInputType = {
   timezoneConfirmedAt?: true
   createdAt?: true
   updatedAt?: true
+  weightGoalKg?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -96,6 +119,7 @@ export type UserCountAggregateInputType = {
   timezoneConfirmedAt?: true
   createdAt?: true
   updatedAt?: true
+  weightGoalKg?: true
   _all?: true
 }
 
@@ -137,6 +161,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -167,6 +203,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -181,7 +219,10 @@ export type UserGroupByOutputType = {
   timezoneConfirmedAt: Date | null
   createdAt: Date
   updatedAt: Date
+  weightGoalKg: runtime.Decimal | null
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -214,12 +255,14 @@ export type UserWhereInput = {
   timezoneConfirmedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  weightGoalKg?: Prisma.DecimalNullableFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
   habits?: Prisma.HabitListRelationFilter
   habitCompletions?: Prisma.HabitCompletionListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   dailyPlans?: Prisma.DailyPlanListRelationFilter
+  weightEntries?: Prisma.WeightEntryListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -232,12 +275,14 @@ export type UserOrderByWithRelationInput = {
   timezoneConfirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightGoalKg?: Prisma.SortOrderInput | Prisma.SortOrder
   accounts?: Prisma.AccountOrderByRelationAggregateInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   habits?: Prisma.HabitOrderByRelationAggregateInput
   habitCompletions?: Prisma.HabitCompletionOrderByRelationAggregateInput
   tasks?: Prisma.TaskOrderByRelationAggregateInput
   dailyPlans?: Prisma.DailyPlanOrderByRelationAggregateInput
+  weightEntries?: Prisma.WeightEntryOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -253,12 +298,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   timezoneConfirmedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  weightGoalKg?: Prisma.DecimalNullableFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
   habits?: Prisma.HabitListRelationFilter
   habitCompletions?: Prisma.HabitCompletionListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   dailyPlans?: Prisma.DailyPlanListRelationFilter
+  weightEntries?: Prisma.WeightEntryListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -271,9 +318,12 @@ export type UserOrderByWithAggregationInput = {
   timezoneConfirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightGoalKg?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -289,6 +339,7 @@ export type UserScalarWhereWithAggregatesInput = {
   timezoneConfirmedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  weightGoalKg?: Prisma.DecimalNullableWithAggregatesFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type UserCreateInput = {
@@ -301,12 +352,14 @@ export type UserCreateInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -319,12 +372,14 @@ export type UserUncheckedCreateInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -337,12 +392,14 @@ export type UserUpdateInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -355,12 +412,14 @@ export type UserUncheckedUpdateInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -373,6 +432,7 @@ export type UserCreateManyInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -385,6 +445,7 @@ export type UserUpdateManyMutationInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -397,6 +458,7 @@ export type UserUncheckedUpdateManyInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -409,6 +471,11 @@ export type UserCountOrderByAggregateInput = {
   timezoneConfirmedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightGoalKg?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  weightGoalKg?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -421,6 +488,7 @@ export type UserMaxOrderByAggregateInput = {
   timezoneConfirmedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightGoalKg?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -433,6 +501,11 @@ export type UserMinOrderByAggregateInput = {
   timezoneConfirmedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  weightGoalKg?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  weightGoalKg?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -458,6 +531,28 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type UserCreateNestedOneWithoutWeightEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWeightEntriesInput, Prisma.UserUncheckedCreateWithoutWeightEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWeightEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWeightEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWeightEntriesInput, Prisma.UserUncheckedCreateWithoutWeightEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWeightEntriesInput
+  upsert?: Prisma.UserUpsertWithoutWeightEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWeightEntriesInput, Prisma.UserUpdateWithoutWeightEntriesInput>, Prisma.UserUncheckedUpdateWithoutWeightEntriesInput>
 }
 
 export type UserCreateNestedOneWithoutHabitsInput = {
@@ -544,6 +639,98 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
+export type UserCreateWithoutWeightEntriesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  timezone?: string | null
+  timezoneConfirmedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  habits?: Prisma.HabitCreateNestedManyWithoutUserInput
+  habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWeightEntriesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  timezone?: string | null
+  timezoneConfirmedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
+  habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWeightEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWeightEntriesInput, Prisma.UserUncheckedCreateWithoutWeightEntriesInput>
+}
+
+export type UserUpsertWithoutWeightEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWeightEntriesInput, Prisma.UserUncheckedUpdateWithoutWeightEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWeightEntriesInput, Prisma.UserUncheckedCreateWithoutWeightEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWeightEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWeightEntriesInput, Prisma.UserUncheckedUpdateWithoutWeightEntriesInput>
+}
+
+export type UserUpdateWithoutWeightEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
+  habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWeightEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
+  habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutHabitsInput = {
   id: string
   name: string
@@ -554,11 +741,13 @@ export type UserCreateWithoutHabitsInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutHabitsInput = {
@@ -571,11 +760,13 @@ export type UserUncheckedCreateWithoutHabitsInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutHabitsInput = {
@@ -604,11 +795,13 @@ export type UserUpdateWithoutHabitsInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHabitsInput = {
@@ -621,11 +814,13 @@ export type UserUncheckedUpdateWithoutHabitsInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutHabitCompletionsInput = {
@@ -638,11 +833,13 @@ export type UserCreateWithoutHabitCompletionsInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutHabitCompletionsInput = {
@@ -655,11 +852,13 @@ export type UserUncheckedCreateWithoutHabitCompletionsInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutHabitCompletionsInput = {
@@ -688,11 +887,13 @@ export type UserUpdateWithoutHabitCompletionsInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHabitCompletionsInput = {
@@ -705,11 +906,13 @@ export type UserUncheckedUpdateWithoutHabitCompletionsInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTasksInput = {
@@ -722,11 +925,13 @@ export type UserCreateWithoutTasksInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTasksInput = {
@@ -739,11 +944,13 @@ export type UserUncheckedCreateWithoutTasksInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTasksInput = {
@@ -772,11 +979,13 @@ export type UserUpdateWithoutTasksInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTasksInput = {
@@ -789,11 +998,13 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutDailyPlansInput = {
@@ -806,11 +1017,13 @@ export type UserCreateWithoutDailyPlansInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDailyPlansInput = {
@@ -823,11 +1036,13 @@ export type UserUncheckedCreateWithoutDailyPlansInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDailyPlansInput = {
@@ -856,11 +1071,13 @@ export type UserUpdateWithoutDailyPlansInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDailyPlansInput = {
@@ -873,11 +1090,13 @@ export type UserUncheckedUpdateWithoutDailyPlansInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -890,11 +1109,13 @@ export type UserCreateWithoutSessionsInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -907,11 +1128,13 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -940,11 +1163,13 @@ export type UserUpdateWithoutSessionsInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -957,11 +1182,13 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -974,11 +1201,13 @@ export type UserCreateWithoutAccountsInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -991,11 +1220,13 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   timezoneConfirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1024,11 +1255,13 @@ export type UserUpdateWithoutAccountsInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1041,11 +1274,13 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1060,6 +1295,7 @@ export type UserCountOutputType = {
   habitCompletions: number
   tasks: number
   dailyPlans: number
+  weightEntries: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1069,6 +1305,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   habitCompletions?: boolean | UserCountOutputTypeCountHabitCompletionsArgs
   tasks?: boolean | UserCountOutputTypeCountTasksArgs
   dailyPlans?: boolean | UserCountOutputTypeCountDailyPlansArgs
+  weightEntries?: boolean | UserCountOutputTypeCountWeightEntriesArgs
 }
 
 /**
@@ -1123,6 +1360,13 @@ export type UserCountOutputTypeCountDailyPlansArgs<ExtArgs extends runtime.Types
   where?: Prisma.DailyPlanWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWeightEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WeightEntryWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1134,12 +1378,14 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   timezoneConfirmedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightGoalKg?: boolean
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   habits?: boolean | Prisma.User$habitsArgs<ExtArgs>
   habitCompletions?: boolean | Prisma.User$habitCompletionsArgs<ExtArgs>
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
   dailyPlans?: boolean | Prisma.User$dailyPlansArgs<ExtArgs>
+  weightEntries?: boolean | Prisma.User$weightEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1153,6 +1399,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   timezoneConfirmedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightGoalKg?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1165,6 +1412,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   timezoneConfirmedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightGoalKg?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -1177,9 +1425,10 @@ export type UserSelectScalar = {
   timezoneConfirmedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  weightGoalKg?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "timezone" | "timezoneConfirmedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "timezone" | "timezoneConfirmedAt" | "createdAt" | "updatedAt" | "weightGoalKg", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -1187,6 +1436,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   habitCompletions?: boolean | Prisma.User$habitCompletionsArgs<ExtArgs>
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
   dailyPlans?: boolean | Prisma.User$dailyPlansArgs<ExtArgs>
+  weightEntries?: boolean | Prisma.User$weightEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1201,6 +1451,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     habitCompletions: Prisma.$HabitCompletionPayload<ExtArgs>[]
     tasks: Prisma.$TaskPayload<ExtArgs>[]
     dailyPlans: Prisma.$DailyPlanPayload<ExtArgs>[]
+    weightEntries: Prisma.$WeightEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1212,6 +1463,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     timezoneConfirmedAt: Date | null
     createdAt: Date
     updatedAt: Date
+    weightGoalKg: runtime.Decimal | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1612,6 +1864,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   habitCompletions<T extends Prisma.User$habitCompletionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$habitCompletionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HabitCompletionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tasks<T extends Prisma.User$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dailyPlans<T extends Prisma.User$dailyPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dailyPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  weightEntries<T extends Prisma.User$weightEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$weightEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WeightEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1650,6 +1903,7 @@ export interface UserFieldRefs {
   readonly timezoneConfirmedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly weightGoalKg: Prisma.FieldRef<"User", 'Decimal'>
 }
     
 
@@ -2184,6 +2438,30 @@ export type User$dailyPlansArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.DailyPlanScalarFieldEnum | Prisma.DailyPlanScalarFieldEnum[]
+}
+
+/**
+ * User.weightEntries
+ */
+export type User$weightEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WeightEntry
+   */
+  select?: Prisma.WeightEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WeightEntry
+   */
+  omit?: Prisma.WeightEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WeightEntryInclude<ExtArgs> | null
+  where?: Prisma.WeightEntryWhereInput
+  orderBy?: Prisma.WeightEntryOrderByWithRelationInput | Prisma.WeightEntryOrderByWithRelationInput[]
+  cursor?: Prisma.WeightEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WeightEntryScalarFieldEnum | Prisma.WeightEntryScalarFieldEnum[]
 }
 
 /**

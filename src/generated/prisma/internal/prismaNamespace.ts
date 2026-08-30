@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  WeightEntry: 'WeightEntry',
   Habit: 'Habit',
   HabitCompletion: 'HabitCompletion',
   Task: 'Task',
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "habit" | "habitCompletion" | "task" | "dailyPlan" | "dailyPlanShould" | "session" | "account" | "verification" | "rateLimit"
+    modelProps: "user" | "weightEntry" | "habit" | "habitCompletion" | "task" | "dailyPlan" | "dailyPlanShould" | "session" | "account" | "verification" | "rateLimit"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -497,6 +498,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    WeightEntry: {
+      payload: Prisma.$WeightEntryPayload<ExtArgs>
+      fields: Prisma.WeightEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WeightEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WeightEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.WeightEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WeightEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload>
+        }
+        findMany: {
+          args: Prisma.WeightEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload>[]
+        }
+        create: {
+          args: Prisma.WeightEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload>
+        }
+        createMany: {
+          args: Prisma.WeightEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WeightEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.WeightEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload>
+        }
+        update: {
+          args: Prisma.WeightEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.WeightEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WeightEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WeightEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.WeightEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WeightEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.WeightEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWeightEntry>
+        }
+        groupBy: {
+          args: Prisma.WeightEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WeightEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WeightEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WeightEntryCountAggregateOutputType> | number
         }
       }
     }
@@ -1214,10 +1289,24 @@ export const UserScalarFieldEnum = {
   timezone: 'timezone',
   timezoneConfirmedAt: 'timezoneConfirmedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  weightGoalKg: 'weightGoalKg'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const WeightEntryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  recordedOn: 'recordedOn',
+  weightKg: 'weightKg',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WeightEntryScalarFieldEnum = (typeof WeightEntryScalarFieldEnum)[keyof typeof WeightEntryScalarFieldEnum]
 
 
 export const HabitScalarFieldEnum = {
@@ -1402,6 +1491,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -1612,6 +1715,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  weightEntry?: Prisma.WeightEntryOmit
   habit?: Prisma.HabitOmit
   habitCompletion?: Prisma.HabitCompletionOmit
   task?: Prisma.TaskOmit

@@ -23,6 +23,11 @@ export * from './enums';
  */
 export type User = Prisma.UserModel
 /**
+ * Model WeightEntry
+ * 
+ */
+export type WeightEntry = Prisma.WeightEntryModel
+/**
  * Model Habit
  * 
  */

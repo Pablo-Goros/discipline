@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/WeightEntry'
 export type * from './models/Habit'
 export type * from './models/HabitCompletion'
 export type * from './models/Task'

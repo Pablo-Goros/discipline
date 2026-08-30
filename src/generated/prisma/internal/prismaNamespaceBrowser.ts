@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  WeightEntry: 'WeightEntry',
   Habit: 'Habit',
   HabitCompletion: 'HabitCompletion',
   Task: 'Task',
@@ -88,10 +89,24 @@ export const UserScalarFieldEnum = {
   timezone: 'timezone',
   timezoneConfirmedAt: 'timezoneConfirmedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  weightGoalKg: 'weightGoalKg'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const WeightEntryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  recordedOn: 'recordedOn',
+  weightKg: 'weightKg',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WeightEntryScalarFieldEnum = (typeof WeightEntryScalarFieldEnum)[keyof typeof WeightEntryScalarFieldEnum]
 
 
 export const HabitScalarFieldEnum = {

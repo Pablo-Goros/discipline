@@ -50,3 +50,17 @@ export const taskInputSchema = z.object({
     .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Choose a valid time.")
     .optional(),
 });
+
+const kilograms = z.coerce
+  .number()
+  .positive("Weight must be greater than zero.")
+  .max(1000, "Weight must be 1000 kg or less.")
+  .refine((value) => Number.isInteger(value * 100), "Use at most two decimal places.");
+
+export const weightEntrySchema = z.object({
+  recordedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a valid date."),
+  weightKg: kilograms,
+  notes: z.string().trim().max(500, "Notes must be 500 characters or less.").optional(),
+});
+
+export const weightGoalSchema = z.object({ weightGoalKg: kilograms.nullable() });
