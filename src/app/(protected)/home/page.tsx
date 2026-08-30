@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { completeHabit, undoHabitCompletion } from "@/app/actions/habits";
 import { completeTask, reopenTask } from "@/app/actions/tasks";
+import { HabitIcon } from "@/components/habits/habit-icons";
 import { habitScheduleText } from "@/components/habits/habit-schedule";
 import { isHabitEligibleOn } from "@/lib/habits";
 import { prisma } from "@/lib/prisma";
@@ -209,14 +210,20 @@ export default async function HomePage() {
                     key={habit.id}
                     className="flex items-center justify-between gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5"
                   >
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-950">
-                        {habit.icon ? `${habit.icon} ` : ""}
-                        {habit.name}
-                      </h3>
-                      <p className="mt-1 text-sm text-slate-600">
-                        {habitScheduleText(habit)}
-                      </p>
+                    <div className="flex min-w-0 items-center gap-3">
+                      {habit.icon && (
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                          <HabitIcon name={habit.icon} />
+                        </span>
+                      )}
+                      <div className="min-w-0">
+                        <h3 className="truncate text-lg font-bold text-slate-950">
+                          {habit.name}
+                        </h3>
+                        <p className="mt-1 text-sm text-slate-600">
+                          {habitScheduleText(habit)}
+                        </p>
+                      </div>
                     </div>
                     <form action={complete ? undoHabitCompletion : completeHabit}>
                       <input type="hidden" name="id" value={habit.id} />

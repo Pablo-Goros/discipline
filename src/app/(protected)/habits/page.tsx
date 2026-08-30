@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { createHabit, deleteHabit, updateHabit } from "@/app/actions/habits";
+import { createHabit } from "@/app/actions/habits";
+import { HabitActions } from "@/components/habits/habit-actions";
 import { HabitFields } from "@/components/habits/habit-fields";
+import { HabitIcon } from "@/components/habits/habit-icons";
 import { habitScheduleText } from "@/components/habits/habit-schedule";
 import { isHabitEligibleOn } from "@/lib/habits";
 import { prisma } from "@/lib/prisma";
@@ -52,28 +54,22 @@ export default async function HabitsPage() {
               key={habit.id}
               className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-xl font-bold">
-                  {habit.icon ? `${habit.icon} ` : ""}
-                  {habit.name}
-                </h2>
-                <span className="text-sm text-slate-600">
-                  {habitScheduleText(habit)}
-                </span>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  {habit.icon && (
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <HabitIcon name={habit.icon} />
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <h2 className="truncate text-xl font-bold">{habit.name}</h2>
+                    <span className="mt-0.5 block text-sm text-slate-600">
+                      {habitScheduleText(habit)}
+                    </span>
+                  </div>
+                </div>
+                <HabitActions habit={habit} />
               </div>
-              <form action={updateHabit} className="mt-5">
-                <input type="hidden" name="id" value={habit.id} />
-                <HabitFields habit={habit} />
-                <button className="mt-5 min-h-11 rounded-xl bg-slate-900 px-4 font-semibold text-white hover:bg-slate-800">
-                  Save changes
-                </button>
-              </form>
-              <form action={deleteHabit} className="mt-3">
-                <input type="hidden" name="id" value={habit.id} />
-                <button className="min-h-11 font-semibold text-red-700 hover:underline">
-                  Delete habit
-                </button>
-              </form>
               {(() => {
                 const completed = new Set(
                   habit.completions.map((item) =>

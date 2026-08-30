@@ -1,7 +1,6 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { dateForDatabase, isHabitEligibleOn } from "@/lib/habits";
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedUser } from "@/lib/session";
@@ -45,7 +44,6 @@ export async function createHabit(formData: FormData) {
   });
   revalidatePath("/home");
   revalidatePath("/habits");
-  redirect("/home");
 }
 
 export async function updateHabit(formData: FormData) {
