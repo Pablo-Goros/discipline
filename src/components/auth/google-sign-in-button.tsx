@@ -30,7 +30,7 @@ export function GoogleSignInButton() {
   return (
     <div className="mt-8">
       <button
-        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-slate-950 px-5 py-3 text-base font-semibold text-white transition hover:bg-slate-800 disabled:cursor-wait disabled:bg-slate-500"
+        className="btn-primary min-h-12 w-full disabled:cursor-wait disabled:opacity-60"
         disabled={isPending}
         onClick={signInWithGoogle}
         type="button"

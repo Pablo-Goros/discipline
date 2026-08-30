@@ -31,107 +31,102 @@ export default async function PlanPage({
   ]);
   const shouldIds = new Set(plan?.shouldTasks.map((item) => item.taskId) ?? []);
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-      <Link
-        className="text-sm font-semibold text-blue-700 hover:underline"
-        href="/home"
-      >
-        ← Today
-      </Link>
-      <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-950">
-            Daily plan
-          </h1>
-          <p className="mt-2 text-slate-600">
-            Choose one Must and up to three Should tasks.
-          </p>
-        </div>
-        <form action="/plan" className="flex items-end gap-2">
-          <label className="grid gap-1 text-sm font-semibold">
-            Date
-            <input
-              name="date"
-              type="date"
-              defaultValue={plannedFor}
-              className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 font-normal"
-            />
-          </label>
-          <button className="min-h-11 rounded-xl border border-slate-300 px-4 font-semibold hover:bg-slate-100">
-            View
-          </button>
-        </form>
-      </div>
-      <form
-        action={saveDailyPlan}
-        className="mt-8 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6"
-      >
-        <input type="hidden" name="plannedFor" value={plannedFor} />
-        <fieldset>
-          <legend className="text-lg font-bold">Must Accomplish</legend>
-          <p className="mt-1 text-sm text-slate-600">
-            One focused priority, or leave it clear.
-          </p>
-          <div className="mt-3 grid gap-2">
-            <label className="rounded-xl border border-slate-200 px-4 py-3 text-sm">
+    <main className="page-shell">
+      <div className="page-inner max-w-4xl">
+        <Link
+          className="text-sm font-semibold text-blue-700 hover:underline"
+          href="/home"
+        >
+          ← Today
+        </Link>
+        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="display-title">Daily plan</h1>
+            <p className="mt-2 text-slate-600">
+              Choose one Must and up to three Should tasks.
+            </p>
+          </div>
+          <form action="/plan" className="flex items-end gap-2">
+            <label className="grid gap-1 text-sm font-semibold">
+              Date
               <input
-                type="radio"
-                name="mustTaskId"
-                value=""
-                defaultChecked={!plan?.mustTaskId}
-                className="mr-2"
+                name="date"
+                type="date"
+                defaultValue={plannedFor}
+                className="field font-normal"
               />
-              No Must task
             </label>
-            {tasks.map((task) => (
-              <label
-                key={task.id}
-                className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium"
-              >
+            <button className="btn-secondary">View</button>
+          </form>
+        </div>
+        <form action={saveDailyPlan} className="surface-card mt-8 p-5 sm:p-6">
+          <input type="hidden" name="plannedFor" value={plannedFor} />
+          <fieldset>
+            <legend className="text-lg font-bold">Must Accomplish</legend>
+            <p className="mt-1 text-sm text-slate-600">
+              One focused priority, or leave it clear.
+            </p>
+            <div className="mt-3 grid gap-2">
+              <label className="rounded-xl border border-slate-200 px-4 py-3 text-sm">
                 <input
                   type="radio"
                   name="mustTaskId"
-                  value={task.id}
-                  defaultChecked={plan?.mustTaskId === task.id}
+                  value=""
+                  defaultChecked={!plan?.mustTaskId}
                   className="mr-2"
                 />
-                {task.title}
+                No Must task
               </label>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className="mt-8">
-          <legend className="text-lg font-bold">Should Accomplish</legend>
-          <p className="mt-1 text-sm text-slate-600">
-            Select up to three supporting tasks.
-          </p>
-          <div className="mt-3 grid gap-2">
-            {tasks.map((task) => (
-              <label
-                key={task.id}
-                className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium"
-              >
-                <input
-                  type="checkbox"
-                  name="shouldTaskIds"
-                  value={task.id}
-                  defaultChecked={shouldIds.has(task.id)}
-                  className="mr-2"
-                />
-                {task.title}
-              </label>
-            ))}
-            {tasks.length === 0 && (
-              <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
-                No active tasks. Create one in Tasks first.
-              </p>
-            )}
-          </div>
-        </fieldset>
-        <button className="mt-8 min-h-11 rounded-xl bg-blue-700 px-5 font-semibold text-white hover:bg-blue-800">
-          Save daily plan
-        </button>
-      </form>
+              {tasks.map((task) => (
+                <label
+                  key={task.id}
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium"
+                >
+                  <input
+                    type="radio"
+                    name="mustTaskId"
+                    value={task.id}
+                    defaultChecked={plan?.mustTaskId === task.id}
+                    className="mr-2"
+                  />
+                  {task.title}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="mt-8">
+            <legend className="text-lg font-bold">Should Accomplish</legend>
+            <p className="mt-1 text-sm text-slate-600">
+              Select up to three supporting tasks.
+            </p>
+            <div className="mt-3 grid gap-2">
+              {tasks.map((task) => (
+                <label
+                  key={task.id}
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium"
+                >
+                  <input
+                    type="checkbox"
+                    name="shouldTaskIds"
+                    value={task.id}
+                    defaultChecked={shouldIds.has(task.id)}
+                    className="mr-2"
+                  />
+                  {task.title}
+                </label>
+              ))}
+              {tasks.length === 0 && (
+                <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
+                  No active tasks. Create one in Tasks first.
+                </p>
+              )}
+            </div>
+          </fieldset>
+          <button className="btn-primary sticky bottom-20 mt-8 w-full sm:static sm:w-auto">
+            Save daily plan
+          </button>
+        </form>
+      </div>
     </main>
   );
 }

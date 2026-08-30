@@ -13,7 +13,7 @@ export function TaskFields({ task }: TaskFieldsProps) {
           maxLength={200}
           defaultValue={task?.title}
           placeholder="What needs doing?"
-          className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 font-normal"
+          className="field font-normal"
         />
       </label>
       <label className="grid gap-1.5 text-sm font-semibold text-slate-800">
@@ -22,7 +22,7 @@ export function TaskFields({ task }: TaskFieldsProps) {
           name="scheduledFor"
           type="date"
           defaultValue={task?.scheduledFor?.toISOString().slice(0, 10)}
-          className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 font-normal"
+          className="field font-normal"
         />
       </label>
       <label className="grid gap-1.5 text-sm font-semibold text-slate-800">
@@ -31,7 +31,7 @@ export function TaskFields({ task }: TaskFieldsProps) {
           name="scheduledTime"
           type="time"
           defaultValue={task?.scheduledTime ?? ""}
-          className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 font-normal"
+          className="field font-normal"
         />
       </label>
     </div>

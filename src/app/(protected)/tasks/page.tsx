@@ -98,52 +98,49 @@ export default async function TasksPage() {
     ["Backburner", backburner, false],
   ] as const;
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-      <Link
-        className="text-sm font-semibold text-blue-700 hover:underline"
-        href="/home"
-      >
-        ← Today
-      </Link>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950">Tasks</h1>
-      <p className="mt-2 text-slate-600">
-        Capture it now, schedule it when ready, and keep overdue work visible.
-      </p>
-      <form
-        action={createTask}
-        className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6"
-      >
-        <h2 className="text-lg font-bold">New task</h2>
-        <div className="mt-4">
-          <TaskFields />
+    <main className="page-shell">
+      <div className="page-inner max-w-4xl">
+        <Link
+          className="text-sm font-semibold text-blue-700 hover:underline"
+          href="/home"
+        >
+          ← Today
+        </Link>
+        <h1 className="display-title mt-3">Tasks</h1>
+        <p className="mt-2 text-slate-600">
+          Capture it now, schedule it when ready, and keep overdue work visible.
+        </p>
+        <form action={createTask} className="surface-card mt-6 p-5 sm:p-6">
+          <h2 className="text-lg font-bold">New task</h2>
+          <div className="mt-4">
+            <TaskFields />
+          </div>
+          <button className="btn-primary mt-5">Add task</button>
+        </form>
+        <div className="mt-8 grid gap-8">
+          {sections.map(([title, items, isOverdue]) => (
+            <section key={title}>
+              <h2
+                className={`text-lg font-bold ${isOverdue ? "text-red-800" : "text-slate-950"}`}
+              >
+                {title}{" "}
+                <span className="text-sm font-medium text-slate-500">
+                  ({items.length})
+                </span>
+              </h2>
+              <div className="mt-3 grid gap-3">
+                {items.map((task) => (
+                  <TaskCard key={task.id} task={task} overdue={isOverdue} />
+                ))}
+                {items.length === 0 && (
+                  <p className="rounded-xl bg-white px-4 py-3 text-sm text-slate-600 ring-1 ring-slate-200">
+                    Nothing here.
+                  </p>
+                )}
+              </div>
+            </section>
+          ))}
         </div>
-        <button className="mt-5 min-h-11 rounded-xl bg-blue-700 px-4 font-semibold text-white hover:bg-blue-800">
-          Add task
-        </button>
-      </form>
-      <div className="mt-8 grid gap-8">
-        {sections.map(([title, items, isOverdue]) => (
-          <section key={title}>
-            <h2
-              className={`text-lg font-bold ${isOverdue ? "text-red-800" : "text-slate-950"}`}
-            >
-              {title}{" "}
-              <span className="text-sm font-medium text-slate-500">
-                ({items.length})
-              </span>
-            </h2>
-            <div className="mt-3 grid gap-3">
-              {items.map((task) => (
-                <TaskCard key={task.id} task={task} overdue={isOverdue} />
-              ))}
-              {items.length === 0 && (
-                <p className="rounded-xl bg-white px-4 py-3 text-sm text-slate-600 ring-1 ring-slate-200">
-                  Nothing here.
-                </p>
-              )}
-            </div>
-          </section>
-        ))}
       </div>
     </main>
   );

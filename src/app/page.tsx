@@ -1,16 +1,23 @@
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
+import Image from "next/image";
 
 export default function LandingPage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl items-center px-6 py-16">
-      <section className="w-full rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200 sm:p-12">
-        <p className="text-sm font-semibold tracking-wide text-blue-700 uppercase">
-          Discipline
-        </p>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
-          A calmer way to act on today.
-        </h1>
-        <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">
+    <main className="mx-auto flex min-h-screen max-w-2xl items-center px-5 py-12">
+      <section className="surface-card w-full p-7 sm:p-12">
+        <div className="flex items-center gap-3">
+          <Image
+            src="/discipline-logo.png"
+            width={52}
+            height={52}
+            alt=""
+            className="size-13 rounded-xl object-contain"
+          />
+          <span className="font-[var(--font-serif)] text-3xl">Discipline</span>
+        </div>
+        <p className="eyebrow mt-8">Your day, with intention</p>
+        <h1 className="display-title mt-3">A calmer way to act on today.</h1>
+        <p className="mt-5 max-w-xl text-lg leading-8 text-[var(--muted)]">
           Sign in to keep your personal practice in sync across the devices you use
           every day.
         </p>
