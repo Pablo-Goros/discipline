@@ -152,17 +152,12 @@ export default async function HomePage() {
               </p>
               <h1 className="display-title mt-2">Good to see you, {user.name}.</h1>
             </div>
-            <div className="flex gap-2">
-              <Link
-                className="inline-flex min-h-11 items-center rounded-xl border border-[var(--accent)] px-4 py-2 font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)]"
-                href="/habits"
-              >
-                Habits
-              </Link>
-              <Link className="btn-primary" href="/plan">
-                Plan today
-              </Link>
-            </div>
+            <Link
+              className="inline-flex min-h-11 items-center rounded-xl border border-[var(--accent)] px-4 py-2 font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)]"
+              href="/habits"
+            >
+              Habits
+            </Link>
           </div>
           <Link
             href="/weight"
@@ -188,6 +183,17 @@ export default async function HomePage() {
               </p>
             </div>
           </Link>
+          <div className="mt-8 flex items-baseline justify-between gap-3">
+            <h2 className="text-xl font-bold text-slate-950">
+              Today&apos;s priorities
+            </h2>
+            <Link
+              className="text-sm font-semibold text-[var(--accent)] hover:underline"
+              href="/plan"
+            >
+              Edit plan
+            </Link>
+          </div>
           <TaskLane title="Must Accomplish" tasks={must} />
           <TaskLane title="Should Accomplish" tasks={should} />
           <TaskLane title="Scheduled today" tasks={scheduled} />

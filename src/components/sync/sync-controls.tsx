@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 export function SyncControls() {
   const router = useRouter();
-  const [pending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
 
   function refresh() {
     startTransition(() => {
@@ -25,19 +25,5 @@ export function SyncControls() {
     };
   });
 
-  return (
-    <div className="flex items-center gap-2">
-      <button
-        type="button"
-        onClick={refresh}
-        disabled={pending}
-        className="min-h-11 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:cursor-wait disabled:opacity-60"
-      >
-        {pending ? "Refreshing…" : "Refresh"}
-      </button>
-      <span aria-live="polite" className="sr-only">
-        {pending ? "Refreshing your latest data." : "Latest data loaded."}
-      </span>
-    </div>
-  );
+  return null;
 }

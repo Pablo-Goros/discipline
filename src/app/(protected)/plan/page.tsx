@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { saveDailyPlan } from "@/app/actions/plans";
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedUser } from "@/lib/session";
@@ -33,13 +32,7 @@ export default async function PlanPage({
   return (
     <main className="page-shell">
       <div className="page-inner max-w-4xl">
-        <Link
-          className="text-sm font-semibold text-[var(--accent)] hover:underline"
-          href="/home"
-        >
-          ← Today
-        </Link>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="display-title">Daily plan</h1>
             <p className="mt-2 text-slate-600">
