@@ -100,8 +100,10 @@ button,
   padding: 10px 14px;
   color: var(--foreground);
 }
-.field:focus {
+.field:focus,
+:is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
   border-color: var(--accent);
+  outline: none;
 }
 .btn-primary {
   display: inline-flex;
@@ -143,7 +145,14 @@ button,
   color: var(--muted);
 }
 
-:focus-visible {
+:is(
+  button,
+  a,
+  [role="button"],
+  summary,
+  input[type="checkbox"],
+  input[type="radio"]
+):focus-visible {
   outline: 3px solid color-mix(in srgb, var(--accent), white 30%);
   outline-offset: 3px;
 }
