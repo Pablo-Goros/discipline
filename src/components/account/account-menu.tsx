@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, LogOut, Settings } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
@@ -22,8 +23,38 @@ function initials(name: string) {
 }
 
 export function AccountMenu({ user, mobile = false }: AccountMenuProps) {
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function closeOnOutsideInteraction(event: PointerEvent) {
+      if (!menuRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsideInteraction);
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideInteraction);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
   return (
-    <details className="group relative [&_summary::-webkit-details-marker]:hidden">
+    <details
+      ref={menuRef}
+      open={open}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      className="group relative [&_summary::-webkit-details-marker]:hidden"
+    >
       <summary
         aria-label={mobile ? "Open account menu" : undefined}
         className={
