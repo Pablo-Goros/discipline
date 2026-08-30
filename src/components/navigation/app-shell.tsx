@@ -3,20 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  CalendarDays,
-  CheckCircle2,
-  ListTodo,
-  Scale,
-  Settings,
-  Sun,
-} from "lucide-react";
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { CheckCircle2, ListTodo, Scale, Sun } from "lucide-react";
+import { AccountMenu } from "@/components/account/account-menu";
 import { SyncControls } from "@/components/sync/sync-controls";
 
 const primary = [
   { href: "/home", label: "Today", icon: Sun },
-  { href: "/plan", label: "Plan", icon: CalendarDays },
   { href: "/tasks", label: "Tasks", icon: ListTodo },
   { href: "/habits", label: "Habits", icon: CheckCircle2 },
   { href: "/weight", label: "Weight", icon: Scale },
@@ -46,7 +38,13 @@ function NavLink({
   );
 }
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  children,
+  user,
+}: {
+  children: React.ReactNode;
+  user: { name: string; email: string };
+}) {
   return (
     <div className="min-h-screen lg:pl-[260px]">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] flex-col justify-between border-r border-[var(--border)] bg-[var(--surface-subtle)] px-6 py-10 lg:flex">
@@ -74,18 +72,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
         </div>
-        <div className="grid gap-2">
-          <Link
-            href="/settings"
-            className="flex min-h-12 items-center gap-3 rounded-lg px-4 font-medium hover:bg-white/60"
-          >
-            <Settings size={26} strokeWidth={1.8} />
-            Settings
-          </Link>
-          <div className="border-t border-[var(--border)] pt-3">
-            <SyncControls />
-            <SignOutButton />
-          </div>
+        <div className="border-t border-[var(--border)] pt-3">
+          <SyncControls />
+          <AccountMenu user={user} />
         </div>
       </aside>
       <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background),transparent_5%)] px-4 backdrop-blur lg:hidden">
@@ -102,13 +91,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
           Discipline
         </Link>
-        <Link
-          href="/settings"
-          aria-label="Settings"
-          className="grid size-11 place-items-center rounded-xl"
-        >
-          <Settings size={24} />
-        </Link>
+        <AccountMenu user={user} mobile />
       </header>
       <div>{children}</div>
       <nav

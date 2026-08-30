@@ -4,7 +4,7 @@ import { requireCurrentUser } from "@/lib/session";
 export default async function ProtectedLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  await requireCurrentUser();
+  const user = await requireCurrentUser();
 
-  return <AppShell>{children}</AppShell>;
+  return <AppShell user={{ name: user.name, email: user.email }}>{children}</AppShell>;
 }

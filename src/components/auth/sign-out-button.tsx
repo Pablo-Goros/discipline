@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
-export function SignOutButton() {
+export function SignOutButton({ icon }: { icon?: React.ReactNode }) {
   const [isPending, setIsPending] = useState(false);
 
   async function signOut() {
@@ -14,11 +14,12 @@ export function SignOutButton() {
 
   return (
     <button
-      className="min-h-11 rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:cursor-wait"
+      className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-red-50 hover:text-red-700 disabled:cursor-wait disabled:opacity-60"
       disabled={isPending}
       onClick={signOut}
       type="button"
     >
+      {icon}
       {isPending ? "Signing out…" : "Sign out"}
     </button>
   );
