@@ -169,15 +169,11 @@ export default async function HomePage() {
             <p className="text-sm font-semibold text-[var(--muted)]">{dateLabel}</p>
             <h1 className="display-title mt-1">Today</h1>
           </div>
-          <Link href="/tasks" className="btn-primary">
-            <Plus aria-hidden="true" size={19} />
-            Add task
-          </Link>
         </header>
 
         <div className="mt-8 grid items-start gap-6 min-[1180px]:grid-cols-[minmax(0,2.15fr)_minmax(17rem,1fr)]">
           <section
-            className="surface-card min-h-[32rem] p-5 sm:p-7"
+            className="surface-card flex min-h-[32rem] flex-col p-5 sm:p-7"
             aria-labelledby="today-tasks-title"
           >
             <div className="flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-5">
@@ -185,49 +181,44 @@ export default async function HomePage() {
                 <h2 id="today-tasks-title" className="text-xl font-bold text-slate-950">
                   Today&apos;s tasks
                 </h2>
-                <p className="mt-1 text-sm text-[var(--muted)]">
-                  {activeTasks === 0
-                    ? "Everything is clear."
-                    : `${activeTasks} ${activeTasks === 1 ? "task" : "tasks"} remaining`}
-                </p>
+                {activeTasks > 0 && (
+                  <p className="mt-1 text-sm text-[var(--muted)]">
+                    {activeTasks} {activeTasks === 1 ? "task" : "tasks"} remaining
+                  </p>
+                )}
               </div>
-              <Link
-                href="/plan"
-                className="text-sm font-semibold text-[var(--accent)] hover:underline"
-              >
-                Edit plan
-              </Link>
             </div>
 
-            <div className="mt-6 grid gap-6">
-              <TaskGroup title="Must accomplish" tasks={must} />
-              <TaskGroup title="Should accomplish" tasks={should} />
-              <TaskGroup title="Scheduled today" tasks={scheduled} />
-              <TaskGroup title="Overdue" tasks={overdue} />
-              {activeTasks === 0 && (
-                <div className="rounded-2xl bg-[var(--surface-subtle)] px-5 py-10 text-center">
-                  <p className="font-semibold text-slate-950">
-                    No active tasks for today.
-                  </p>
-                  <Link
-                    href="/tasks"
-                    className="mt-2 inline-block text-sm font-semibold text-[var(--accent)] hover:underline"
-                  >
-                    Add a task
-                  </Link>
-                </div>
+            <div
+              className={`mt-6 ${
+                activeTasks === 0
+                  ? "flex flex-1 items-center justify-center"
+                  : "grid gap-6"
+              }`}
+            >
+              {activeTasks === 0 ? (
+                <p className="text-center font-semibold text-slate-950">
+                  No active tasks for today.
+                </p>
+              ) : (
+                <>
+                  <TaskGroup title="Must accomplish" tasks={must} />
+                  <TaskGroup title="Should accomplish" tasks={should} />
+                  <TaskGroup title="Scheduled today" tasks={scheduled} />
+                  <TaskGroup title="Overdue" tasks={overdue} />
+                </>
               )}
             </div>
 
             <Link
               href="/tasks"
-              className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl px-2 font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)]"
+              className="btn-primary mt-7 inline-flex"
             >
               <Plus aria-hidden="true" size={19} />
               Add a task
             </Link>
 
-            <details className="group mt-5 border-t border-[var(--border)] pt-5">
+            <details className="group mt-auto border-t border-[var(--border)] pt-5">
               <summary className="flex min-h-11 cursor-pointer list-none items-center font-semibold text-slate-700">
                 <ChevronDown
                   aria-hidden="true"
