@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CheckCircle2, ListTodo, Scale, Sun } from "lucide-react";
 import { AccountMenu } from "@/components/account/account-menu";
+import { DisciplineBrand } from "@/components/navigation/discipline-brand";
 import { SyncControls } from "@/components/sync/sync-controls";
 
 const primary = [
@@ -49,19 +49,8 @@ export function AppShell({
     <div className="min-h-screen lg:pl-[260px]">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] flex-col justify-between border-r border-[var(--border)] bg-[var(--surface-subtle)] px-6 py-10 lg:flex">
         <div>
-          <Link
-            href="/home"
-            className="flex items-center gap-3"
-            aria-label="Discipline home"
-          >
-            <Image
-              src="/discipline-logo.png"
-              width={44}
-              height={44}
-              alt=""
-              className="h-11 w-11 rounded-xl object-contain"
-            />
-            <span className="font-[var(--font-serif)] text-3xl">Discipline</span>
+          <Link href="/home" className="flex items-center" aria-label="Discipline home">
+            <DisciplineBrand />
           </Link>
           <p className="mt-1 pl-14 text-[10px] font-semibold tracking-wider text-[var(--muted)]">
             PLAN. PRACTICE. PROGRESS.
@@ -78,18 +67,8 @@ export function AppShell({
         </div>
       </aside>
       <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background),transparent_5%)] px-4 backdrop-blur lg:hidden">
-        <Link
-          href="/home"
-          className="flex items-center gap-2 font-[var(--font-serif)] text-2xl"
-        >
-          <Image
-            src="/discipline-logo.png"
-            width={36}
-            height={36}
-            alt=""
-            className="h-9 w-9 rounded-lg object-contain"
-          />
-          Discipline
+        <Link href="/home" className="flex items-center" aria-label="Discipline home">
+          <DisciplineBrand mobile />
         </Link>
         <AccountMenu user={user} mobile />
       </header>
