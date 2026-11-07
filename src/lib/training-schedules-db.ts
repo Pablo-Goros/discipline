@@ -1,6 +1,11 @@
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-import { addScheduleDays, recurringDates, scheduleDate } from "@/lib/training-schedule";
+import {
+  addScheduleDays,
+  recurringDates,
+  recurringDatesOutsideExceptions,
+  scheduleDate,
+} from "@/lib/training-schedule";
 
 const day = (date: Date) => date.toISOString().slice(0, 10);
 
@@ -10,6 +15,7 @@ export async function expandRoutineSchedule(
   userId: string,
   routineId: string,
   through: string,
+  from?: string,
 ) {
   const rules = await tx.trainingSchedule.findMany({
     where: { userId, routineId },
@@ -20,7 +26,20 @@ export async function expandRoutineSchedule(
       rule.endsBefore && day(rule.endsBefore) <= through
         ? addScheduleDays(day(rule.endsBefore), -1)
         : through;
-    const dates = recurringDates(day(rule.startsOn), end, rule.weekdays);
+    const exceptions = await tx.trainingOccurrence.findMany({
+      where: { userId, routineId, isException: true, cancelled: false },
+    });
+    const dates = recurringDatesOutsideExceptions(
+      recurringDates(
+        from && from > day(rule.startsOn) ? from : day(rule.startsOn),
+        end,
+        rule.weekdays,
+      ),
+      exceptions.map((occurrence) => ({
+        originalDate: day(occurrence.originalDate),
+        scheduledDate: day(occurrence.scheduledDate),
+      })),
+    );
     await tx.trainingOccurrence.createMany({
       data: dates.map((date) => ({
         userId,

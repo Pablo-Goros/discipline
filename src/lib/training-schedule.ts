@@ -36,3 +36,17 @@ export function recurringDates(
   }
   return result;
 }
+
+/** A moved occurrence occupies both its source identity and effective destination; skips retain their place. */
+export function recurringDatesOutsideExceptions(
+  dates: readonly string[],
+  exceptions: readonly { originalDate: string; scheduledDate: string }[],
+): string[] {
+  const reserved = new Set(
+    exceptions.flatMap((occurrence) => [
+      occurrence.originalDate,
+      occurrence.scheduledDate,
+    ]),
+  );
+  return dates.filter((date) => !reserved.has(date));
+}
