@@ -1,7 +1,7 @@
 # 04: Finish workouts and review completed sessions
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 

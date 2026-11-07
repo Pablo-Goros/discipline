@@ -1,7 +1,7 @@
 # 03: Record sets with reliable autosaving
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -25,3 +25,5 @@ Deliver set storage and constraints, revision-checked draft mutation contracts, 
 ## Blocked by
 
 - [02: Start, resume, and discard workout drafts](02-start-resume-and-discard-workout-drafts.md)
+
+Verification: integrated checks passed; browser/migration execution pending under user-authorized bypass.
