@@ -1,7 +1,7 @@
 # 02: Start, resume, and discard workout drafts
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 

@@ -1,7 +1,7 @@
 # 01: Create exercises and manage routines
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -26,3 +26,5 @@ Follow the [domain glossary](../../../../GLOSSARY.md) and the spec's implementat
 ## Blocked by
 
 None
+
+Verification: source checks passed. Authenticated Playwright and isolated migration execution pending (missing browser/test database credentials); bypass authorized by user.

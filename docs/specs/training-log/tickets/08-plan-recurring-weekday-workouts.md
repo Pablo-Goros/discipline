@@ -1,7 +1,7 @@
 # 08: Plan recurring weekday workouts
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 
