@@ -1,7 +1,7 @@
 # 08: Plan recurring weekday workouts
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -25,3 +25,5 @@ Deliver owned schedule/occurrence persistence and migrations, validated schedule
 ## Blocked by
 
 - [01: Create exercises and manage routines](01-create-exercises-and-manage-routines.md)
+
+Verification: integrated checks passed; browser/migration execution pending under user-authorized bypass.

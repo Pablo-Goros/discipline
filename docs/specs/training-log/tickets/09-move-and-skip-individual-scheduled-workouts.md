@@ -1,7 +1,7 @@
 # 09: Move and skip individual scheduled workouts
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 
