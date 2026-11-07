@@ -410,7 +410,9 @@ export const ModelName = {
   RateLimit: 'RateLimit',
   Exercise: 'Exercise',
   Routine: 'Routine',
-  RoutineExercise: 'RoutineExercise'
+  RoutineExercise: 'RoutineExercise',
+  TrainingSchedule: 'TrainingSchedule',
+  TrainingOccurrence: 'TrainingOccurrence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "weightEntry" | "habit" | "habitCompletion" | "task" | "dailyPlan" | "dailyPlanShould" | "session" | "account" | "verification" | "rateLimit" | "exercise" | "routine" | "routineExercise"
+    modelProps: "user" | "weightEntry" | "habit" | "habitCompletion" | "task" | "dailyPlan" | "dailyPlanShould" | "session" | "account" | "verification" | "rateLimit" | "exercise" | "routine" | "routineExercise" | "trainingSchedule" | "trainingOccurrence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1466,6 +1468,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TrainingSchedule: {
+      payload: Prisma.$TrainingSchedulePayload<ExtArgs>
+      fields: Prisma.TrainingScheduleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrainingScheduleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrainingScheduleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload>
+        }
+        findFirst: {
+          args: Prisma.TrainingScheduleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrainingScheduleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload>
+        }
+        findMany: {
+          args: Prisma.TrainingScheduleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload>[]
+        }
+        create: {
+          args: Prisma.TrainingScheduleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload>
+        }
+        createMany: {
+          args: Prisma.TrainingScheduleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrainingScheduleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload>[]
+        }
+        delete: {
+          args: Prisma.TrainingScheduleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload>
+        }
+        update: {
+          args: Prisma.TrainingScheduleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload>
+        }
+        deleteMany: {
+          args: Prisma.TrainingScheduleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrainingScheduleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrainingScheduleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload>[]
+        }
+        upsert: {
+          args: Prisma.TrainingScheduleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingSchedulePayload>
+        }
+        aggregate: {
+          args: Prisma.TrainingScheduleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainingSchedule>
+        }
+        groupBy: {
+          args: Prisma.TrainingScheduleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingScheduleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrainingScheduleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingScheduleCountAggregateOutputType> | number
+        }
+      }
+    }
+    TrainingOccurrence: {
+      payload: Prisma.$TrainingOccurrencePayload<ExtArgs>
+      fields: Prisma.TrainingOccurrenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrainingOccurrenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrainingOccurrenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload>
+        }
+        findFirst: {
+          args: Prisma.TrainingOccurrenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrainingOccurrenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload>
+        }
+        findMany: {
+          args: Prisma.TrainingOccurrenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload>[]
+        }
+        create: {
+          args: Prisma.TrainingOccurrenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload>
+        }
+        createMany: {
+          args: Prisma.TrainingOccurrenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrainingOccurrenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload>[]
+        }
+        delete: {
+          args: Prisma.TrainingOccurrenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload>
+        }
+        update: {
+          args: Prisma.TrainingOccurrenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload>
+        }
+        deleteMany: {
+          args: Prisma.TrainingOccurrenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrainingOccurrenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrainingOccurrenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload>[]
+        }
+        upsert: {
+          args: Prisma.TrainingOccurrenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingOccurrencePayload>
+        }
+        aggregate: {
+          args: Prisma.TrainingOccurrenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainingOccurrence>
+        }
+        groupBy: {
+          args: Prisma.TrainingOccurrenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingOccurrenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrainingOccurrenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingOccurrenceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1684,6 +1834,33 @@ export const RoutineExerciseScalarFieldEnum = {
 } as const
 
 export type RoutineExerciseScalarFieldEnum = (typeof RoutineExerciseScalarFieldEnum)[keyof typeof RoutineExerciseScalarFieldEnum]
+
+
+export const TrainingScheduleScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  routineId: 'routineId',
+  weekdays: 'weekdays',
+  startsOn: 'startsOn',
+  endsBefore: 'endsBefore'
+} as const
+
+export type TrainingScheduleScalarFieldEnum = (typeof TrainingScheduleScalarFieldEnum)[keyof typeof TrainingScheduleScalarFieldEnum]
+
+
+export const TrainingOccurrenceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  routineId: 'routineId',
+  scheduleId: 'scheduleId',
+  originalDate: 'originalDate',
+  scheduledDate: 'scheduledDate',
+  isException: 'isException',
+  skipped: 'skipped',
+  cancelled: 'cancelled'
+} as const
+
+export type TrainingOccurrenceScalarFieldEnum = (typeof TrainingOccurrenceScalarFieldEnum)[keyof typeof TrainingOccurrenceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1999,6 +2176,8 @@ export type GlobalOmitConfig = {
   exercise?: Prisma.ExerciseOmit
   routine?: Prisma.RoutineOmit
   routineExercise?: Prisma.RoutineExerciseOmit
+  trainingSchedule?: Prisma.TrainingScheduleOmit
+  trainingOccurrence?: Prisma.TrainingOccurrenceOmit
 }
 
 /* Types for Logging */

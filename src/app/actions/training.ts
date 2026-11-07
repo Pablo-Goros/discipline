@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { localCalendarDate } from "@/lib/timezone";
+import { stopRoutineSchedule } from "@/lib/training-schedules-db";
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedUser } from "@/lib/session";
 
@@ -23,6 +25,7 @@ export async function createExercise(form: FormData) {
   });
   await prisma.exercise.create({ data: { ...data, userId: user.id } });
   revalidatePath("/training");
+  revalidatePath("/home");
 }
 
 export async function renameExercise(form: FormData) {
@@ -36,6 +39,7 @@ export async function renameExercise(form: FormData) {
   });
   if (!result.count) throw new Error("Exercise not found.");
   revalidatePath("/training");
+  revalidatePath("/home");
 }
 
 export async function saveRoutine(form: FormData) {
@@ -73,6 +77,7 @@ export async function saveRoutine(form: FormData) {
     });
   });
   revalidatePath("/training");
+  revalidatePath("/home");
 }
 
 export async function archiveRoutine(form: FormData) {
@@ -83,7 +88,9 @@ export async function archiveRoutine(form: FormData) {
       { id: string }[]
     >`SELECT id FROM routines WHERE id = ${id} AND "userId" = ${user.id} FOR UPDATE`;
     if (!rows.length) throw new Error("Routine not found.");
+    await stopRoutineSchedule(tx, user.id, id, localCalendarDate(user.timezone!));
     await tx.routine.update({ where: { id }, data: { archivedAt: new Date() } });
   });
   revalidatePath("/training");
+  revalidatePath("/home");
 }

@@ -1,3 +1,5 @@
+import { TrainingScheduleSection } from "@/components/training/training-schedule-section";
+import { localCalendarDate } from "@/lib/timezone";
 import {
   archiveRoutine,
   createExercise,
@@ -82,6 +84,10 @@ export default async function TrainingPage() {
             </article>
           ))}
         </section>
+        <TrainingScheduleSection
+          userId={user.id}
+          today={localCalendarDate(user.timezone!)}
+        />
         <section className="surface-card space-y-4 p-5" aria-label="Exercises">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold">Exercises</h2>

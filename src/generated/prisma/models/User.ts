@@ -262,6 +262,8 @@ export type UserWhereInput = {
   habitCompletions?: Prisma.HabitCompletionListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   dailyPlans?: Prisma.DailyPlanListRelationFilter
+  trainingSchedules?: Prisma.TrainingScheduleListRelationFilter
+  trainingOccurrences?: Prisma.TrainingOccurrenceListRelationFilter
   weightEntries?: Prisma.WeightEntryListRelationFilter
   exercises?: Prisma.ExerciseListRelationFilter
   routines?: Prisma.RoutineListRelationFilter
@@ -284,6 +286,8 @@ export type UserOrderByWithRelationInput = {
   habitCompletions?: Prisma.HabitCompletionOrderByRelationAggregateInput
   tasks?: Prisma.TaskOrderByRelationAggregateInput
   dailyPlans?: Prisma.DailyPlanOrderByRelationAggregateInput
+  trainingSchedules?: Prisma.TrainingScheduleOrderByRelationAggregateInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceOrderByRelationAggregateInput
   weightEntries?: Prisma.WeightEntryOrderByRelationAggregateInput
   exercises?: Prisma.ExerciseOrderByRelationAggregateInput
   routines?: Prisma.RoutineOrderByRelationAggregateInput
@@ -309,6 +313,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   habitCompletions?: Prisma.HabitCompletionListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   dailyPlans?: Prisma.DailyPlanListRelationFilter
+  trainingSchedules?: Prisma.TrainingScheduleListRelationFilter
+  trainingOccurrences?: Prisma.TrainingOccurrenceListRelationFilter
   weightEntries?: Prisma.WeightEntryListRelationFilter
   exercises?: Prisma.ExerciseListRelationFilter
   routines?: Prisma.RoutineListRelationFilter
@@ -365,6 +371,8 @@ export type UserCreateInput = {
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
@@ -387,6 +395,8 @@ export type UserUncheckedCreateInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
@@ -409,6 +419,8 @@ export type UserUpdateInput = {
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
@@ -431,6 +443,8 @@ export type UserUncheckedUpdateInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
@@ -681,6 +695,34 @@ export type UserUpdateOneRequiredWithoutRoutinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRoutinesInput, Prisma.UserUpdateWithoutRoutinesInput>, Prisma.UserUncheckedUpdateWithoutRoutinesInput>
 }
 
+export type UserCreateNestedOneWithoutTrainingSchedulesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTrainingSchedulesInput, Prisma.UserUncheckedCreateWithoutTrainingSchedulesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTrainingSchedulesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTrainingSchedulesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTrainingSchedulesInput, Prisma.UserUncheckedCreateWithoutTrainingSchedulesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTrainingSchedulesInput
+  upsert?: Prisma.UserUpsertWithoutTrainingSchedulesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTrainingSchedulesInput, Prisma.UserUpdateWithoutTrainingSchedulesInput>, Prisma.UserUncheckedUpdateWithoutTrainingSchedulesInput>
+}
+
+export type UserCreateNestedOneWithoutTrainingOccurrencesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTrainingOccurrencesInput, Prisma.UserUncheckedCreateWithoutTrainingOccurrencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTrainingOccurrencesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTrainingOccurrencesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTrainingOccurrencesInput, Prisma.UserUncheckedCreateWithoutTrainingOccurrencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTrainingOccurrencesInput
+  upsert?: Prisma.UserUpsertWithoutTrainingOccurrencesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTrainingOccurrencesInput, Prisma.UserUpdateWithoutTrainingOccurrencesInput>, Prisma.UserUncheckedUpdateWithoutTrainingOccurrencesInput>
+}
+
 export type UserCreateWithoutWeightEntriesInput = {
   id: string
   name: string
@@ -698,6 +740,8 @@ export type UserCreateWithoutWeightEntriesInput = {
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
 }
@@ -719,6 +763,8 @@ export type UserUncheckedCreateWithoutWeightEntriesInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
 }
@@ -756,6 +802,8 @@ export type UserUpdateWithoutWeightEntriesInput = {
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
 }
@@ -777,6 +825,8 @@ export type UserUncheckedUpdateWithoutWeightEntriesInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -797,6 +847,8 @@ export type UserCreateWithoutHabitsInput = {
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
@@ -818,6 +870,8 @@ export type UserUncheckedCreateWithoutHabitsInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
@@ -855,6 +909,8 @@ export type UserUpdateWithoutHabitsInput = {
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
@@ -876,6 +932,8 @@ export type UserUncheckedUpdateWithoutHabitsInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
@@ -897,6 +955,8 @@ export type UserCreateWithoutHabitCompletionsInput = {
   habits?: Prisma.HabitCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
@@ -918,6 +978,8 @@ export type UserUncheckedCreateWithoutHabitCompletionsInput = {
   habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
@@ -955,6 +1017,8 @@ export type UserUpdateWithoutHabitCompletionsInput = {
   habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
@@ -976,6 +1040,8 @@ export type UserUncheckedUpdateWithoutHabitCompletionsInput = {
   habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
@@ -997,6 +1063,8 @@ export type UserCreateWithoutTasksInput = {
   habits?: Prisma.HabitCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
@@ -1018,6 +1086,8 @@ export type UserUncheckedCreateWithoutTasksInput = {
   habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
@@ -1055,6 +1125,8 @@ export type UserUpdateWithoutTasksInput = {
   habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
@@ -1076,6 +1148,8 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
@@ -1097,6 +1171,8 @@ export type UserCreateWithoutDailyPlansInput = {
   habits?: Prisma.HabitCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
@@ -1118,6 +1194,8 @@ export type UserUncheckedCreateWithoutDailyPlansInput = {
   habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
@@ -1155,6 +1233,8 @@ export type UserUpdateWithoutDailyPlansInput = {
   habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
@@ -1176,6 +1256,8 @@ export type UserUncheckedUpdateWithoutDailyPlansInput = {
   habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
@@ -1197,6 +1279,8 @@ export type UserCreateWithoutSessionsInput = {
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
@@ -1218,6 +1302,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
@@ -1255,6 +1341,8 @@ export type UserUpdateWithoutSessionsInput = {
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
@@ -1276,6 +1364,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
@@ -1297,6 +1387,8 @@ export type UserCreateWithoutAccountsInput = {
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
@@ -1318,6 +1410,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
@@ -1355,6 +1449,8 @@ export type UserUpdateWithoutAccountsInput = {
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
@@ -1376,6 +1472,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
@@ -1398,6 +1496,8 @@ export type UserCreateWithoutExercisesInput = {
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
 }
@@ -1419,6 +1519,8 @@ export type UserUncheckedCreateWithoutExercisesInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
   routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1456,6 +1558,8 @@ export type UserUpdateWithoutExercisesInput = {
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
 }
@@ -1477,6 +1581,8 @@ export type UserUncheckedUpdateWithoutExercisesInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
   routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1498,6 +1604,8 @@ export type UserCreateWithoutRoutinesInput = {
   habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
 }
@@ -1519,6 +1627,8 @@ export type UserUncheckedCreateWithoutRoutinesInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
   weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1556,6 +1666,8 @@ export type UserUpdateWithoutRoutinesInput = {
   habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
 }
@@ -1577,8 +1689,226 @@ export type UserUncheckedUpdateWithoutRoutinesInput = {
   habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTrainingSchedulesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  timezone?: string | null
+  timezoneConfirmedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  habits?: Prisma.HabitCreateNestedManyWithoutUserInput
+  habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTrainingSchedulesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  timezone?: string | null
+  timezoneConfirmedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
+  habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTrainingSchedulesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTrainingSchedulesInput, Prisma.UserUncheckedCreateWithoutTrainingSchedulesInput>
+}
+
+export type UserUpsertWithoutTrainingSchedulesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTrainingSchedulesInput, Prisma.UserUncheckedUpdateWithoutTrainingSchedulesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTrainingSchedulesInput, Prisma.UserUncheckedCreateWithoutTrainingSchedulesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTrainingSchedulesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTrainingSchedulesInput, Prisma.UserUncheckedUpdateWithoutTrainingSchedulesInput>
+}
+
+export type UserUpdateWithoutTrainingSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
+  habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTrainingSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
+  habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingOccurrences?: Prisma.TrainingOccurrenceUncheckedUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTrainingOccurrencesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  timezone?: string | null
+  timezoneConfirmedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  habits?: Prisma.HabitCreateNestedManyWithoutUserInput
+  habitCompletions?: Prisma.HabitCompletionCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTrainingOccurrencesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  timezone?: string | null
+  timezoneConfirmedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  weightGoalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  habits?: Prisma.HabitUncheckedCreateNestedManyWithoutUserInput
+  habitCompletions?: Prisma.HabitCompletionUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedCreateNestedManyWithoutUserInput
+  weightEntries?: Prisma.WeightEntryUncheckedCreateNestedManyWithoutUserInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTrainingOccurrencesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTrainingOccurrencesInput, Prisma.UserUncheckedCreateWithoutTrainingOccurrencesInput>
+}
+
+export type UserUpsertWithoutTrainingOccurrencesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTrainingOccurrencesInput, Prisma.UserUncheckedUpdateWithoutTrainingOccurrencesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTrainingOccurrencesInput, Prisma.UserUncheckedCreateWithoutTrainingOccurrencesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTrainingOccurrencesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTrainingOccurrencesInput, Prisma.UserUncheckedUpdateWithoutTrainingOccurrencesInput>
+}
+
+export type UserUpdateWithoutTrainingOccurrencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  habits?: Prisma.HabitUpdateManyWithoutUserNestedInput
+  habitCompletions?: Prisma.HabitCompletionUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTrainingOccurrencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezoneConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  weightGoalKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  habits?: Prisma.HabitUncheckedUpdateManyWithoutUserNestedInput
+  habitCompletions?: Prisma.HabitCompletionUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  trainingSchedules?: Prisma.TrainingScheduleUncheckedUpdateManyWithoutUserNestedInput
+  weightEntries?: Prisma.WeightEntryUncheckedUpdateManyWithoutUserNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1593,6 +1923,8 @@ export type UserCountOutputType = {
   habitCompletions: number
   tasks: number
   dailyPlans: number
+  trainingSchedules: number
+  trainingOccurrences: number
   weightEntries: number
   exercises: number
   routines: number
@@ -1605,6 +1937,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   habitCompletions?: boolean | UserCountOutputTypeCountHabitCompletionsArgs
   tasks?: boolean | UserCountOutputTypeCountTasksArgs
   dailyPlans?: boolean | UserCountOutputTypeCountDailyPlansArgs
+  trainingSchedules?: boolean | UserCountOutputTypeCountTrainingSchedulesArgs
+  trainingOccurrences?: boolean | UserCountOutputTypeCountTrainingOccurrencesArgs
   weightEntries?: boolean | UserCountOutputTypeCountWeightEntriesArgs
   exercises?: boolean | UserCountOutputTypeCountExercisesArgs
   routines?: boolean | UserCountOutputTypeCountRoutinesArgs
@@ -1665,6 +1999,20 @@ export type UserCountOutputTypeCountDailyPlansArgs<ExtArgs extends runtime.Types
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountTrainingSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TrainingScheduleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTrainingOccurrencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TrainingOccurrenceWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountWeightEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.WeightEntryWhereInput
 }
@@ -1701,6 +2049,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   habitCompletions?: boolean | Prisma.User$habitCompletionsArgs<ExtArgs>
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
   dailyPlans?: boolean | Prisma.User$dailyPlansArgs<ExtArgs>
+  trainingSchedules?: boolean | Prisma.User$trainingSchedulesArgs<ExtArgs>
+  trainingOccurrences?: boolean | Prisma.User$trainingOccurrencesArgs<ExtArgs>
   weightEntries?: boolean | Prisma.User$weightEntriesArgs<ExtArgs>
   exercises?: boolean | Prisma.User$exercisesArgs<ExtArgs>
   routines?: boolean | Prisma.User$routinesArgs<ExtArgs>
@@ -1754,6 +2104,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   habitCompletions?: boolean | Prisma.User$habitCompletionsArgs<ExtArgs>
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
   dailyPlans?: boolean | Prisma.User$dailyPlansArgs<ExtArgs>
+  trainingSchedules?: boolean | Prisma.User$trainingSchedulesArgs<ExtArgs>
+  trainingOccurrences?: boolean | Prisma.User$trainingOccurrencesArgs<ExtArgs>
   weightEntries?: boolean | Prisma.User$weightEntriesArgs<ExtArgs>
   exercises?: boolean | Prisma.User$exercisesArgs<ExtArgs>
   routines?: boolean | Prisma.User$routinesArgs<ExtArgs>
@@ -1771,6 +2123,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     habitCompletions: Prisma.$HabitCompletionPayload<ExtArgs>[]
     tasks: Prisma.$TaskPayload<ExtArgs>[]
     dailyPlans: Prisma.$DailyPlanPayload<ExtArgs>[]
+    trainingSchedules: Prisma.$TrainingSchedulePayload<ExtArgs>[]
+    trainingOccurrences: Prisma.$TrainingOccurrencePayload<ExtArgs>[]
     weightEntries: Prisma.$WeightEntryPayload<ExtArgs>[]
     exercises: Prisma.$ExercisePayload<ExtArgs>[]
     routines: Prisma.$RoutinePayload<ExtArgs>[]
@@ -2186,6 +2540,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   habitCompletions<T extends Prisma.User$habitCompletionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$habitCompletionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HabitCompletionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tasks<T extends Prisma.User$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dailyPlans<T extends Prisma.User$dailyPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dailyPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  trainingSchedules<T extends Prisma.User$trainingSchedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$trainingSchedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  trainingOccurrences<T extends Prisma.User$trainingOccurrencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$trainingOccurrencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingOccurrencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   weightEntries<T extends Prisma.User$weightEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$weightEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WeightEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exercises<T extends Prisma.User$exercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$exercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   routines<T extends Prisma.User$routinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$routinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoutinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2762,6 +3118,54 @@ export type User$dailyPlansArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.DailyPlanScalarFieldEnum | Prisma.DailyPlanScalarFieldEnum[]
+}
+
+/**
+ * User.trainingSchedules
+ */
+export type User$trainingSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingSchedule
+   */
+  select?: Prisma.TrainingScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingSchedule
+   */
+  omit?: Prisma.TrainingScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingScheduleInclude<ExtArgs> | null
+  where?: Prisma.TrainingScheduleWhereInput
+  orderBy?: Prisma.TrainingScheduleOrderByWithRelationInput | Prisma.TrainingScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.TrainingScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TrainingScheduleScalarFieldEnum | Prisma.TrainingScheduleScalarFieldEnum[]
+}
+
+/**
+ * User.trainingOccurrences
+ */
+export type User$trainingOccurrencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingOccurrence
+   */
+  select?: Prisma.TrainingOccurrenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingOccurrence
+   */
+  omit?: Prisma.TrainingOccurrenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingOccurrenceInclude<ExtArgs> | null
+  where?: Prisma.TrainingOccurrenceWhereInput
+  orderBy?: Prisma.TrainingOccurrenceOrderByWithRelationInput | Prisma.TrainingOccurrenceOrderByWithRelationInput[]
+  cursor?: Prisma.TrainingOccurrenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TrainingOccurrenceScalarFieldEnum | Prisma.TrainingOccurrenceScalarFieldEnum[]
 }
 
 /**

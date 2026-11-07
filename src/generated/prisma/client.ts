@@ -111,3 +111,13 @@ export type Routine = Prisma.RoutineModel
  * 
  */
 export type RoutineExercise = Prisma.RoutineExerciseModel
+/**
+ * Model TrainingSchedule
+ * 
+ */
+export type TrainingSchedule = Prisma.TrainingScheduleModel
+/**
+ * Model TrainingOccurrence
+ * 
+ */
+export type TrainingOccurrence = Prisma.TrainingOccurrenceModel
