@@ -1,3 +1,4 @@
+import { TrainingConsistencySection } from "@/components/training/training-consistency-section";
 import Link from "next/link";
 import { startWorkout } from "@/app/actions/workouts";
 import { TrainingScheduleSection } from "@/components/training/training-schedule-section";
@@ -127,6 +128,11 @@ export default async function TrainingPage() {
             </article>
           ))}
         </section>
+        <TrainingConsistencySection
+          userId={user.id}
+          today={localCalendarDate(user.timezone!)}
+          workouts={completed}
+        />
         <TrainingScheduleSection
           userId={user.id}
           today={localCalendarDate(user.timezone!)}

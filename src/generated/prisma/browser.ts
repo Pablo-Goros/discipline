@@ -112,3 +112,8 @@ export type TrainingSchedule = Prisma.TrainingScheduleModel
  * 
  */
 export type TrainingOccurrence = Prisma.TrainingOccurrenceModel
+/**
+ * Model TrainingGoal
+ * 
+ */
+export type TrainingGoal = Prisma.TrainingGoalModel
