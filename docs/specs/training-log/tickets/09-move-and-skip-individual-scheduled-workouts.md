@@ -1,7 +1,7 @@
 # 09: Move and skip individual scheduled workouts
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -25,3 +25,5 @@ Deliver durable exception state and constraints, owner-scoped move/skip actions,
 ## Blocked by
 
 - [08: Plan recurring weekday workouts](08-plan-recurring-weekday-workouts.md)
+
+Verification: integrated checks passed; browser execution pending under user-authorized bypass.
