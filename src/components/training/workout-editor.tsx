@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { readWorkoutDraft, saveWorkoutDraft } from "@/app/actions/workouts";
+import {
+  finishWorkout,
+  readWorkoutDraft,
+  saveWorkoutDraft,
+} from "@/app/actions/workouts";
+import { useRouter } from "next/navigation";
 import { workoutChangesSchema, type WorkoutEditorData } from "@/lib/training";
 
 export function WorkoutEditor({
@@ -11,6 +16,8 @@ export function WorkoutEditor({
   initial: WorkoutEditorData;
   today: string;
 }) {
+  const router = useRouter();
+  const [finishing, setFinishing] = useState(false);
   const [data, setData] = useState(initial);
   const [revision, setRevision] = useState(initial.revision);
   const [status, setStatus] = useState("Saved");
@@ -125,6 +132,33 @@ export function WorkoutEditor({
     }
   }
 
+  async function finish() {
+    if (status !== "Saved" || inFlight.current || finishing || conflict) return;
+    setFinishing(true);
+    setMessage("");
+    try {
+      const result = await finishWorkout(data.id, revision);
+      if (result.status === "completed") {
+        router.refresh();
+        return;
+      }
+      if (result.status === "conflict") {
+        setConflict(result.workout);
+        setStatus("Conflict");
+        setMessage(
+          "Another device changed this workout. Reconcile the saved version before finishing.",
+        );
+      } else if (result.status !== "saved") {
+        setMessage(result.message);
+        if (result.status === "unavailable") setStatus("Unavailable");
+      }
+    } catch {
+      setMessage(
+        "Unable to finish. Retry when connected; your saved workout is retained.",
+      );
+    }
+    setFinishing(false);
+  }
   function updateSets(
     index: number,
     sets: WorkoutEditorData["exercises"][number]["sets"],
@@ -139,184 +173,207 @@ export function WorkoutEditor({
 
   return (
     <section className="space-y-4" aria-label="Workout logging">
-      <div className="surface-card space-y-3 p-5">
-        <label className="grid gap-1 font-semibold">
-          Training date
-          <input
-            className="field"
-            type="date"
-            max={today}
-            value={data.trainingOn}
-            onChange={(event) => edit({ ...data, trainingOn: event.target.value })}
-          />
-        </label>
-        <p role="status" aria-live="polite" className="font-semibold">
-          {status}
-        </p>
-        {message && (
-          <p role="alert" className="text-sm text-[var(--danger)]">
-            {message}
+      <fieldset disabled={finishing} className="min-w-0 space-y-4">
+        <div className="surface-card space-y-3 p-5">
+          <label className="grid gap-1 font-semibold">
+            Training date
+            <input
+              className="field"
+              type="date"
+              max={today}
+              value={data.trainingOn}
+              onChange={(event) => edit({ ...data, trainingOn: event.target.value })}
+            />
+          </label>
+          <p role="status" aria-live="polite" className="font-semibold">
+            {status}
           </p>
-        )}
-        {status === "Save failed" && (
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={() => setStatus("Unsaved changes")}
-          >
-            Retry save
-          </button>
-        )}
-        {status !== "Saved" && (
-          <button
-            type="button"
-            className="btn-secondary"
-            disabled={status === "Saving"}
-            onClick={checkSaved}
-          >
-            Compare current saved values
-          </button>
-        )}
-      </div>
-      {conflict && (
-        <section
-          className="surface-card space-y-3 border-amber-500 p-5"
-          aria-label="Current saved workout"
-        >
-          <h2 className="text-lg font-semibold">Current saved version</h2>
-          <p>Training date: {conflict.trainingOn}</p>
-          {conflict.exercises.map((exercise) => (
-            <div key={exercise.id}>
-              <h3 className="font-semibold">{exercise.name}</h3>
-              <ul>
-                {exercise.sets.map((set, index) => (
-                  <li key={index}>
-                    {set.value}{" "}
-                    {exercise.measurement === "SECONDS" ? "seconds" : "repetitions"} ·{" "}
-                    {set.weightKg} kg
-                  </li>
-                ))}
-              </ul>
-              {!exercise.sets.length && <p>No sets recorded</p>}
-            </div>
-          ))}
-          <p className="muted text-sm">
-            Review and adjust your unsaved values below before saving them over this
-            version.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => {
-                setData(conflict);
-                setRevision(conflict.revision);
-                setConflict(null);
-                setStatus("Saved");
-                setMessage("");
-              }}
-            >
-              Use saved version
-            </button>
+          {message && (
+            <p role="alert" className="text-sm text-[var(--danger)]">
+              {message}
+            </p>
+          )}
+          {status === "Save failed" && (
             <button
               type="button"
               className="btn-primary"
-              onClick={() => {
-                setRevision(conflict.revision);
-                setConflict(null);
-                setStatus("Unsaved changes");
-                setMessage("");
-              }}
+              onClick={() => setStatus("Unsaved changes")}
             >
-              Save my reconciled values
+              Retry save
             </button>
-          </div>
-        </section>
-      )}
-      {data.exercises.map((exercise, exerciseIndex) => (
-        <section
-          className="surface-card space-y-3 p-5"
-          key={exercise.id}
-          aria-label={exercise.name}
-        >
-          <h2 className="text-xl font-semibold">{exercise.name}</h2>
-          <p className="muted text-sm">
-            {exercise.measurement === "SECONDS" ? "Seconds" : "Repetitions"} · optional
-            kilograms
-          </p>
-          {exercise.sets.map((set, setIndex) => (
-            <div
-              key={setIndex}
-              className="grid grid-cols-2 items-end gap-3 rounded-xl border border-[var(--border)] p-3 sm:grid-cols-[1fr_1fr_auto]"
+          )}
+          {status !== "Saved" && (
+            <button
+              type="button"
+              className="btn-secondary"
+              disabled={status === "Saving"}
+              onClick={checkSaved}
             >
-              <label className="grid gap-1 text-sm font-semibold">
-                Set {setIndex + 1}{" "}
-                {exercise.measurement === "SECONDS" ? "seconds" : "repetitions"}
-                <input
-                  className="field"
-                  type="number"
-                  min="1"
-                  step="1"
-                  required
-                  value={set.value}
-                  onChange={(event) =>
-                    updateSets(
-                      exerciseIndex,
-                      exercise.sets.map((entry, i) =>
-                        i === setIndex
-                          ? { ...entry, value: event.target.value }
-                          : entry,
-                      ),
-                    )
-                  }
-                />
-              </label>
-              <label className="grid gap-1 text-sm font-semibold">
-                Set {setIndex + 1} weight (kg)
-                <input
-                  className="field"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={set.weightKg}
-                  onChange={(event) =>
-                    updateSets(
-                      exerciseIndex,
-                      exercise.sets.map((entry, i) =>
-                        i === setIndex
-                          ? { ...entry, weightKg: event.target.value }
-                          : entry,
-                      ),
-                    )
-                  }
-                />
-              </label>
+              Compare current saved values
+            </button>
+          )}
+        </div>
+        {conflict && (
+          <section
+            className="surface-card space-y-3 border-amber-500 p-5"
+            aria-label="Current saved workout"
+          >
+            <h2 className="text-lg font-semibold">Current saved version</h2>
+            <p>Training date: {conflict.trainingOn}</p>
+            {conflict.exercises.map((exercise) => (
+              <div key={exercise.id}>
+                <h3 className="font-semibold">{exercise.name}</h3>
+                <ul>
+                  {exercise.sets.map((set, index) => (
+                    <li key={index}>
+                      {set.value}{" "}
+                      {exercise.measurement === "SECONDS" ? "seconds" : "repetitions"} ·{" "}
+                      {set.weightKg} kg
+                    </li>
+                  ))}
+                </ul>
+                {!exercise.sets.length && <p>No sets recorded</p>}
+              </div>
+            ))}
+            <p className="muted text-sm">
+              Review and adjust your unsaved values below before saving them over this
+              version.
+            </p>
+            <div className="flex flex-wrap gap-3">
               <button
                 type="button"
-                className="btn-secondary col-span-2 sm:col-span-1"
-                aria-label={`Remove ${exercise.name} set ${setIndex + 1}`}
-                onClick={() =>
-                  updateSets(
-                    exerciseIndex,
-                    exercise.sets.filter((_, i) => i !== setIndex),
-                  )
-                }
+                className="btn-secondary"
+                onClick={() => {
+                  setData(conflict);
+                  setRevision(conflict.revision);
+                  setConflict(null);
+                  setStatus("Saved");
+                  setMessage("");
+                }}
               >
-                Remove set
+                Use saved version
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => {
+                  setRevision(conflict.revision);
+                  setConflict(null);
+                  setStatus("Unsaved changes");
+                  setMessage("");
+                }}
+              >
+                Save my reconciled values
               </button>
             </div>
-          ))}
+          </section>
+        )}
+        {data.exercises.map((exercise, exerciseIndex) => (
+          <section
+            className="surface-card space-y-3 p-5"
+            key={exercise.id}
+            aria-label={exercise.name}
+          >
+            <h2 className="text-xl font-semibold">{exercise.name}</h2>
+            <p className="muted text-sm">
+              {exercise.measurement === "SECONDS" ? "Seconds" : "Repetitions"} ·
+              optional kilograms
+            </p>
+            {exercise.sets.map((set, setIndex) => (
+              <div
+                key={setIndex}
+                className="grid grid-cols-2 items-end gap-3 rounded-xl border border-[var(--border)] p-3 sm:grid-cols-[1fr_1fr_auto]"
+              >
+                <label className="grid gap-1 text-sm font-semibold">
+                  Set {setIndex + 1}{" "}
+                  {exercise.measurement === "SECONDS" ? "seconds" : "repetitions"}
+                  <input
+                    className="field"
+                    type="number"
+                    min="1"
+                    step="1"
+                    required
+                    value={set.value}
+                    onChange={(event) =>
+                      updateSets(
+                        exerciseIndex,
+                        exercise.sets.map((entry, i) =>
+                          i === setIndex
+                            ? { ...entry, value: event.target.value }
+                            : entry,
+                        ),
+                      )
+                    }
+                  />
+                </label>
+                <label className="grid gap-1 text-sm font-semibold">
+                  Set {setIndex + 1} weight (kg)
+                  <input
+                    className="field"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={set.weightKg}
+                    onChange={(event) =>
+                      updateSets(
+                        exerciseIndex,
+                        exercise.sets.map((entry, i) =>
+                          i === setIndex
+                            ? { ...entry, weightKg: event.target.value }
+                            : entry,
+                        ),
+                      )
+                    }
+                  />
+                </label>
+                <button
+                  type="button"
+                  className="btn-secondary col-span-2 sm:col-span-1"
+                  aria-label={`Remove ${exercise.name} set ${setIndex + 1}`}
+                  onClick={() =>
+                    updateSets(
+                      exerciseIndex,
+                      exercise.sets.filter((_, i) => i !== setIndex),
+                    )
+                  }
+                >
+                  Remove set
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() =>
+                updateSets(exerciseIndex, [
+                  ...exercise.sets,
+                  { value: "", weightKg: "" },
+                ])
+              }
+            >
+              Add set to {exercise.name}
+            </button>
+          </section>
+        ))}
+        <div className="surface-card space-y-2 p-5">
+          <p className="muted text-sm">
+            Finish after your changes are saved. A partial workout counts with at least
+            one recorded set.
+          </p>
           <button
             type="button"
-            className="btn-secondary"
-            onClick={() =>
-              updateSets(exerciseIndex, [...exercise.sets, { value: "", weightKg: "" }])
+            className="btn-primary"
+            disabled={
+              status !== "Saved" ||
+              conflict !== null ||
+              !data.exercises.some((exercise) => exercise.sets.length > 0)
             }
+            onClick={finish}
           >
-            Add set to {exercise.name}
+            {finishing ? "Finishing workout…" : "Finish workout"}
           </button>
-        </section>
-      ))}
+        </div>
+      </fieldset>
     </section>
   );
 }

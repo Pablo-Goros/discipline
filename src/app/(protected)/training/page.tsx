@@ -15,7 +15,7 @@ import { requireOnboardedUser } from "@/lib/session";
 
 export default async function TrainingPage() {
   const user = await requireOnboardedUser();
-  const [exercises, routines, draft] = await Promise.all([
+  const [exercises, routines, draft, completed] = await Promise.all([
     prisma.exercise.findMany({ where: { userId: user.id }, orderBy: { name: "asc" } }),
     prisma.routine.findMany({
       where: { userId: user.id },
@@ -25,6 +25,11 @@ export default async function TrainingPage() {
       orderBy: { createdAt: "desc" },
     }),
     prisma.workout.findFirst({ where: { userId: user.id, status: "DRAFT" } }),
+    prisma.workout.findMany({
+      where: { userId: user.id, status: "COMPLETED" },
+      include: { exercises: { include: { sets: true } } },
+      orderBy: [{ trainingOn: "desc" }, { completedAt: "desc" }, { id: "desc" }],
+    }),
   ]);
   return (
     <main className="page-shell">
@@ -189,6 +194,35 @@ export default async function TrainingPage() {
             ))}
           </ul>
         </section>
+        <section className="surface-card space-y-4 p-5" aria-label="Completed workouts">
+          <h2 className="text-xl font-semibold">Completed workouts</h2>
+          {!completed.length && (
+            <p className="muted">
+              No completed workouts yet. Finish a workout with at least one recorded set
+              to begin your history.
+            </p>
+          )}
+          <ol className="divide-y divide-[var(--border)]">
+            {completed.map((workout) => (
+              <li key={workout.id} className="py-3">
+                <Link
+                  href={`/training/workouts/${workout.id}`}
+                  className="font-semibold text-[var(--accent)]"
+                >
+                  {workout.trainingOn.toISOString().slice(0, 10)} ·{" "}
+                  {workout.routineName}
+                </Link>
+                <p className="muted text-sm">
+                  {workout.exercises.reduce(
+                    (count, exercise) => count + exercise.sets.length,
+                    0,
+                  )}{" "}
+                  recorded sets
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>{" "}
       </div>
     </main>
   );
