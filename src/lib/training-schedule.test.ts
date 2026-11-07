@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { recurringDates, scheduleDate } from "./training-schedule";
+import {
+  recurringDates,
+  recurringDatesOutsideExceptions,
+  scheduleDate,
+} from "./training-schedule";
 
 describe("recurring weekday plans", () => {
   it("begins on configuration date and crosses the year without inventing past plans", () => {
@@ -20,4 +24,16 @@ describe("recurring weekday plans", () => {
       "valid weekdays",
     );
   });
+});
+
+it("recurrence preserves moved and skipped dates across the year boundary", () => {
+  expect(
+    recurringDatesOutsideExceptions(
+      ["2026-12-28", "2026-12-31", "2027-01-04", "2027-01-07"],
+      [
+        { originalDate: "2026-12-28", scheduledDate: "2027-01-04" },
+        { originalDate: "2026-12-31", scheduledDate: "2026-12-31" },
+      ],
+    ),
+  ).toEqual(["2027-01-07"]);
 });

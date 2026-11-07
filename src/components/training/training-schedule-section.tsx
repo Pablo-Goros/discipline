@@ -1,4 +1,8 @@
-import { saveTrainingSchedule } from "@/app/actions/training-schedules";
+import {
+  saveTrainingSchedule,
+  moveScheduledWorkout,
+  skipScheduledWorkout,
+} from "@/app/actions/training-schedules";
 import { FormDialog } from "@/components/forms/form-dialog";
 import { prisma } from "@/lib/prisma";
 import { readTrainingSchedule } from "@/lib/training-schedules-db";
@@ -90,6 +94,36 @@ export async function TrainingScheduleSection({
                       ? "Missed"
                       : "Planned"}
               </span>
+              {occurrence.isException &&
+                occurrence.originalDate.getTime() !==
+                  occurrence.scheduledDate.getTime() && (
+                  <p className="muted w-full text-sm">
+                    Moved from {occurrence.originalDate.toISOString().slice(0, 10)}
+                  </p>
+                )}
+              {!occurrence.routine.archivedAt && (
+                <FormDialog
+                  action={moveScheduledWorkout}
+                  title="Change scheduled workout"
+                  triggerLabel={`Change ${occurrence.routine.name} on ${occurrence.scheduledDate.toISOString().slice(0, 10)}`}
+                  submitLabel="Move workout"
+                  description="Move this occurrence without changing the recurring weekdays."
+                  destructiveAction={skipScheduledWorkout}
+                  destructiveLabel="Skip workout"
+                >
+                  <input type="hidden" name="occurrenceId" value={occurrence.id} />
+                  <label className="grid gap-1 font-semibold">
+                    Scheduled date
+                    <input
+                      className="field"
+                      type="date"
+                      name="scheduledDate"
+                      defaultValue={occurrence.scheduledDate.toISOString().slice(0, 10)}
+                      required
+                    />
+                  </label>
+                </FormDialog>
+              )}
             </li>
           ))}
         </ul>

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedUser } from "@/lib/session";
 import { localCalendarDate } from "@/lib/timezone";
@@ -35,6 +36,79 @@ export async function saveTrainingSchedule(form: FormData) {
       });
       await expandRoutineSchedule(tx, user.id, routineId, addScheduleDays(today, 28));
     }
+  });
+  revalidatePath("/training");
+  revalidatePath("/home");
+}
+
+export async function moveScheduledWorkout(form: FormData) {
+  const user = await requireOnboardedUser();
+  const id = z.string().min(1).parse(form.get("occurrenceId"));
+  const destination = String(form.get("scheduledDate") ?? "");
+  const scheduledDate = scheduleDate(destination);
+  try {
+    await prisma.$transaction(async (tx) => {
+      const owned = await tx.trainingOccurrence.findFirst({
+        where: { id, userId: user.id },
+      });
+      if (!owned) throw new Error("Scheduled workout not found.");
+      const routines = await tx.$queryRaw<
+        { id: string }[]
+      >`SELECT id FROM routines WHERE id = ${owned.routineId} AND "userId" = ${user.id} AND "archivedAt" IS NULL FOR UPDATE`;
+      if (!routines.length) throw new Error("Active routine not found.");
+      const occurrence = await tx.trainingOccurrence.findFirst({
+        where: { id, userId: user.id, cancelled: false },
+      });
+      if (!occurrence) throw new Error("Scheduled workout not found.");
+      await expandRoutineSchedule(
+        tx,
+        user.id,
+        owned.routineId,
+        destination,
+        destination,
+      );
+      const collision = await tx.trainingOccurrence.findFirst({
+        where: {
+          userId: user.id,
+          routineId: owned.routineId,
+          cancelled: false,
+          scheduledDate,
+          id: { not: id },
+        },
+      });
+      if (collision)
+        throw new Error("This routine already has a scheduled workout on that date.");
+      await tx.trainingOccurrence.update({
+        where: { id },
+        data: { scheduledDate, isException: true },
+      });
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")
+      throw new Error("This routine already has a scheduled workout on that date.");
+    throw error;
+  }
+  revalidatePath("/training");
+  revalidatePath("/home");
+}
+
+export async function skipScheduledWorkout(form: FormData) {
+  const user = await requireOnboardedUser();
+  const id = z.string().min(1).parse(form.get("occurrenceId"));
+  await prisma.$transaction(async (tx) => {
+    const owned = await tx.trainingOccurrence.findFirst({
+      where: { id, userId: user.id },
+    });
+    if (!owned) throw new Error("Scheduled workout not found.");
+    const routines = await tx.$queryRaw<
+      { id: string }[]
+    >`SELECT id FROM routines WHERE id = ${owned.routineId} AND "userId" = ${user.id} AND "archivedAt" IS NULL FOR UPDATE`;
+    if (!routines.length) throw new Error("Active routine not found.");
+    const result = await tx.trainingOccurrence.updateMany({
+      where: { id, userId: user.id, cancelled: false },
+      data: { skipped: true, isException: true },
+    });
+    if (!result.count) throw new Error("Scheduled workout not found.");
   });
   revalidatePath("/training");
   revalidatePath("/home");
