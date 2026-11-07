@@ -51,6 +51,12 @@ export async function saveRoutine(form: FormData) {
         { id: string }[]
       >`SELECT id FROM routines WHERE id = ${id} AND "userId" = ${user.id} AND "archivedAt" IS NULL FOR UPDATE`;
       if (!rows.length) throw new Error("Active routine not found.");
+      if (
+        await tx.workout.count({
+          where: { routineId: id, userId: user.id, status: "DRAFT" },
+        })
+      )
+        throw new Error("Resume or discard the workout before editing its routine.");
     }
     const owned = await tx.exercise.count({
       where: { id: { in: data.exerciseIds }, userId: user.id },
@@ -83,6 +89,12 @@ export async function archiveRoutine(form: FormData) {
       { id: string }[]
     >`SELECT id FROM routines WHERE id = ${id} AND "userId" = ${user.id} FOR UPDATE`;
     if (!rows.length) throw new Error("Routine not found.");
+    if (
+      await tx.workout.count({
+        where: { routineId: id, userId: user.id, status: "DRAFT" },
+      })
+    )
+      throw new Error("Resume or discard the workout before archiving its routine.");
     await tx.routine.update({ where: { id }, data: { archivedAt: new Date() } });
   });
   revalidatePath("/training");

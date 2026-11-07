@@ -71,3 +71,40 @@ test("ordered routines can be edited and archived without losing their exercises
     page.getByRole("button", { name: "Rename Squat", exact: true }),
   ).toBeVisible();
 });
+
+test("a workout draft resumes with a fixed routine and can be discarded", async ({
+  page,
+}) => {
+  await page.goto("/training");
+  await page.getByRole("button", { name: "New exercise", exact: true }).click();
+  await page.getByLabel("Exercise name", { exact: true }).fill("Squat");
+  await page.getByRole("button", { name: "Create exercise", exact: true }).click();
+  await page.getByRole("button", { name: "New routine", exact: true }).click();
+  await page.getByLabel("Routine name", { exact: true }).fill("Strength");
+  await page
+    .getByLabel("Choose exercise")
+    .selectOption({ label: "Squat · repetitions" });
+  await page.getByRole("button", { name: "Add exercise", exact: true }).click();
+  await page.getByRole("button", { name: "Create routine", exact: true }).click();
+  await page.getByRole("button", { name: "Start Strength", exact: true }).click();
+  await page.getByLabel("Training date", { exact: true }).fill("2026-01-01");
+  await page.getByRole("button", { name: "Start workout", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Strength", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Training date: 2026-01-01", { exact: true }),
+  ).toBeVisible();
+  const url = page.url();
+  await page.goto("/training");
+  await page.getByRole("link", { name: "Resume workout", exact: true }).click();
+  await expect(page).toHaveURL(url);
+  await page.getByRole("button", { name: "Discard workout", exact: true }).click();
+  await page.getByRole("button", { name: "Confirm discard", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Training", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Resume workout", exact: true }),
+  ).toHaveCount(0);
+});

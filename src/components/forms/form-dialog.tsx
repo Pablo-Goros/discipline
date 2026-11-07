@@ -5,6 +5,7 @@ import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 
 type FormDialogProps = {
   action: (formData: FormData) => Promise<void>;
@@ -42,6 +43,7 @@ export function FormDialog({
       setOpen(false);
       router.refresh();
     } catch (cause) {
+      if (isRedirectError(cause)) throw cause;
       setError(
         cause instanceof Error ? cause.message : "Unable to save. Please retry.",
       );
@@ -56,6 +58,7 @@ export function FormDialog({
       setOpen(false);
       router.refresh();
     } catch (cause) {
+      if (isRedirectError(cause)) throw cause;
       setError(
         cause instanceof Error ? cause.message : "Unable to save. Please retry.",
       );

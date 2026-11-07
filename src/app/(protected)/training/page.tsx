@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { startWorkout } from "@/app/actions/workouts";
+import { localCalendarDate } from "@/lib/timezone";
 import {
   archiveRoutine,
   createExercise,
@@ -11,7 +14,7 @@ import { requireOnboardedUser } from "@/lib/session";
 
 export default async function TrainingPage() {
   const user = await requireOnboardedUser();
-  const [exercises, routines] = await Promise.all([
+  const [exercises, routines, draft] = await Promise.all([
     prisma.exercise.findMany({ where: { userId: user.id }, orderBy: { name: "asc" } }),
     prisma.routine.findMany({
       where: { userId: user.id },
@@ -20,6 +23,7 @@ export default async function TrainingPage() {
       },
       orderBy: { createdAt: "desc" },
     }),
+    prisma.workout.findFirst({ where: { userId: user.id, status: "DRAFT" } }),
   ]);
   return (
     <main className="page-shell">
@@ -39,6 +43,19 @@ export default async function TrainingPage() {
             <RoutineFields exercises={exercises} />
           </FormDialog>
         </header>
+        {draft && (
+          <section className="surface-card p-5 space-y-2" aria-label="Active workout">
+            <h2 className="text-xl font-semibold">
+              Workout in progress: {draft.routineName}
+            </h2>
+            <p className="muted">
+              Resume or discard this workout before starting another.
+            </p>
+            <Link href={`/training/workouts/${draft.id}`} className="btn-primary">
+              Resume workout
+            </Link>
+          </section>
+        )}
         <section className="space-y-4" aria-label="Routines">
           <h2 className="text-xl font-semibold">Routines</h2>
           {!routines.length && (
@@ -71,6 +88,28 @@ export default async function TrainingPage() {
                   </FormDialog>
                 )}
               </div>
+              {!routine.archivedAt && routine.exercises.length > 0 && !draft && (
+                <FormDialog
+                  action={startWorkout}
+                  title={`Start ${routine.name}`}
+                  triggerLabel={`Start ${routine.name}`}
+                  submitLabel="Start workout"
+                  description="Record training today or a past date."
+                >
+                  <input type="hidden" name="routineId" value={routine.id} />
+                  <label className="grid gap-1 font-semibold">
+                    Training date
+                    <input
+                      className="field"
+                      type="date"
+                      name="trainingOn"
+                      required
+                      max={localCalendarDate(user.timezone!)}
+                      defaultValue={localCalendarDate(user.timezone!)}
+                    />
+                  </label>
+                </FormDialog>
+              )}
               <ol className="list-inside list-decimal space-y-1">
                 {routine.exercises.map((entry) => (
                   <li key={entry.id}>{entry.exercise.name}</li>

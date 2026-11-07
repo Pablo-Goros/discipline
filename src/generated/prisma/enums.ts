@@ -24,3 +24,11 @@ export const ExerciseMeasurement = {
 } as const
 
 export type ExerciseMeasurement = (typeof ExerciseMeasurement)[keyof typeof ExerciseMeasurement]
+
+
+export const WorkoutStatus = {
+  DRAFT: 'DRAFT',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type WorkoutStatus = (typeof WorkoutStatus)[keyof typeof WorkoutStatus]
