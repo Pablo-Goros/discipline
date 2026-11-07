@@ -166,7 +166,12 @@ export default async function TrainingPage() {
                 className="flex flex-wrap items-center justify-between gap-3 py-3"
               >
                 <div>
-                  <span>{exercise.name}</span>
+                  <Link
+                    href={`/training/exercises/${exercise.id}`}
+                    className="underline"
+                  >
+                    {exercise.name}
+                  </Link>
                   <p className="muted text-sm">
                     {exercise.measurement === "SECONDS" ? "Seconds" : "Repetitions"}
                   </p>

@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  PreviousExerciseResults,
+  type ExerciseReference,
+} from "@/components/training/previous-exercise-results";
+
 import { useEffect, useRef, useState } from "react";
 import {
   finishWorkout,
@@ -19,10 +24,12 @@ export function WorkoutEditor({
   initial,
   today,
   mode = "draft",
+  references = {},
 }: {
   initial: WorkoutEditorData;
   today: string;
   mode?: "draft" | "completed";
+  references?: Record<string, ExerciseReference>;
 }) {
   const router = useRouter();
   const [finishing, setFinishing] = useState(false);
@@ -289,6 +296,13 @@ export function WorkoutEditor({
             aria-label={exercise.name}
           >
             <h2 className="text-xl font-semibold">{exercise.name}</h2>
+            {references[exercise.id] && (
+              <PreviousExerciseResults
+                reference={references[exercise.id]!}
+                trainingOn={data.trainingOn}
+                workoutId={data.id}
+              />
+            )}
             <p className="muted text-sm">
               {exercise.measurement === "SECONDS" ? "Seconds" : "Repetitions"} ·
               optional kilograms
