@@ -1,7 +1,7 @@
 # 03: Record sets with reliable autosaving
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 
