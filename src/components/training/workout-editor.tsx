@@ -1,20 +1,35 @@
 "use client";
 
+import {
+  PreviousExerciseResults,
+  type ExerciseReference,
+} from "@/components/training/previous-exercise-results";
+
 import { useEffect, useRef, useState } from "react";
 import {
   finishWorkout,
+  correctCompletedWorkout,
+  readCompletedWorkout,
   readWorkoutDraft,
   saveWorkoutDraft,
 } from "@/app/actions/workouts";
 import { useRouter } from "next/navigation";
-import { workoutChangesSchema, type WorkoutEditorData } from "@/lib/training";
+import {
+  workoutChangesSchema,
+  completedWorkoutChangesSchema,
+  type WorkoutEditorData,
+} from "@/lib/training";
 
 export function WorkoutEditor({
   initial,
   today,
+  mode = "draft",
+  references = {},
 }: {
   initial: WorkoutEditorData;
   today: string;
+  mode?: "draft" | "completed";
+  references?: Record<string, ExerciseReference>;
 }) {
   const router = useRouter();
   const [finishing, setFinishing] = useState(false);
@@ -57,7 +72,9 @@ export function WorkoutEditor({
   useEffect(() => {
     if (inFlight.current || conflict || status !== "Unsaved changes") return;
     const timer = setTimeout(async () => {
-      const parsed = workoutChangesSchema.safeParse(data);
+      const parsed = (
+        mode === "completed" ? completedWorkoutChangesSchema : workoutChangesSchema
+      ).safeParse(data);
       if (!parsed.success || !data.trainingOn || data.trainingOn > today) {
         setStatus("Validation needed");
         setMessage(
@@ -73,7 +90,9 @@ export function WorkoutEditor({
       setStatus("Saving");
       setMessage("");
       try {
-        const result = await saveWorkoutDraft(data.id, revision, data);
+        const result = await (
+          mode === "completed" ? correctCompletedWorkout : saveWorkoutDraft
+        )(data.id, revision, data);
         if (!mounted.current) return;
         if (result.status === "saved") {
           setRevision(result.workout.revision);
@@ -106,7 +125,7 @@ export function WorkoutEditor({
       }
     }, 500);
     return () => clearTimeout(timer);
-  }, [data, revision, status, conflict, today]);
+  }, [data, revision, status, conflict, today, mode]);
 
   useEffect(() => {
     function beforeUnload(event: BeforeUnloadEvent) {
@@ -118,7 +137,9 @@ export function WorkoutEditor({
 
   async function checkSaved() {
     try {
-      const result = await readWorkoutDraft(data.id);
+      const result = await (
+        mode === "completed" ? readCompletedWorkout : readWorkoutDraft
+      )(data.id);
       if (result.status === "saved" || result.status === "conflict") {
         setConflict(result.workout);
         setStatus("Conflict");
@@ -275,6 +296,13 @@ export function WorkoutEditor({
             aria-label={exercise.name}
           >
             <h2 className="text-xl font-semibold">{exercise.name}</h2>
+            {references[exercise.id] && (
+              <PreviousExerciseResults
+                reference={references[exercise.id]!}
+                trainingOn={data.trainingOn}
+                workoutId={data.id}
+              />
+            )}
             <p className="muted text-sm">
               {exercise.measurement === "SECONDS" ? "Seconds" : "Repetitions"} ·
               optional kilograms
@@ -355,24 +383,32 @@ export function WorkoutEditor({
             </button>
           </section>
         ))}
-        <div className="surface-card space-y-2 p-5">
+        {mode === "draft" && (
+          <div className="surface-card space-y-2 p-5">
+            <p className="muted text-sm">
+              Finish after your changes are saved. A partial workout counts with at
+              least one recorded set.
+            </p>
+            <button
+              type="button"
+              className="btn-primary"
+              disabled={
+                status !== "Saved" ||
+                conflict !== null ||
+                !data.exercises.some((exercise) => exercise.sets.length > 0)
+              }
+              onClick={finish}
+            >
+              {finishing ? "Finishing workout…" : "Finish workout"}
+            </button>
+          </div>
+        )}
+        {mode === "completed" && (
           <p className="muted text-sm">
-            Finish after your changes are saved. A partial workout counts with at least
-            one recorded set.
+            Corrections save automatically. Keep at least one valid set; the workout
+            stays completed.
           </p>
-          <button
-            type="button"
-            className="btn-primary"
-            disabled={
-              status !== "Saved" ||
-              conflict !== null ||
-              !data.exercises.some((exercise) => exercise.sets.length > 0)
-            }
-            onClick={finish}
-          >
-            {finishing ? "Finishing workout…" : "Finish workout"}
-          </button>
-        </div>
+        )}
       </fieldset>
     </section>
   );
