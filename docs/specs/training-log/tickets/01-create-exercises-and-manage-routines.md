@@ -1,7 +1,7 @@
 # 01: Create exercises and manage routines
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 
