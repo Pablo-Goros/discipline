@@ -1,0 +1,28 @@
+# 01: Create exercises and manage routines
+
+**Spec:** [Training Log](../spec.md)
+**Status:** ready-for-agent
+
+## What to build
+
+Make routine planning usable from the new Training navigation entry on desktop and phone. Users manually create named exercises with a permanent repetitions-or-seconds measurement, reuse them across named routines, and edit each routine's ordered exercise list. Support exercise renaming and routine archiving without deleting stable identities.
+
+Deliver the owned persistent records and migrations, validated server actions, responsive routine/exercise controls, and browser coverage for this slice. Establish isolated authenticated Playwright account/session fixtures backed by the test database, using the existing app boundary without interactive Google login or a production authentication bypass. Later tickets extend these fixtures rather than introducing another default testing architecture.
+
+Follow the [domain glossary](../../../../GLOSSARY.md) and the spec's implementation and testing decisions. Workout-specific routine locks arrive in ticket 02; preserving completed records is exercised as workouts are introduced.
+
+## Acceptance criteria
+
+- [ ] Training is accessible in desktop and mobile navigation, with usable empty states and routine create/edit controls.
+- [ ] Users can manually create an exercise with a nonblank name and either repetitions or seconds. No supplied library or performance-target fields are required.
+- [ ] Measurement changes are rejected server-side even before any sets exist; a different measurement requires a new exercise.
+- [ ] Previously created exercises can be reused across routines by identity. Similar names are not automatically merged, and variants can remain separate.
+- [ ] Renaming an exercise retains its identity and references from routines.
+- [ ] Named routines persist ordered exercise references; users can add, remove, and reorder them outside workouts. Empty names are rejected, and a routine with no exercises is not startable.
+- [ ] Archiving retires a routine without destructive removal of its identity or exercise references. Archived routines are clearly distinguished from active routine choices.
+- [ ] Reads, writes, and nested exercise references are account-scoped; another account cannot access or attach foreign exercises or routines. New records participate in account deletion.
+- [ ] Migrations apply to an isolated database and authenticated browser tests demonstrate creation, reuse, rename, editing, archiving, and ownership boundaries at desktop and phone sizes.
+
+## Blocked by
+
+None
