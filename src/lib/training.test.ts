@@ -18,3 +18,22 @@ describe("workout training date", () => {
     ).toThrow();
   });
 });
+
+it("validates actual sets without turning blanks or fractional counts into efforts", async () => {
+  const { workoutChangesSchema } = await import("./training");
+  const payload = (value: string, weightKg: string) => ({
+    trainingOn: "2026-01-01",
+    exercises: [{ id: "exercise1", sets: [{ value, weightKg }] }],
+  });
+  expect(workoutChangesSchema.safeParse(payload("", "")).success).toBe(false);
+  expect(workoutChangesSchema.safeParse(payload("1.5", "0")).success).toBe(false);
+  expect(workoutChangesSchema.safeParse(payload("8", "-1")).success).toBe(false);
+  expect(workoutChangesSchema.safeParse(payload("8", "1.001")).success).toBe(false);
+  expect(workoutChangesSchema.parse(payload("8", "")).exercises[0]?.sets[0]).toEqual({
+    value: 8,
+    weightKg: 0,
+  });
+  expect(
+    workoutChangesSchema.parse(payload("30", "12.50")).exercises[0]?.sets[0],
+  ).toEqual({ value: 30, weightKg: 12.5 });
+});

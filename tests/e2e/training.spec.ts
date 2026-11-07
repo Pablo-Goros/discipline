@@ -95,10 +95,18 @@ test("a workout draft resumes with a fixed routine and can be discarded", async 
   await expect(
     page.getByText("Training date: 2026-01-01", { exact: true }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Add set to Squat", exact: true }).click();
+  await page.getByLabel("Set 1 repetitions", { exact: true }).fill("8");
+  await page.getByLabel("Set 1 weight (kg)", { exact: true }).fill("40.25");
+  await expect(page.getByRole("status").filter({ hasText: /^Saved$/ })).toBeVisible();
   const url = page.url();
   await page.goto("/training");
   await page.getByRole("link", { name: "Resume workout", exact: true }).click();
   await expect(page).toHaveURL(url);
+  await expect(page.getByLabel("Set 1 repetitions", { exact: true })).toHaveValue("8");
+  await expect(page.getByLabel("Set 1 weight (kg)", { exact: true })).toHaveValue(
+    "40.25",
+  );
   await page.getByRole("button", { name: "Discard workout", exact: true }).click();
   await page.getByRole("button", { name: "Confirm discard", exact: true }).click();
   await expect(

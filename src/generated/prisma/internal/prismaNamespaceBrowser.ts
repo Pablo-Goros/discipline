@@ -66,7 +66,8 @@ export const ModelName = {
   Routine: 'Routine',
   RoutineExercise: 'RoutineExercise',
   Workout: 'Workout',
-  WorkoutExercise: 'WorkoutExercise'
+  WorkoutExercise: 'WorkoutExercise',
+  WorkoutSet: 'WorkoutSet'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -292,6 +293,18 @@ export const WorkoutExerciseScalarFieldEnum = {
 } as const
 
 export type WorkoutExerciseScalarFieldEnum = (typeof WorkoutExerciseScalarFieldEnum)[keyof typeof WorkoutExerciseScalarFieldEnum]
+
+
+export const WorkoutSetScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  workoutExerciseId: 'workoutExerciseId',
+  position: 'position',
+  value: 'value',
+  weightKg: 'weightKg'
+} as const
+
+export type WorkoutSetScalarFieldEnum = (typeof WorkoutSetScalarFieldEnum)[keyof typeof WorkoutSetScalarFieldEnum]
 
 
 export const SortOrder = {

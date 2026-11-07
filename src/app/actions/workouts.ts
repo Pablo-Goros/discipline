@@ -4,7 +4,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedUser } from "@/lib/session";
-import { trainingDate } from "@/lib/training";
+import {
+  trainingDate,
+  workoutChangesSchema,
+  type WorkoutSaveResult,
+} from "@/lib/training";
+import { workoutEditorData, workoutEditorInclude } from "@/lib/training-workouts";
 
 export async function startWorkout(form: FormData) {
   const user = await requireOnboardedUser();
@@ -69,4 +74,103 @@ export async function discardWorkout(form: FormData) {
   });
   revalidatePath("/training");
   redirect("/training");
+}
+
+export async function readWorkoutDraft(id: string): Promise<WorkoutSaveResult> {
+  const user = await requireOnboardedUser();
+  const workout = await prisma.workout.findFirst({
+    where: { id, userId: user.id, status: "DRAFT" },
+    include: workoutEditorInclude,
+  });
+  if (!workout)
+    return {
+      status: "unavailable",
+      message: "This draft is no longer available. Return to Training.",
+    };
+  return { status: "saved", workout: workoutEditorData(workout) };
+}
+
+export async function saveWorkoutDraft(
+  id: string,
+  expectedRevision: number,
+  input: unknown,
+): Promise<WorkoutSaveResult> {
+  const user = await requireOnboardedUser();
+  const parsed = workoutChangesSchema.safeParse(input);
+  if (!parsed.success)
+    return {
+      status: "invalid",
+      message: parsed.error.issues[0]?.message ?? "Check your set values.",
+    };
+  if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0)
+    return { status: "invalid", message: "Invalid workout revision." };
+  let date: string;
+  try {
+    date = trainingDate(parsed.data.trainingOn, user.timezone!);
+  } catch (error) {
+    return {
+      status: "invalid",
+      message: error instanceof Error ? error.message : "Invalid training date.",
+    };
+  }
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM workouts WHERE id = ${id} AND "userId" = ${user.id} FOR UPDATE`;
+      const workout = await tx.workout.findFirst({
+        where: { id, userId: user.id, status: "DRAFT" },
+        include: workoutEditorInclude,
+      });
+      if (!workout)
+        return {
+          status: "unavailable",
+          message: "This workout is finished or discarded. Return to Training.",
+        } as const;
+      if (workout.revision !== expectedRevision)
+        return { status: "conflict", workout: workoutEditorData(workout) } as const;
+      if (
+        parsed.data.exercises.length !== workout.exercises.length ||
+        parsed.data.exercises.some(
+          (exercise, index) => exercise.id !== workout.exercises[index]?.id,
+        )
+      )
+        return {
+          status: "invalid",
+          message: "The workout exercise list and order cannot change.",
+        } as const;
+      await tx.workout.update({
+        where: { id },
+        data: {
+          trainingOn: new Date(`${date}T00:00:00.000Z`),
+          revision: { increment: 1 },
+        },
+      });
+      await tx.workoutSet.deleteMany({
+        where: { userId: user.id, exercise: { workoutId: id } },
+      });
+      await tx.workoutSet.createMany({
+        data: parsed.data.exercises.flatMap((exercise) =>
+          exercise.sets.map((set, position) => ({
+            userId: user.id,
+            workoutExerciseId: exercise.id,
+            position,
+            value: set.value,
+            weightKg: set.weightKg,
+          })),
+        ),
+      });
+      const saved = await tx.workout.findUniqueOrThrow({
+        where: { id },
+        include: workoutEditorInclude,
+      });
+      return { status: "saved", workout: workoutEditorData(saved) } as const;
+    });
+    if (result.status === "saved") revalidatePath("/training");
+    return result;
+  } catch {
+    return {
+      status: "failed",
+      message:
+        "Unable to save. Your unsaved values are still here. Retry when connected.",
+    };
+  }
 }

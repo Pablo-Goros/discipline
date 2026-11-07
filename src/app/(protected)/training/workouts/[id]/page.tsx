@@ -1,3 +1,6 @@
+import { WorkoutEditor } from "@/components/training/workout-editor";
+import { workoutEditorData, workoutEditorInclude } from "@/lib/training-workouts";
+import { localCalendarDate } from "@/lib/timezone";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { discardWorkout } from "@/app/actions/workouts";
@@ -14,7 +17,7 @@ export default async function WorkoutPage({
   const { id } = await params;
   const workout = await prisma.workout.findFirst({
     where: { id, userId: user.id },
-    include: { exercises: { orderBy: { position: "asc" } } },
+    include: workoutEditorInclude,
   });
   if (!workout) notFound();
   return (
@@ -30,6 +33,12 @@ export default async function WorkoutPage({
           </p>
           <p>Training date: {workout.trainingOn.toISOString().slice(0, 10)}</p>
         </header>
+        {workout.status === "DRAFT" && (
+          <WorkoutEditor
+            initial={workoutEditorData(workout)}
+            today={localCalendarDate(user.timezone!)}
+          />
+        )}
         <section className="surface-card space-y-3 p-5" aria-label="Workout exercises">
           <h2 className="text-xl font-semibold">Exercises</h2>
           <ol className="list-inside list-decimal space-y-3">
