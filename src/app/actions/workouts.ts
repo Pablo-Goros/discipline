@@ -174,3 +174,70 @@ export async function saveWorkoutDraft(
     };
   }
 }
+
+export async function finishWorkout(
+  id: string,
+  expectedRevision: number,
+): Promise<WorkoutSaveResult | { status: "completed" }> {
+  const user = await requireOnboardedUser();
+  if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0)
+    return { status: "invalid", message: "Invalid workout revision." };
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const reference = await tx.workout.findFirst({
+        where: { id, userId: user.id },
+        select: { routineId: true },
+      });
+      if (!reference)
+        return {
+          status: "unavailable",
+          message: "Workout not found. Return to Training.",
+        } as const;
+      await tx.$queryRaw`SELECT id FROM routines WHERE id = ${reference.routineId} AND "userId" = ${user.id} FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM workouts WHERE id = ${id} AND "userId" = ${user.id} FOR UPDATE`;
+      const workout = await tx.workout.findFirst({
+        where: { id, userId: user.id },
+        include: workoutEditorInclude,
+      });
+      if (!workout)
+        return {
+          status: "unavailable",
+          message: "Workout not found. Return to Training.",
+        } as const;
+      if (workout.status === "COMPLETED") return { status: "completed" } as const;
+      if (workout.revision !== expectedRevision)
+        return { status: "conflict", workout: workoutEditorData(workout) } as const;
+      const data = workoutEditorData(workout);
+      const parsed = workoutChangesSchema.safeParse(data);
+      if (
+        !parsed.success ||
+        !data.exercises.some((exercise) => exercise.sets.length > 0)
+      )
+        return {
+          status: "invalid",
+          message: "Record at least one valid set before finishing.",
+        } as const;
+      trainingDate(data.trainingOn, user.timezone!);
+      await tx.workout.update({
+        where: { id },
+        data: {
+          status: "COMPLETED",
+          completedAt: new Date(),
+          revision: { increment: 1 },
+        },
+      });
+      return { status: "completed" } as const;
+    });
+    if (result.status === "completed") {
+      revalidatePath("/training");
+      revalidatePath(`/training/workouts/${id}`);
+    }
+    return result;
+  } catch {
+    return {
+      status: "failed",
+      message:
+        "Unable to finish. Retry when connected; your saved workout is retained.",
+    };
+  }
+}

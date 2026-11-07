@@ -32,6 +32,17 @@ export default async function WorkoutPage({
             {workout.status === "DRAFT" ? "Workout draft" : "Completed workout"}
           </p>
           <p>Training date: {workout.trainingOn.toISOString().slice(0, 10)}</p>
+          {workout.completedAt && (
+            <p className="muted text-sm">
+              Finished:{" "}
+              {new Intl.DateTimeFormat("en", {
+                timeZone: user.timezone!,
+                dateStyle: "medium",
+                timeStyle: "short",
+              }).format(workout.completedAt)}{" "}
+              ({user.timezone})
+            </p>
+          )}
         </header>
         {workout.status === "DRAFT" && (
           <WorkoutEditor
@@ -46,6 +57,24 @@ export default async function WorkoutPage({
               <li key={exercise.id}>
                 {exercise.name} ·{" "}
                 {exercise.measurement === "SECONDS" ? "seconds" : "repetitions"}
+                {workout.status === "COMPLETED" && (
+                  <>
+                    <ul className="ml-5 space-y-1">
+                      {exercise.sets.map((set) => (
+                        <li key={set.id}>
+                          {set.value}{" "}
+                          {exercise.measurement === "SECONDS"
+                            ? "seconds"
+                            : "repetitions"}{" "}
+                          · {String(set.weightKg)} kg
+                        </li>
+                      ))}
+                    </ul>
+                    {!exercise.sets.length && (
+                      <p className="ml-5 muted text-sm">No sets recorded</p>
+                    )}
+                  </>
+                )}
               </li>
             ))}
           </ol>

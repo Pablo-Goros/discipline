@@ -127,4 +127,22 @@ test("a workout draft resumes with a fixed routine and can be discarded", async 
   await expect(
     page.getByRole("link", { name: "Resume workout", exact: true }),
   ).toHaveCount(0);
+  await page.getByRole("button", { name: "Start Strength", exact: true }).click();
+  await page.getByRole("button", { name: "Start workout", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Finish workout", exact: true }),
+  ).toBeDisabled();
+  await page.getByRole("button", { name: "Add set to Squat", exact: true }).click();
+  await page.getByLabel("Set 1 repetitions", { exact: true }).fill("10");
+  await expect(page.getByRole("status").filter({ hasText: /^Saved$/ })).toBeVisible();
+  await page.getByRole("button", { name: "Finish workout", exact: true }).click();
+  await expect(page.getByText("Completed workout", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("10 repetitions · 0 kg", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Back to Training", exact: true }).click();
+  await expect(
+    page
+      .getByRole("region", { name: "Completed workouts", exact: true })
+      .getByRole("link"),
+  ).toHaveCount(1);
 });
