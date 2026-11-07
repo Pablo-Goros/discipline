@@ -126,3 +126,13 @@ export type WorkoutExercise = Prisma.WorkoutExerciseModel
  * 
  */
 export type WorkoutSet = Prisma.WorkoutSetModel
+/**
+ * Model TrainingSchedule
+ * 
+ */
+export type TrainingSchedule = Prisma.TrainingScheduleModel
+/**
+ * Model TrainingOccurrence
+ * 
+ */
+export type TrainingOccurrence = Prisma.TrainingOccurrenceModel

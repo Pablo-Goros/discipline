@@ -1,7 +1,7 @@
 # 02: Start, resume, and discard workout drafts
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -25,3 +25,5 @@ Deliver draft persistence and constraints, owner-scoped lifecycle actions, respo
 ## Blocked by
 
 - [01: Create exercises and manage routines](01-create-exercises-and-manage-routines.md)
+
+Verification: integrated checks passed; browser/migration execution pending under user-authorized bypass.

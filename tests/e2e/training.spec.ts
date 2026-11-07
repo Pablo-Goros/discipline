@@ -95,9 +95,21 @@ test("a workout draft resumes with a fixed routine and can be discarded", async 
   await expect(
     page.getByText("Training date: 2026-01-01", { exact: true }),
   ).toBeVisible();
+  let failNextSave = true;
+  await page.route("**/training/workouts/**", async (route) => {
+    if (failNextSave && route.request().method() === "POST") {
+      failNextSave = false;
+      await route.abort("failed");
+    } else await route.continue();
+  });
   await page.getByRole("button", { name: "Add set to Squat", exact: true }).click();
   await page.getByLabel("Set 1 repetitions", { exact: true }).fill("8");
   await page.getByLabel("Set 1 weight (kg)", { exact: true }).fill("40.25");
+  await expect(
+    page.getByRole("button", { name: "Retry save", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Set 1 repetitions", { exact: true })).toHaveValue("8");
+  await page.getByRole("button", { name: "Retry save", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: /^Saved$/ })).toBeVisible();
   const url = page.url();
   await page.goto("/training");

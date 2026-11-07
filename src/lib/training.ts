@@ -52,7 +52,7 @@ export const workoutChangesSchema = z.object({
                   ])
                   .pipe(
                     z.coerce
-                      .number()
+                      .number<string | number>()
                       .min(0)
                       .max(9999999.99)
                       .refine(
