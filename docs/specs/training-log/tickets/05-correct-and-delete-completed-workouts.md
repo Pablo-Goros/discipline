@@ -1,7 +1,7 @@
 # 05: Correct and delete completed workouts
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 

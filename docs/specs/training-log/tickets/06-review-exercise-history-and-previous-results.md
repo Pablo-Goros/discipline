@@ -1,7 +1,7 @@
 # 06: Review exercise history and previous results
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 

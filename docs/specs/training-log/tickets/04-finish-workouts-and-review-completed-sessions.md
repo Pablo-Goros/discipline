@@ -1,7 +1,7 @@
 # 04: Finish workouts and review completed sessions
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -25,3 +25,5 @@ Deliver the persisted completion transition, server validation/idempotency, fini
 ## Blocked by
 
 - [03: Record sets with reliable autosaving](03-record-sets-with-reliable-autosaving.md)
+
+Verification: integrated checks passed; browser/migration execution pending under user-authorized bypass.

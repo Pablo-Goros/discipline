@@ -1,7 +1,7 @@
 # 07: Track weekly goals and completed-workout calendars
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 
