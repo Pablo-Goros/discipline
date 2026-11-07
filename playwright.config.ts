@@ -17,6 +17,9 @@ export default defineConfig({
   webServer: {
     command: `pnpm dev --hostname 127.0.0.1 --port ${port}`,
     url: `http://127.0.0.1:${port}`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !process.env.CI && !process.env.E2E_DATABASE_URL,
+    ...(process.env.E2E_DATABASE_URL
+      ? { env: { DATABASE_URL: process.env.E2E_DATABASE_URL } }
+      : {}),
   },
 });

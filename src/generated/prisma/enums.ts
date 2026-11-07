@@ -16,3 +16,11 @@ export const HabitScheduleKind = {
 } as const
 
 export type HabitScheduleKind = (typeof HabitScheduleKind)[keyof typeof HabitScheduleKind]
+
+
+export const ExerciseMeasurement = {
+  REPETITIONS: 'REPETITIONS',
+  SECONDS: 'SECONDS'
+} as const
+
+export type ExerciseMeasurement = (typeof ExerciseMeasurement)[keyof typeof ExerciseMeasurement]

@@ -300,6 +300,23 @@ export type BigIntWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedBigIntFilter<$PrismaModel>
 }
 
+export type EnumExerciseMeasurementFilter<$PrismaModel = never> = {
+  equals?: $Enums.ExerciseMeasurement | Prisma.EnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  in?: $Enums.ExerciseMeasurement[] | Prisma.ListEnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ExerciseMeasurement[] | Prisma.ListEnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumExerciseMeasurementFilter<$PrismaModel> | $Enums.ExerciseMeasurement
+}
+
+export type EnumExerciseMeasurementWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ExerciseMeasurement | Prisma.EnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  in?: $Enums.ExerciseMeasurement[] | Prisma.ListEnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ExerciseMeasurement[] | Prisma.ListEnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumExerciseMeasurementWithAggregatesFilter<$PrismaModel> | $Enums.ExerciseMeasurement
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumExerciseMeasurementFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumExerciseMeasurementFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -597,6 +614,23 @@ export type NestedBigIntWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedBigIntFilter<$PrismaModel>
   _min?: Prisma.NestedBigIntFilter<$PrismaModel>
   _max?: Prisma.NestedBigIntFilter<$PrismaModel>
+}
+
+export type NestedEnumExerciseMeasurementFilter<$PrismaModel = never> = {
+  equals?: $Enums.ExerciseMeasurement | Prisma.EnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  in?: $Enums.ExerciseMeasurement[] | Prisma.ListEnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ExerciseMeasurement[] | Prisma.ListEnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumExerciseMeasurementFilter<$PrismaModel> | $Enums.ExerciseMeasurement
+}
+
+export type NestedEnumExerciseMeasurementWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ExerciseMeasurement | Prisma.EnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  in?: $Enums.ExerciseMeasurement[] | Prisma.ListEnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ExerciseMeasurement[] | Prisma.ListEnumExerciseMeasurementFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumExerciseMeasurementWithAggregatesFilter<$PrismaModel> | $Enums.ExerciseMeasurement
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumExerciseMeasurementFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumExerciseMeasurementFilter<$PrismaModel>
 }
 
 

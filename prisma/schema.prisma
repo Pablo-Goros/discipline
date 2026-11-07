@@ -10,23 +10,25 @@ datasource db {
 // Better Auth's persistent account/session records. Future product records must
 // own a `userId` relation to this model and be queried through the current user.
 model User {
-  id                    String    @id
-  name                  String
-  email                 String    @unique
-  emailVerified         Boolean   @default(false)
-  image                 String?
-  timezone              String?
-  timezoneConfirmedAt   DateTime?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
-  accounts              Account[]
-  sessions              Session[]
-  habits                Habit[]
-  habitCompletions      HabitCompletion[]
-  tasks                 Task[]
-  dailyPlans            DailyPlan[]
-  weightEntries         WeightEntry[]
-  weightGoalKg          Decimal?  @db.Decimal(6, 2)
+  id                  String            @id
+  name                String
+  email               String            @unique
+  emailVerified       Boolean           @default(false)
+  image               String?
+  timezone            String?
+  timezoneConfirmedAt DateTime?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  accounts            Account[]
+  sessions            Session[]
+  habits              Habit[]
+  habitCompletions    HabitCompletion[]
+  tasks               Task[]
+  dailyPlans          DailyPlan[]
+  weightEntries       WeightEntry[]
+  exercises           Exercise[]
+  routines            Routine[]
+  weightGoalKg        Decimal?          @db.Decimal(6, 2)
 
   @@map("users")
 }
@@ -85,17 +87,17 @@ model HabitCompletion {
 }
 
 model Task {
-  id            String    @id @default(cuid())
-  userId        String
-  title         String
-  scheduledFor  DateTime? @db.Date
-  scheduledTime String?
-  completedAt   DateTime?
-  deletedAt     DateTime?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  mustForPlans  DailyPlan[] @relation("MustTask")
+  id             String            @id @default(cuid())
+  userId         String
+  title          String
+  scheduledFor   DateTime?         @db.Date
+  scheduledTime  String?
+  completedAt    DateTime?
+  deletedAt      DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mustForPlans   DailyPlan[]       @relation("MustTask")
   shouldForPlans DailyPlanShould[]
 
   @@index([userId, scheduledFor])
@@ -163,8 +165,8 @@ model Account {
   updatedAt             DateTime  @updatedAt
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([userId])
   @@unique([issuer, accountId])
+  @@index([userId])
   @@map("accounts")
 }
 
@@ -189,4 +191,50 @@ model RateLimit {
   lastRequest BigInt
 
   @@map("rate_limits")
+}
+
+enum ExerciseMeasurement {
+  REPETITIONS
+  SECONDS
+}
+
+model Exercise {
+  id               String              @id @default(cuid())
+  userId           String
+  name             String              @db.VarChar(100)
+  measurement      ExerciseMeasurement
+  user             User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  routineExercises RoutineExercise[]
+
+  @@unique([id, userId])
+  @@index([userId])
+  @@map("exercises")
+}
+
+model Routine {
+  id         String            @id @default(cuid())
+  userId     String
+  name       String            @db.VarChar(100)
+  archivedAt DateTime?
+  createdAt  DateTime          @default(now())
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercises  RoutineExercise[]
+
+  @@unique([id, userId])
+  @@index([userId])
+  @@map("routines")
+}
+
+model RoutineExercise {
+  id         String   @id @default(cuid())
+  userId     String
+  routineId  String
+  exerciseId String
+  position   Int
+  routine    Routine  @relation(fields: [routineId, userId], references: [id, userId], onDelete: Cascade)
+  exercise   Exercise @relation(fields: [exerciseId, userId], references: [id, userId], onDelete: Cascade)
+
+  @@unique([routineId, position])
+  @@index([exerciseId, userId])
+  @@map("routine_exercises")
 }
