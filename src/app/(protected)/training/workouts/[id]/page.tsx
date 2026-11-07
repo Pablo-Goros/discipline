@@ -1,0 +1,61 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { discardWorkout } from "@/app/actions/workouts";
+import { FormDialog } from "@/components/forms/form-dialog";
+import { prisma } from "@/lib/prisma";
+import { requireOnboardedUser } from "@/lib/session";
+
+export default async function WorkoutPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const user = await requireOnboardedUser();
+  const { id } = await params;
+  const workout = await prisma.workout.findFirst({
+    where: { id, userId: user.id },
+    include: { exercises: { orderBy: { position: "asc" } } },
+  });
+  if (!workout) notFound();
+  return (
+    <main className="page-shell">
+      <div className="page-inner space-y-6">
+        <Link href="/training" className="btn-secondary">
+          Back to Training
+        </Link>
+        <header>
+          <h1 className="display-title">{workout.routineName}</h1>
+          <p className="muted mt-2">
+            {workout.status === "DRAFT" ? "Workout draft" : "Completed workout"}
+          </p>
+          <p>Training date: {workout.trainingOn.toISOString().slice(0, 10)}</p>
+        </header>
+        <section className="surface-card space-y-3 p-5" aria-label="Workout exercises">
+          <h2 className="text-xl font-semibold">Exercises</h2>
+          <ol className="list-inside list-decimal space-y-3">
+            {workout.exercises.map((exercise) => (
+              <li key={exercise.id}>
+                {exercise.name} ·{" "}
+                {exercise.measurement === "SECONDS" ? "seconds" : "repetitions"}
+              </li>
+            ))}
+          </ol>
+          <p className="muted text-sm">
+            The exercises and their order stay fixed for this workout.
+          </p>
+        </section>
+        {workout.status === "DRAFT" && (
+          <FormDialog
+            action={discardWorkout}
+            title="Discard workout"
+            triggerLabel="Discard workout"
+            submitLabel="Confirm discard"
+            description="This removes the draft without completing a workout."
+          >
+            <input type="hidden" name="id" value={workout.id} />
+          </FormDialog>
+        )}
+      </div>
+    </main>
+  );
+}

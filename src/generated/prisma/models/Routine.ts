@@ -184,6 +184,7 @@ export type RoutineWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Routine"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   exercises?: Prisma.RoutineExerciseListRelationFilter
+  workouts?: Prisma.WorkoutListRelationFilter
 }
 
 export type RoutineOrderByWithRelationInput = {
@@ -194,6 +195,7 @@ export type RoutineOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   exercises?: Prisma.RoutineExerciseOrderByRelationAggregateInput
+  workouts?: Prisma.WorkoutOrderByRelationAggregateInput
 }
 
 export type RoutineWhereUniqueInput = Prisma.AtLeast<{
@@ -208,6 +210,7 @@ export type RoutineWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Routine"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   exercises?: Prisma.RoutineExerciseListRelationFilter
+  workouts?: Prisma.WorkoutListRelationFilter
 }, "id" | "id_userId">
 
 export type RoutineOrderByWithAggregationInput = {
@@ -239,6 +242,7 @@ export type RoutineCreateInput = {
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutRoutinesInput
   exercises?: Prisma.RoutineExerciseCreateNestedManyWithoutRoutineInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutRoutineInput
 }
 
 export type RoutineUncheckedCreateInput = {
@@ -248,6 +252,7 @@ export type RoutineUncheckedCreateInput = {
   archivedAt?: Date | string | null
   createdAt?: Date | string
   exercises?: Prisma.RoutineExerciseUncheckedCreateNestedManyWithoutRoutineInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutRoutineInput
 }
 
 export type RoutineUpdateInput = {
@@ -257,6 +262,7 @@ export type RoutineUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutRoutinesNestedInput
   exercises?: Prisma.RoutineExerciseUpdateManyWithoutRoutineNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutRoutineNestedInput
 }
 
 export type RoutineUncheckedUpdateInput = {
@@ -266,6 +272,7 @@ export type RoutineUncheckedUpdateInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.RoutineExerciseUncheckedUpdateManyWithoutRoutineNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutRoutineNestedInput
 }
 
 export type RoutineCreateManyInput = {
@@ -391,12 +398,27 @@ export type RoutineUpdateOneRequiredWithoutExercisesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RoutineUpdateToOneWithWhereWithoutExercisesInput, Prisma.RoutineUpdateWithoutExercisesInput>, Prisma.RoutineUncheckedUpdateWithoutExercisesInput>
 }
 
+export type RoutineCreateNestedOneWithoutWorkoutsInput = {
+  create?: Prisma.XOR<Prisma.RoutineCreateWithoutWorkoutsInput, Prisma.RoutineUncheckedCreateWithoutWorkoutsInput>
+  connectOrCreate?: Prisma.RoutineCreateOrConnectWithoutWorkoutsInput
+  connect?: Prisma.RoutineWhereUniqueInput
+}
+
+export type RoutineUpdateOneRequiredWithoutWorkoutsNestedInput = {
+  create?: Prisma.XOR<Prisma.RoutineCreateWithoutWorkoutsInput, Prisma.RoutineUncheckedCreateWithoutWorkoutsInput>
+  connectOrCreate?: Prisma.RoutineCreateOrConnectWithoutWorkoutsInput
+  upsert?: Prisma.RoutineUpsertWithoutWorkoutsInput
+  connect?: Prisma.RoutineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RoutineUpdateToOneWithWhereWithoutWorkoutsInput, Prisma.RoutineUpdateWithoutWorkoutsInput>, Prisma.RoutineUncheckedUpdateWithoutWorkoutsInput>
+}
+
 export type RoutineCreateWithoutUserInput = {
   id?: string
   name: string
   archivedAt?: Date | string | null
   createdAt?: Date | string
   exercises?: Prisma.RoutineExerciseCreateNestedManyWithoutRoutineInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutRoutineInput
 }
 
 export type RoutineUncheckedCreateWithoutUserInput = {
@@ -405,6 +427,7 @@ export type RoutineUncheckedCreateWithoutUserInput = {
   archivedAt?: Date | string | null
   createdAt?: Date | string
   exercises?: Prisma.RoutineExerciseUncheckedCreateNestedManyWithoutRoutineInput
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutRoutineInput
 }
 
 export type RoutineCreateOrConnectWithoutUserInput = {
@@ -450,6 +473,7 @@ export type RoutineCreateWithoutExercisesInput = {
   archivedAt?: Date | string | null
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutRoutinesInput
+  workouts?: Prisma.WorkoutCreateNestedManyWithoutRoutineInput
 }
 
 export type RoutineUncheckedCreateWithoutExercisesInput = {
@@ -458,6 +482,7 @@ export type RoutineUncheckedCreateWithoutExercisesInput = {
   name: string
   archivedAt?: Date | string | null
   createdAt?: Date | string
+  workouts?: Prisma.WorkoutUncheckedCreateNestedManyWithoutRoutineInput
 }
 
 export type RoutineCreateOrConnectWithoutExercisesInput = {
@@ -482,6 +507,7 @@ export type RoutineUpdateWithoutExercisesInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutRoutinesNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutRoutineNestedInput
 }
 
 export type RoutineUncheckedUpdateWithoutExercisesInput = {
@@ -490,6 +516,59 @@ export type RoutineUncheckedUpdateWithoutExercisesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutRoutineNestedInput
+}
+
+export type RoutineCreateWithoutWorkoutsInput = {
+  id?: string
+  name: string
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutRoutinesInput
+  exercises?: Prisma.RoutineExerciseCreateNestedManyWithoutRoutineInput
+}
+
+export type RoutineUncheckedCreateWithoutWorkoutsInput = {
+  id?: string
+  userId: string
+  name: string
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  exercises?: Prisma.RoutineExerciseUncheckedCreateNestedManyWithoutRoutineInput
+}
+
+export type RoutineCreateOrConnectWithoutWorkoutsInput = {
+  where: Prisma.RoutineWhereUniqueInput
+  create: Prisma.XOR<Prisma.RoutineCreateWithoutWorkoutsInput, Prisma.RoutineUncheckedCreateWithoutWorkoutsInput>
+}
+
+export type RoutineUpsertWithoutWorkoutsInput = {
+  update: Prisma.XOR<Prisma.RoutineUpdateWithoutWorkoutsInput, Prisma.RoutineUncheckedUpdateWithoutWorkoutsInput>
+  create: Prisma.XOR<Prisma.RoutineCreateWithoutWorkoutsInput, Prisma.RoutineUncheckedCreateWithoutWorkoutsInput>
+  where?: Prisma.RoutineWhereInput
+}
+
+export type RoutineUpdateToOneWithWhereWithoutWorkoutsInput = {
+  where?: Prisma.RoutineWhereInput
+  data: Prisma.XOR<Prisma.RoutineUpdateWithoutWorkoutsInput, Prisma.RoutineUncheckedUpdateWithoutWorkoutsInput>
+}
+
+export type RoutineUpdateWithoutWorkoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutRoutinesNestedInput
+  exercises?: Prisma.RoutineExerciseUpdateManyWithoutRoutineNestedInput
+}
+
+export type RoutineUncheckedUpdateWithoutWorkoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exercises?: Prisma.RoutineExerciseUncheckedUpdateManyWithoutRoutineNestedInput
 }
 
 export type RoutineCreateManyUserInput = {
@@ -505,6 +584,7 @@ export type RoutineUpdateWithoutUserInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.RoutineExerciseUpdateManyWithoutRoutineNestedInput
+  workouts?: Prisma.WorkoutUpdateManyWithoutRoutineNestedInput
 }
 
 export type RoutineUncheckedUpdateWithoutUserInput = {
@@ -513,6 +593,7 @@ export type RoutineUncheckedUpdateWithoutUserInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.RoutineExerciseUncheckedUpdateManyWithoutRoutineNestedInput
+  workouts?: Prisma.WorkoutUncheckedUpdateManyWithoutRoutineNestedInput
 }
 
 export type RoutineUncheckedUpdateManyWithoutUserInput = {
@@ -529,10 +610,12 @@ export type RoutineUncheckedUpdateManyWithoutUserInput = {
 
 export type RoutineCountOutputType = {
   exercises: number
+  workouts: number
 }
 
 export type RoutineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   exercises?: boolean | RoutineCountOutputTypeCountExercisesArgs
+  workouts?: boolean | RoutineCountOutputTypeCountWorkoutsArgs
 }
 
 /**
@@ -552,6 +635,13 @@ export type RoutineCountOutputTypeCountExercisesArgs<ExtArgs extends runtime.Typ
   where?: Prisma.RoutineExerciseWhereInput
 }
 
+/**
+ * RoutineCountOutputType without action
+ */
+export type RoutineCountOutputTypeCountWorkoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkoutWhereInput
+}
+
 
 export type RoutineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -561,6 +651,7 @@ export type RoutineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   exercises?: boolean | Prisma.Routine$exercisesArgs<ExtArgs>
+  workouts?: boolean | Prisma.Routine$workoutsArgs<ExtArgs>
   _count?: boolean | Prisma.RoutineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["routine"]>
 
@@ -594,6 +685,7 @@ export type RoutineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type RoutineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   exercises?: boolean | Prisma.Routine$exercisesArgs<ExtArgs>
+  workouts?: boolean | Prisma.Routine$workoutsArgs<ExtArgs>
   _count?: boolean | Prisma.RoutineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RoutineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -608,6 +700,7 @@ export type $RoutinePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     exercises: Prisma.$RoutineExercisePayload<ExtArgs>[]
+    workouts: Prisma.$WorkoutPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1011,6 +1104,7 @@ export interface Prisma__RoutineClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   exercises<T extends Prisma.Routine$exercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Routine$exercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoutineExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workouts<T extends Prisma.Routine$workoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Routine$workoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1467,6 +1561,30 @@ export type Routine$exercisesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.RoutineExerciseScalarFieldEnum | Prisma.RoutineExerciseScalarFieldEnum[]
+}
+
+/**
+ * Routine.workouts
+ */
+export type Routine$workoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Workout
+   */
+  select?: Prisma.WorkoutSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Workout
+   */
+  omit?: Prisma.WorkoutOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkoutInclude<ExtArgs> | null
+  where?: Prisma.WorkoutWhereInput
+  orderBy?: Prisma.WorkoutOrderByWithRelationInput | Prisma.WorkoutOrderByWithRelationInput[]
+  cursor?: Prisma.WorkoutWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkoutScalarFieldEnum | Prisma.WorkoutScalarFieldEnum[]
 }
 
 /**

@@ -28,6 +28,7 @@ model User {
   weightEntries       WeightEntry[]
   exercises           Exercise[]
   routines            Routine[]
+  workouts            Workout[]
   weightGoalKg        Decimal?          @db.Decimal(6, 2)
 
   @@map("users")
@@ -205,6 +206,7 @@ model Exercise {
   measurement      ExerciseMeasurement
   user             User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   routineExercises RoutineExercise[]
+  workoutExercises WorkoutExercise[]
 
   @@unique([id, userId])
   @@index([userId])
@@ -219,6 +221,7 @@ model Routine {
   createdAt  DateTime          @default(now())
   user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   exercises  RoutineExercise[]
+  workouts   Workout[]
 
   @@unique([id, userId])
   @@index([userId])
@@ -237,4 +240,45 @@ model RoutineExercise {
   @@unique([routineId, position])
   @@index([exerciseId, userId])
   @@map("routine_exercises")
+}
+
+enum WorkoutStatus {
+  DRAFT
+  COMPLETED
+}
+
+model Workout {
+  id          String            @id @default(cuid())
+  userId      String
+  routineId   String
+  routineName String            @db.VarChar(100)
+  trainingOn  DateTime          @db.Date
+  status      WorkoutStatus     @default(DRAFT)
+  revision    Int               @default(0)
+  createdAt   DateTime          @default(now())
+  completedAt DateTime?
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  routine     Routine           @relation(fields: [routineId, userId], references: [id, userId], onDelete: Cascade)
+  exercises   WorkoutExercise[]
+
+  @@unique([id, userId])
+  @@index([userId, status, trainingOn])
+  @@map("workouts")
+}
+
+model WorkoutExercise {
+  id          String              @id @default(cuid())
+  userId      String
+  workoutId   String
+  exerciseId  String
+  name        String              @db.VarChar(100)
+  measurement ExerciseMeasurement
+  position    Int
+  workout     Workout             @relation(fields: [workoutId, userId], references: [id, userId], onDelete: Cascade)
+  exercise    Exercise            @relation(fields: [exerciseId, userId], references: [id, userId], onDelete: Cascade)
+
+  @@unique([id, userId])
+  @@unique([workoutId, position])
+  @@index([exerciseId, userId])
+  @@map("workout_exercises")
 }
