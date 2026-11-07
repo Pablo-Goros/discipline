@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CheckCircle2, ListTodo, Scale, Sun } from "lucide-react";
+import { CheckCircle2, Dumbbell, ListTodo, Scale, Sun } from "lucide-react";
 import { AccountMenu } from "@/components/account/account-menu";
 import { DisciplineBrand } from "@/components/navigation/discipline-brand";
 import { SyncControls } from "@/components/sync/sync-controls";
@@ -12,6 +12,7 @@ const primary = [
   { href: "/tasks", label: "Tasks", icon: ListTodo },
   { href: "/habits", label: "Habits", icon: CheckCircle2 },
   { href: "/weight", label: "Weight", icon: Scale },
+  { href: "/training", label: "Training", icon: Dumbbell },
 ];
 
 function NavLink({

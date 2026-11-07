@@ -32,19 +32,34 @@ export function FormDialog({
   triggerLabel,
 }: FormDialogProps) {
   const [open, setOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
   async function submit(formData: FormData) {
-    await action(formData);
-    setOpen(false);
-    router.refresh();
+    setError(null);
+    try {
+      await action(formData);
+      setOpen(false);
+      router.refresh();
+    } catch (cause) {
+      setError(
+        cause instanceof Error ? cause.message : "Unable to save. Please retry.",
+      );
+    }
   }
 
   async function submitDestructive(formData: FormData) {
     if (!destructiveAction) return;
-    await destructiveAction(formData);
-    setOpen(false);
-    router.refresh();
+    setError(null);
+    try {
+      await destructiveAction(formData);
+      setOpen(false);
+      router.refresh();
+    } catch (cause) {
+      setError(
+        cause instanceof Error ? cause.message : "Unable to save. Please retry.",
+      );
+    }
   }
 
   return (
@@ -87,6 +102,11 @@ export function FormDialog({
           </div>
           <form action={submit} className="mt-5">
             {children}
+            {error && (
+              <p role="alert" className="mt-3 text-sm text-red-700">
+                {error}
+              </p>
+            )}
             <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
               {destructiveAction && destructiveLabel && (
                 <button
