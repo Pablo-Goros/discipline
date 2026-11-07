@@ -7,6 +7,7 @@ import { requireOnboardedUser } from "@/lib/session";
 import {
   trainingDate,
   workoutChangesSchema,
+  completedWorkoutChangesSchema,
   type WorkoutSaveResult,
 } from "@/lib/training";
 import { workoutEditorData, workoutEditorInclude } from "@/lib/training-workouts";
@@ -90,13 +91,16 @@ export async function readWorkoutDraft(id: string): Promise<WorkoutSaveResult> {
   return { status: "saved", workout: workoutEditorData(workout) };
 }
 
-export async function saveWorkoutDraft(
+async function saveWorkoutChanges(
   id: string,
   expectedRevision: number,
   input: unknown,
+  state: "DRAFT" | "COMPLETED",
 ): Promise<WorkoutSaveResult> {
   const user = await requireOnboardedUser();
-  const parsed = workoutChangesSchema.safeParse(input);
+  const parsed = (
+    state === "COMPLETED" ? completedWorkoutChangesSchema : workoutChangesSchema
+  ).safeParse(input);
   if (!parsed.success)
     return {
       status: "invalid",
@@ -117,7 +121,7 @@ export async function saveWorkoutDraft(
     const result = await prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT id FROM workouts WHERE id = ${id} AND "userId" = ${user.id} FOR UPDATE`;
       const workout = await tx.workout.findFirst({
-        where: { id, userId: user.id, status: "DRAFT" },
+        where: { id, userId: user.id, status: state },
         include: workoutEditorInclude,
       });
       if (!workout)
@@ -164,7 +168,10 @@ export async function saveWorkoutDraft(
       });
       return { status: "saved", workout: workoutEditorData(saved) } as const;
     });
-    if (result.status === "saved") revalidatePath("/training");
+    if (result.status === "saved") {
+      revalidatePath("/training");
+      revalidatePath(`/training/workouts/${id}`);
+    }
     return result;
   } catch {
     return {
@@ -175,6 +182,58 @@ export async function saveWorkoutDraft(
   }
 }
 
+export async function saveWorkoutDraft(
+  id: string,
+  expectedRevision: number,
+  input: unknown,
+): Promise<WorkoutSaveResult> {
+  return saveWorkoutChanges(id, expectedRevision, input, "DRAFT");
+}
+
+export async function correctCompletedWorkout(
+  id: string,
+  expectedRevision: number,
+  input: unknown,
+): Promise<WorkoutSaveResult> {
+  return saveWorkoutChanges(id, expectedRevision, input, "COMPLETED");
+}
+
+export async function readCompletedWorkout(id: string): Promise<WorkoutSaveResult> {
+  const user = await requireOnboardedUser();
+  const workout = await prisma.workout.findFirst({
+    where: { id, userId: user.id, status: "COMPLETED" },
+    include: workoutEditorInclude,
+  });
+  if (!workout)
+    return {
+      status: "unavailable",
+      message: "This completed workout is no longer available. Return to Training.",
+    };
+  return { status: "saved", workout: workoutEditorData(workout) };
+}
+
+export async function deleteCompletedWorkout(form: FormData) {
+  const user = await requireOnboardedUser();
+  const id = String(form.get("id") ?? "");
+  const revision = Number(form.get("revision"));
+  if (!Number.isSafeInteger(revision) || revision < 0)
+    throw new Error("Invalid workout revision.");
+  await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM workouts WHERE id = ${id} AND "userId" = ${user.id} FOR UPDATE`;
+    const workout = await tx.workout.findFirst({ where: { id, userId: user.id } });
+    if (!workout) return;
+    if (workout.status !== "COMPLETED")
+      throw new Error("Only completed workouts can be deleted here.");
+    if (workout.revision !== revision)
+      throw new Error(
+        "This workout changed on another device. Reload and review before deleting.",
+      );
+    await tx.workout.delete({ where: { id } });
+  });
+  revalidatePath("/training");
+  revalidatePath(`/training/workouts/${id}`);
+  redirect("/training");
+}
 export async function finishWorkout(
   id: string,
   expectedRevision: number,

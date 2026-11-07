@@ -85,3 +85,8 @@ export type WorkoutSaveResult =
   | { status: "saved"; workout: WorkoutEditorData }
   | { status: "conflict"; workout: WorkoutEditorData }
   | { status: "invalid" | "failed" | "unavailable"; message: string };
+
+export const completedWorkoutChangesSchema = workoutChangesSchema.refine(
+  (data) => data.exercises.some((exercise) => exercise.sets.length > 0),
+  "A completed workout must retain at least one valid set.",
+);

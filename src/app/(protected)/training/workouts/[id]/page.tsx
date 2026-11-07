@@ -3,7 +3,7 @@ import { workoutEditorData, workoutEditorInclude } from "@/lib/training-workouts
 import { localCalendarDate } from "@/lib/timezone";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { discardWorkout } from "@/app/actions/workouts";
+import { deleteCompletedWorkout, discardWorkout } from "@/app/actions/workouts";
 import { FormDialog } from "@/components/forms/form-dialog";
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedUser } from "@/lib/session";
@@ -50,6 +50,18 @@ export default async function WorkoutPage({
             today={localCalendarDate(user.timezone!)}
           />
         )}
+        {workout.status === "COMPLETED" && (
+          <details className="space-y-4">
+            <summary className="btn-secondary cursor-pointer">
+              Correct completed workout
+            </summary>
+            <WorkoutEditor
+              initial={workoutEditorData(workout)}
+              today={localCalendarDate(user.timezone!)}
+              mode="completed"
+            />
+          </details>
+        )}
         <section className="surface-card space-y-3 p-5" aria-label="Workout exercises">
           <h2 className="text-xl font-semibold">Exercises</h2>
           <ol className="list-inside list-decimal space-y-3">
@@ -91,6 +103,18 @@ export default async function WorkoutPage({
             description="This removes the draft without completing a workout."
           >
             <input type="hidden" name="id" value={workout.id} />
+          </FormDialog>
+        )}
+        {workout.status === "COMPLETED" && (
+          <FormDialog
+            action={deleteCompletedWorkout}
+            title="Delete completed workout"
+            triggerLabel="Delete completed workout"
+            submitLabel="Confirm deletion"
+            description="Permanently remove this workout and its recorded sets from your history and completed counts."
+          >
+            <input type="hidden" name="id" value={workout.id} />
+            <input type="hidden" name="revision" value={workout.revision} />
           </FormDialog>
         )}
       </div>

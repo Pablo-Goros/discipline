@@ -37,3 +37,22 @@ it("validates actual sets without turning blanks or fractional counts into effor
     workoutChangesSchema.parse(payload("30", "12.50")).exercises[0]?.sets[0],
   ).toEqual({ value: 30, weightKg: 12.5 });
 });
+
+it("rejects an empty completed-workout correction while permitting a partial routine", async () => {
+  const { completedWorkoutChangesSchema } = await import("./training");
+  expect(
+    completedWorkoutChangesSchema.safeParse({
+      trainingOn: "2026-01-01",
+      exercises: [{ id: "first", sets: [] }],
+    }).success,
+  ).toBe(false);
+  expect(
+    completedWorkoutChangesSchema.safeParse({
+      trainingOn: "2026-01-01",
+      exercises: [
+        { id: "first", sets: [] },
+        { id: "second", sets: [{ value: "30", weightKg: "" }] },
+      ],
+    }).success,
+  ).toBe(true);
+});
