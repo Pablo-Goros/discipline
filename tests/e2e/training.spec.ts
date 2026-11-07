@@ -145,4 +145,38 @@ test("a workout draft resumes with a fixed routine and can be discarded", async 
       .getByRole("region", { name: "Completed workouts", exact: true })
       .getByRole("link"),
   ).toHaveCount(1);
+  await page
+    .getByRole("region", { name: "Completed workouts", exact: true })
+    .getByRole("link")
+    .click();
+  await page.getByText("Correct completed workout", { exact: true }).click();
+  await page.getByLabel("Training date", { exact: true }).fill("2026-01-04");
+  await page.getByLabel("Set 1 repetitions", { exact: true }).fill("12");
+  await expect(page.getByRole("status").filter({ hasText: /^Saved$/ })).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByText("Training date: 2026-01-04", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("12 repetitions · 0 kg", { exact: true })).toBeVisible();
+  await page.getByText("Correct completed workout", { exact: true }).click();
+  await page.getByLabel("Training date", { exact: true }).fill("2026-01-05");
+  await expect(page.getByRole("status").filter({ hasText: /^Saved$/ })).toBeVisible();
+  await page.getByRole("button", { name: "Remove Squat set 1", exact: true }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: /^Validation needed$/ }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByText("Training date: 2026-01-05", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("12 repetitions · 0 kg", { exact: true })).toBeVisible();
+  await page
+    .getByRole("button", { name: "Delete completed workout", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Confirm deletion", exact: true }).click();
+  await expect(
+    page
+      .getByRole("region", { name: "Completed workouts", exact: true })
+      .getByRole("link"),
+  ).toHaveCount(0);
 });
