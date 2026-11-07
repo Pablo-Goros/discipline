@@ -17,6 +17,7 @@ import { workoutChangesSchema, type WorkoutEditorData } from "@/lib/training";
 export function WorkoutEditor({
   initial,
   today,
+  references = {},
 }: {
   initial: WorkoutEditorData;
   today: string;

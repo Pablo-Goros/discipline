@@ -17,7 +17,7 @@ test("exercise history retains completed measurements and original names after r
       const routine = await db.routine.create({
         data: { userId: accountId, name: `Routine ${index}` },
       });
-      await db.workout.create({
+      const workout = await db.workout.create({
         data: {
           userId: accountId,
           routineId: routine.id,
@@ -25,23 +25,25 @@ test("exercise history retains completed measurements and original names after r
           trainingOn: new Date(`${date}T00:00:00Z`),
           status: "COMPLETED",
           completedAt: new Date(),
-          exercises: {
-            create: {
-              userId: accountId,
-              exerciseId: exercise.id,
-              name: "Plank",
-              measurement: "SECONDS",
-              position: 0,
-              sets: {
-                create: {
-                  userId: accountId,
-                  position: 0,
-                  value: 30 + index,
-                  weightKg: index === 0 ? 0 : 2.5,
-                },
-              },
-            },
-          },
+        },
+      });
+      const snapshot = await db.workoutExercise.create({
+        data: {
+          userId: accountId,
+          workoutId: workout.id,
+          exerciseId: exercise.id,
+          name: "Plank",
+          measurement: "SECONDS",
+          position: 0,
+        },
+      });
+      await db.workoutSet.create({
+        data: {
+          userId: accountId,
+          workoutExerciseId: snapshot.id,
+          position: 0,
+          value: 30 + index,
+          weightKg: index === 0 ? 0 : 2.5,
         },
       });
     }
