@@ -232,6 +232,7 @@ export type WorkoutExerciseWhereInput = {
   name?: Prisma.StringFilter<"WorkoutExercise"> | string
   measurement?: Prisma.EnumExerciseMeasurementFilter<"WorkoutExercise"> | $Enums.ExerciseMeasurement
   position?: Prisma.IntFilter<"WorkoutExercise"> | number
+  sets?: Prisma.WorkoutSetListRelationFilter
   workout?: Prisma.XOR<Prisma.WorkoutScalarRelationFilter, Prisma.WorkoutWhereInput>
   exercise?: Prisma.XOR<Prisma.ExerciseScalarRelationFilter, Prisma.ExerciseWhereInput>
 }
@@ -244,6 +245,7 @@ export type WorkoutExerciseOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   measurement?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  sets?: Prisma.WorkoutSetOrderByRelationAggregateInput
   workout?: Prisma.WorkoutOrderByWithRelationInput
   exercise?: Prisma.ExerciseOrderByWithRelationInput
 }
@@ -261,6 +263,7 @@ export type WorkoutExerciseWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"WorkoutExercise"> | string
   measurement?: Prisma.EnumExerciseMeasurementFilter<"WorkoutExercise"> | $Enums.ExerciseMeasurement
   position?: Prisma.IntFilter<"WorkoutExercise"> | number
+  sets?: Prisma.WorkoutSetListRelationFilter
   workout?: Prisma.XOR<Prisma.WorkoutScalarRelationFilter, Prisma.WorkoutWhereInput>
   exercise?: Prisma.XOR<Prisma.ExerciseScalarRelationFilter, Prisma.ExerciseWhereInput>
 }, "id" | "id_userId" | "workoutId_position">
@@ -298,6 +301,7 @@ export type WorkoutExerciseCreateInput = {
   name: string
   measurement: $Enums.ExerciseMeasurement
   position: number
+  sets?: Prisma.WorkoutSetCreateNestedManyWithoutExerciseInput
   workout: Prisma.WorkoutCreateNestedOneWithoutExercisesInput
   exercise: Prisma.ExerciseCreateNestedOneWithoutWorkoutExercisesInput
 }
@@ -310,6 +314,7 @@ export type WorkoutExerciseUncheckedCreateInput = {
   name: string
   measurement: $Enums.ExerciseMeasurement
   position: number
+  sets?: Prisma.WorkoutSetUncheckedCreateNestedManyWithoutExerciseInput
 }
 
 export type WorkoutExerciseUpdateInput = {
@@ -317,6 +322,7 @@ export type WorkoutExerciseUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   measurement?: Prisma.EnumExerciseMeasurementFieldUpdateOperationsInput | $Enums.ExerciseMeasurement
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  sets?: Prisma.WorkoutSetUpdateManyWithoutExerciseNestedInput
   workout?: Prisma.WorkoutUpdateOneRequiredWithoutExercisesNestedInput
   exercise?: Prisma.ExerciseUpdateOneRequiredWithoutWorkoutExercisesNestedInput
 }
@@ -329,6 +335,7 @@ export type WorkoutExerciseUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   measurement?: Prisma.EnumExerciseMeasurementFieldUpdateOperationsInput | $Enums.ExerciseMeasurement
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  sets?: Prisma.WorkoutSetUncheckedUpdateManyWithoutExerciseNestedInput
 }
 
 export type WorkoutExerciseCreateManyInput = {
@@ -416,6 +423,11 @@ export type WorkoutExerciseSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
 }
 
+export type WorkoutExerciseScalarRelationFilter = {
+  is?: Prisma.WorkoutExerciseWhereInput
+  isNot?: Prisma.WorkoutExerciseWhereInput
+}
+
 export type WorkoutExerciseCreateNestedManyWithoutExerciseInput = {
   create?: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutExerciseInput, Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseInput> | Prisma.WorkoutExerciseCreateWithoutExerciseInput[] | Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseInput[]
   connectOrCreate?: Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseInput | Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseInput[]
@@ -500,11 +512,26 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutWorkoutNestedInput = {
   deleteMany?: Prisma.WorkoutExerciseScalarWhereInput | Prisma.WorkoutExerciseScalarWhereInput[]
 }
 
+export type WorkoutExerciseCreateNestedOneWithoutSetsInput = {
+  create?: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutSetsInput, Prisma.WorkoutExerciseUncheckedCreateWithoutSetsInput>
+  connectOrCreate?: Prisma.WorkoutExerciseCreateOrConnectWithoutSetsInput
+  connect?: Prisma.WorkoutExerciseWhereUniqueInput
+}
+
+export type WorkoutExerciseUpdateOneRequiredWithoutSetsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutSetsInput, Prisma.WorkoutExerciseUncheckedCreateWithoutSetsInput>
+  connectOrCreate?: Prisma.WorkoutExerciseCreateOrConnectWithoutSetsInput
+  upsert?: Prisma.WorkoutExerciseUpsertWithoutSetsInput
+  connect?: Prisma.WorkoutExerciseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkoutExerciseUpdateToOneWithWhereWithoutSetsInput, Prisma.WorkoutExerciseUpdateWithoutSetsInput>, Prisma.WorkoutExerciseUncheckedUpdateWithoutSetsInput>
+}
+
 export type WorkoutExerciseCreateWithoutExerciseInput = {
   id?: string
   name: string
   measurement: $Enums.ExerciseMeasurement
   position: number
+  sets?: Prisma.WorkoutSetCreateNestedManyWithoutExerciseInput
   workout: Prisma.WorkoutCreateNestedOneWithoutExercisesInput
 }
 
@@ -514,6 +541,7 @@ export type WorkoutExerciseUncheckedCreateWithoutExerciseInput = {
   name: string
   measurement: $Enums.ExerciseMeasurement
   position: number
+  sets?: Prisma.WorkoutSetUncheckedCreateNestedManyWithoutExerciseInput
 }
 
 export type WorkoutExerciseCreateOrConnectWithoutExerciseInput = {
@@ -560,6 +588,7 @@ export type WorkoutExerciseCreateWithoutWorkoutInput = {
   name: string
   measurement: $Enums.ExerciseMeasurement
   position: number
+  sets?: Prisma.WorkoutSetCreateNestedManyWithoutExerciseInput
   exercise: Prisma.ExerciseCreateNestedOneWithoutWorkoutExercisesInput
 }
 
@@ -569,6 +598,7 @@ export type WorkoutExerciseUncheckedCreateWithoutWorkoutInput = {
   name: string
   measurement: $Enums.ExerciseMeasurement
   position: number
+  sets?: Prisma.WorkoutSetUncheckedCreateNestedManyWithoutExerciseInput
 }
 
 export type WorkoutExerciseCreateOrConnectWithoutWorkoutInput = {
@@ -597,6 +627,60 @@ export type WorkoutExerciseUpdateManyWithWhereWithoutWorkoutInput = {
   data: Prisma.XOR<Prisma.WorkoutExerciseUpdateManyMutationInput, Prisma.WorkoutExerciseUncheckedUpdateManyWithoutWorkoutInput>
 }
 
+export type WorkoutExerciseCreateWithoutSetsInput = {
+  id?: string
+  name: string
+  measurement: $Enums.ExerciseMeasurement
+  position: number
+  workout: Prisma.WorkoutCreateNestedOneWithoutExercisesInput
+  exercise: Prisma.ExerciseCreateNestedOneWithoutWorkoutExercisesInput
+}
+
+export type WorkoutExerciseUncheckedCreateWithoutSetsInput = {
+  id?: string
+  userId: string
+  workoutId: string
+  exerciseId: string
+  name: string
+  measurement: $Enums.ExerciseMeasurement
+  position: number
+}
+
+export type WorkoutExerciseCreateOrConnectWithoutSetsInput = {
+  where: Prisma.WorkoutExerciseWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutSetsInput, Prisma.WorkoutExerciseUncheckedCreateWithoutSetsInput>
+}
+
+export type WorkoutExerciseUpsertWithoutSetsInput = {
+  update: Prisma.XOR<Prisma.WorkoutExerciseUpdateWithoutSetsInput, Prisma.WorkoutExerciseUncheckedUpdateWithoutSetsInput>
+  create: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutSetsInput, Prisma.WorkoutExerciseUncheckedCreateWithoutSetsInput>
+  where?: Prisma.WorkoutExerciseWhereInput
+}
+
+export type WorkoutExerciseUpdateToOneWithWhereWithoutSetsInput = {
+  where?: Prisma.WorkoutExerciseWhereInput
+  data: Prisma.XOR<Prisma.WorkoutExerciseUpdateWithoutSetsInput, Prisma.WorkoutExerciseUncheckedUpdateWithoutSetsInput>
+}
+
+export type WorkoutExerciseUpdateWithoutSetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  measurement?: Prisma.EnumExerciseMeasurementFieldUpdateOperationsInput | $Enums.ExerciseMeasurement
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  workout?: Prisma.WorkoutUpdateOneRequiredWithoutExercisesNestedInput
+  exercise?: Prisma.ExerciseUpdateOneRequiredWithoutWorkoutExercisesNestedInput
+}
+
+export type WorkoutExerciseUncheckedUpdateWithoutSetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  workoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  measurement?: Prisma.EnumExerciseMeasurementFieldUpdateOperationsInput | $Enums.ExerciseMeasurement
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
 export type WorkoutExerciseCreateManyExerciseInput = {
   id?: string
   workoutId: string
@@ -610,6 +694,7 @@ export type WorkoutExerciseUpdateWithoutExerciseInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   measurement?: Prisma.EnumExerciseMeasurementFieldUpdateOperationsInput | $Enums.ExerciseMeasurement
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  sets?: Prisma.WorkoutSetUpdateManyWithoutExerciseNestedInput
   workout?: Prisma.WorkoutUpdateOneRequiredWithoutExercisesNestedInput
 }
 
@@ -619,6 +704,7 @@ export type WorkoutExerciseUncheckedUpdateWithoutExerciseInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   measurement?: Prisma.EnumExerciseMeasurementFieldUpdateOperationsInput | $Enums.ExerciseMeasurement
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  sets?: Prisma.WorkoutSetUncheckedUpdateManyWithoutExerciseNestedInput
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseInput = {
@@ -642,6 +728,7 @@ export type WorkoutExerciseUpdateWithoutWorkoutInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   measurement?: Prisma.EnumExerciseMeasurementFieldUpdateOperationsInput | $Enums.ExerciseMeasurement
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  sets?: Prisma.WorkoutSetUpdateManyWithoutExerciseNestedInput
   exercise?: Prisma.ExerciseUpdateOneRequiredWithoutWorkoutExercisesNestedInput
 }
 
@@ -651,6 +738,7 @@ export type WorkoutExerciseUncheckedUpdateWithoutWorkoutInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   measurement?: Prisma.EnumExerciseMeasurementFieldUpdateOperationsInput | $Enums.ExerciseMeasurement
   position?: Prisma.IntFieldUpdateOperationsInput | number
+  sets?: Prisma.WorkoutSetUncheckedUpdateManyWithoutExerciseNestedInput
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutWorkoutInput = {
@@ -662,6 +750,35 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutWorkoutInput = {
 }
 
 
+/**
+ * Count Type WorkoutExerciseCountOutputType
+ */
+
+export type WorkoutExerciseCountOutputType = {
+  sets: number
+}
+
+export type WorkoutExerciseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  sets?: boolean | WorkoutExerciseCountOutputTypeCountSetsArgs
+}
+
+/**
+ * WorkoutExerciseCountOutputType without action
+ */
+export type WorkoutExerciseCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkoutExerciseCountOutputType
+   */
+  select?: Prisma.WorkoutExerciseCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * WorkoutExerciseCountOutputType without action
+ */
+export type WorkoutExerciseCountOutputTypeCountSetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkoutSetWhereInput
+}
+
 
 export type WorkoutExerciseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -671,8 +788,10 @@ export type WorkoutExerciseSelect<ExtArgs extends runtime.Types.Extensions.Inter
   name?: boolean
   measurement?: boolean
   position?: boolean
+  sets?: boolean | Prisma.WorkoutExercise$setsArgs<ExtArgs>
   workout?: boolean | Prisma.WorkoutDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.WorkoutExerciseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -711,8 +830,10 @@ export type WorkoutExerciseSelectScalar = {
 
 export type WorkoutExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "workoutId" | "exerciseId" | "name" | "measurement" | "position", ExtArgs["result"]["workoutExercise"]>
 export type WorkoutExerciseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  sets?: boolean | Prisma.WorkoutExercise$setsArgs<ExtArgs>
   workout?: boolean | Prisma.WorkoutDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.WorkoutExerciseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WorkoutExerciseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workout?: boolean | Prisma.WorkoutDefaultArgs<ExtArgs>
@@ -726,6 +847,7 @@ export type WorkoutExerciseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Ty
 export type $WorkoutExercisePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WorkoutExercise"
   objects: {
+    sets: Prisma.$WorkoutSetPayload<ExtArgs>[]
     workout: Prisma.$WorkoutPayload<ExtArgs>
     exercise: Prisma.$ExercisePayload<ExtArgs>
   }
@@ -1131,6 +1253,7 @@ readonly fields: WorkoutExerciseFieldRefs;
  */
 export interface Prisma__WorkoutExerciseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  sets<T extends Prisma.WorkoutExercise$setsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkoutExercise$setsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkoutSetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workout<T extends Prisma.WorkoutDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkoutDefaultArgs<ExtArgs>>): Prisma.Prisma__WorkoutClient<runtime.Types.Result.GetResult<Prisma.$WorkoutPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   exercise<T extends Prisma.ExerciseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExerciseDefaultArgs<ExtArgs>>): Prisma.Prisma__ExerciseClient<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1567,6 +1690,30 @@ export type WorkoutExerciseDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many WorkoutExercises to delete.
    */
   limit?: number
+}
+
+/**
+ * WorkoutExercise.sets
+ */
+export type WorkoutExercise$setsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkoutSet
+   */
+  select?: Prisma.WorkoutSetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkoutSet
+   */
+  omit?: Prisma.WorkoutSetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkoutSetInclude<ExtArgs> | null
+  where?: Prisma.WorkoutSetWhereInput
+  orderBy?: Prisma.WorkoutSetOrderByWithRelationInput | Prisma.WorkoutSetOrderByWithRelationInput[]
+  cursor?: Prisma.WorkoutSetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkoutSetScalarFieldEnum | Prisma.WorkoutSetScalarFieldEnum[]
 }
 
 /**

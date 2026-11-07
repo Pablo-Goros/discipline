@@ -413,6 +413,7 @@ export const ModelName = {
   RoutineExercise: 'RoutineExercise',
   Workout: 'Workout',
   WorkoutExercise: 'WorkoutExercise',
+  WorkoutSet: 'WorkoutSet',
   TrainingSchedule: 'TrainingSchedule',
   TrainingOccurrence: 'TrainingOccurrence'
 } as const
@@ -430,7 +431,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "weightEntry" | "habit" | "habitCompletion" | "task" | "dailyPlan" | "dailyPlanShould" | "session" | "account" | "verification" | "rateLimit" | "exercise" | "routine" | "routineExercise" | "workout" | "workoutExercise" | "trainingSchedule" | "trainingOccurrence"
+    modelProps: "user" | "weightEntry" | "habit" | "habitCompletion" | "task" | "dailyPlan" | "dailyPlanShould" | "session" | "account" | "verification" | "rateLimit" | "exercise" | "routine" | "routineExercise" | "workout" | "workoutExercise" | "workoutSet" | "trainingSchedule" | "trainingOccurrence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1618,6 +1619,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WorkoutSet: {
+      payload: Prisma.$WorkoutSetPayload<ExtArgs>
+      fields: Prisma.WorkoutSetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorkoutSetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorkoutSetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload>
+        }
+        findFirst: {
+          args: Prisma.WorkoutSetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorkoutSetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload>
+        }
+        findMany: {
+          args: Prisma.WorkoutSetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload>[]
+        }
+        create: {
+          args: Prisma.WorkoutSetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload>
+        }
+        createMany: {
+          args: Prisma.WorkoutSetCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorkoutSetCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload>[]
+        }
+        delete: {
+          args: Prisma.WorkoutSetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload>
+        }
+        update: {
+          args: Prisma.WorkoutSetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorkoutSetDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorkoutSetUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorkoutSetUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorkoutSetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorkoutSetPayload>
+        }
+        aggregate: {
+          args: Prisma.WorkoutSetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorkoutSet>
+        }
+        groupBy: {
+          args: Prisma.WorkoutSetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkoutSetGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorkoutSetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorkoutSetCountAggregateOutputType> | number
+        }
+      }
+    }
     TrainingSchedule: {
       payload: Prisma.$TrainingSchedulePayload<ExtArgs>
       fields: Prisma.TrainingScheduleFieldRefs
@@ -2014,6 +2089,18 @@ export const WorkoutExerciseScalarFieldEnum = {
 export type WorkoutExerciseScalarFieldEnum = (typeof WorkoutExerciseScalarFieldEnum)[keyof typeof WorkoutExerciseScalarFieldEnum]
 
 
+export const WorkoutSetScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  workoutExerciseId: 'workoutExerciseId',
+  position: 'position',
+  value: 'value',
+  weightKg: 'weightKg'
+} as const
+
+export type WorkoutSetScalarFieldEnum = (typeof WorkoutSetScalarFieldEnum)[keyof typeof WorkoutSetScalarFieldEnum]
+
+
 export const TrainingScheduleScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -2370,6 +2457,7 @@ export type GlobalOmitConfig = {
   routineExercise?: Prisma.RoutineExerciseOmit
   workout?: Prisma.WorkoutOmit
   workoutExercise?: Prisma.WorkoutExerciseOmit
+  workoutSet?: Prisma.WorkoutSetOmit
   trainingSchedule?: Prisma.TrainingScheduleOmit
   trainingOccurrence?: Prisma.TrainingOccurrenceOmit
 }

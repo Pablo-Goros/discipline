@@ -271,6 +271,7 @@ model Workout {
 }
 
 model WorkoutExercise {
+  sets        WorkoutSet[]
   id          String              @id @default(cuid())
   userId      String
   workoutId   String
@@ -285,6 +286,19 @@ model WorkoutExercise {
   @@unique([workoutId, position])
   @@index([exerciseId, userId])
   @@map("workout_exercises")
+}
+
+model WorkoutSet {
+  id                String          @id @default(cuid())
+  userId            String
+  workoutExerciseId String
+  position          Int
+  value             Int
+  weightKg          Decimal         @default(0) @db.Decimal(9, 2)
+  exercise          WorkoutExercise @relation(fields: [workoutExerciseId, userId], references: [id, userId], onDelete: Cascade)
+
+  @@unique([workoutExerciseId, position])
+  @@map("workout_sets")
 }
 
 model TrainingSchedule {
