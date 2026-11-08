@@ -1,7 +1,7 @@
 # 11: Show today's scheduled workouts on Today
 
 **Spec:** [Training Log](../spec.md)
-**Status:** ready-for-agent
+**Status:** in-progress
 
 ## What to build
 

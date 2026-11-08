@@ -1,7 +1,7 @@
 # 10: Perform and fulfill scheduled workouts
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -26,3 +26,5 @@ Deliver the durable ownership-consistent unique link and migrations, lifecycle/l
 
 - [05: Correct and delete completed workouts](05-correct-and-delete-completed-workouts.md)
 - [09: Move and skip individual scheduled workouts](09-move-and-skip-individual-scheduled-workouts.md)
+
+Verification: integrated checks passed; browser/migration execution pending under user-authorized bypass.
