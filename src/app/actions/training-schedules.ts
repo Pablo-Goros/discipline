@@ -25,6 +25,7 @@ export async function saveTrainingSchedule(form: FormData) {
   ];
   const today = localCalendarDate(user.timezone!);
   await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
     const rows = await tx.$queryRaw<
       { id: string }[]
     >`SELECT id FROM routines WHERE id = ${routineId} AND "userId" = ${user.id} AND "archivedAt" IS NULL FOR UPDATE`;
@@ -48,6 +49,7 @@ export async function moveScheduledWorkout(form: FormData) {
   const scheduledDate = scheduleDate(destination);
   try {
     await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
       const owned = await tx.trainingOccurrence.findFirst({
         where: { id, userId: user.id },
       });
@@ -60,6 +62,8 @@ export async function moveScheduledWorkout(form: FormData) {
         where: { id, userId: user.id, cancelled: false },
       });
       if (!occurrence) throw new Error("Scheduled workout not found.");
+      if (await tx.workout.count({ where: { occurrenceId: id, userId: user.id } }))
+        throw new Error("A linked workout cannot be moved or skipped.");
       await expandRoutineSchedule(
         tx,
         user.id,
@@ -96,6 +100,7 @@ export async function skipScheduledWorkout(form: FormData) {
   const user = await requireOnboardedUser();
   const id = z.string().min(1).parse(form.get("occurrenceId"));
   await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
     const owned = await tx.trainingOccurrence.findFirst({
       where: { id, userId: user.id },
     });
@@ -104,6 +109,8 @@ export async function skipScheduledWorkout(form: FormData) {
       { id: string }[]
     >`SELECT id FROM routines WHERE id = ${owned.routineId} AND "userId" = ${user.id} AND "archivedAt" IS NULL FOR UPDATE`;
     if (!routines.length) throw new Error("Active routine not found.");
+    if (await tx.workout.count({ where: { occurrenceId: id, userId: user.id } }))
+      throw new Error("A linked workout cannot be moved or skipped.");
     const result = await tx.trainingOccurrence.updateMany({
       where: { id, userId: user.id, cancelled: false },
       data: { skipped: true, isException: true },

@@ -27,7 +27,12 @@ export async function expandRoutineSchedule(
         ? addScheduleDays(day(rule.endsBefore), -1)
         : through;
     const exceptions = await tx.trainingOccurrence.findMany({
-      where: { userId, routineId, isException: true, cancelled: false },
+      where: {
+        userId,
+        routineId,
+        OR: [{ isException: true }, { workout: { isNot: null } }],
+        cancelled: false,
+      },
     });
     const dates = recurringDatesOutsideExceptions(
       recurringDates(
@@ -69,6 +74,7 @@ export async function stopRoutineSchedule(
   userId: string,
   routineId: string,
   today: string,
+  cancelExceptions = false,
 ) {
   await expandRoutineSchedule(tx, userId, routineId, today);
   await tx.trainingSchedule.updateMany({
@@ -80,7 +86,8 @@ export async function stopRoutineSchedule(
       userId,
       routineId,
       scheduledDate: { gte: scheduleDate(today) },
-      isException: false,
+      ...(cancelExceptions ? { skipped: false } : { isException: false }),
+      workout: { is: null },
     },
     data: { cancelled: true },
   });
@@ -88,6 +95,7 @@ export async function stopRoutineSchedule(
 
 export async function readTrainingSchedule(userId: string, today: string) {
   return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
     const routines = await tx.$queryRaw<
       { id: string }[]
     >`SELECT id FROM routines WHERE "userId" = ${userId} ORDER BY id FOR UPDATE`;
@@ -95,7 +103,7 @@ export async function readTrainingSchedule(userId: string, today: string) {
       await expandRoutineSchedule(tx, userId, routine.id, addScheduleDays(today, 28));
     return tx.trainingOccurrence.findMany({
       where: { userId, cancelled: false },
-      include: { routine: true },
+      include: { routine: true, workout: { select: { id: true, status: true } } },
       orderBy: [{ scheduledDate: "asc" }, { id: "asc" }],
     });
   });

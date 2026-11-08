@@ -37,3 +37,17 @@ it("recurrence preserves moved and skipped dates across the year boundary", () =
     ),
   ).toEqual(["2027-01-07"]);
 });
+
+it("linked workout state determines fulfillment independently of actual training date", async () => {
+  const { scheduledWorkoutStatus } = await import("./training-schedule");
+  expect(
+    scheduledWorkoutStatus("2026-01-04", "2026-01-05", { workoutStatus: "COMPLETED" }),
+  ).toBe("Completed");
+  expect(
+    scheduledWorkoutStatus("2026-01-04", "2026-01-05", { workoutStatus: "DRAFT" }),
+  ).toBe("In progress");
+  expect(scheduledWorkoutStatus("2026-01-04", "2026-01-05", {})).toBe("Missed");
+  expect(scheduledWorkoutStatus("2026-01-05", "2026-01-05", { skipped: true })).toBe(
+    "Skipped",
+  );
+});

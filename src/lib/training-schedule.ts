@@ -50,3 +50,19 @@ export function recurringDatesOutsideExceptions(
   );
   return dates.filter((date) => !reserved.has(date));
 }
+
+export function scheduledWorkoutStatus(
+  scheduledDate: string,
+  today: string,
+  state: {
+    workoutStatus?: "DRAFT" | "COMPLETED";
+    skipped?: boolean;
+    archived?: boolean;
+  },
+) {
+  if (state.workoutStatus === "COMPLETED") return "Completed";
+  if (state.workoutStatus === "DRAFT") return "In progress";
+  if (state.skipped) return "Skipped";
+  if (state.archived) return "Archived routine";
+  return scheduledDate < today ? "Missed" : "Planned";
+}
