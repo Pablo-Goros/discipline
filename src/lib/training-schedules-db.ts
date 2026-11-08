@@ -93,16 +93,30 @@ export async function stopRoutineSchedule(
   });
 }
 
-export async function readTrainingSchedule(userId: string, today: string) {
+export async function readTrainingSchedule(
+  userId: string,
+  today: string,
+  scheduledOn?: string,
+) {
   return prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
     const routines = await tx.$queryRaw<
       { id: string }[]
     >`SELECT id FROM routines WHERE "userId" = ${userId} ORDER BY id FOR UPDATE`;
     for (const routine of routines)
-      await expandRoutineSchedule(tx, userId, routine.id, addScheduleDays(today, 28));
+      await expandRoutineSchedule(
+        tx,
+        userId,
+        routine.id,
+        scheduledOn ?? addScheduleDays(today, 28),
+        scheduledOn,
+      );
     return tx.trainingOccurrence.findMany({
-      where: { userId, cancelled: false },
+      where: {
+        userId,
+        cancelled: false,
+        ...(scheduledOn ? { scheduledDate: scheduleDate(scheduledOn) } : {}),
+      },
       include: { routine: true, workout: { select: { id: true, status: true } } },
       orderBy: [{ scheduledDate: "asc" }, { id: "asc" }],
     });
