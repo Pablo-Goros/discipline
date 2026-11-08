@@ -415,7 +415,8 @@ export const ModelName = {
   WorkoutExercise: 'WorkoutExercise',
   WorkoutSet: 'WorkoutSet',
   TrainingSchedule: 'TrainingSchedule',
-  TrainingOccurrence: 'TrainingOccurrence'
+  TrainingOccurrence: 'TrainingOccurrence',
+  TrainingGoal: 'TrainingGoal'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "weightEntry" | "habit" | "habitCompletion" | "task" | "dailyPlan" | "dailyPlanShould" | "session" | "account" | "verification" | "rateLimit" | "exercise" | "routine" | "routineExercise" | "workout" | "workoutExercise" | "workoutSet" | "trainingSchedule" | "trainingOccurrence"
+    modelProps: "user" | "weightEntry" | "habit" | "habitCompletion" | "task" | "dailyPlan" | "dailyPlanShould" | "session" | "account" | "verification" | "rateLimit" | "exercise" | "routine" | "routineExercise" | "workout" | "workoutExercise" | "workoutSet" | "trainingSchedule" | "trainingOccurrence" | "trainingGoal"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1841,6 +1842,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TrainingGoal: {
+      payload: Prisma.$TrainingGoalPayload<ExtArgs>
+      fields: Prisma.TrainingGoalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrainingGoalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrainingGoalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload>
+        }
+        findFirst: {
+          args: Prisma.TrainingGoalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrainingGoalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload>
+        }
+        findMany: {
+          args: Prisma.TrainingGoalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload>[]
+        }
+        create: {
+          args: Prisma.TrainingGoalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload>
+        }
+        createMany: {
+          args: Prisma.TrainingGoalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrainingGoalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload>[]
+        }
+        delete: {
+          args: Prisma.TrainingGoalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload>
+        }
+        update: {
+          args: Prisma.TrainingGoalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrainingGoalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrainingGoalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrainingGoalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload>[]
+        }
+        upsert: {
+          args: Prisma.TrainingGoalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrainingGoalPayload>
+        }
+        aggregate: {
+          args: Prisma.TrainingGoalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrainingGoal>
+        }
+        groupBy: {
+          args: Prisma.TrainingGoalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingGoalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrainingGoalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrainingGoalCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2126,6 +2201,16 @@ export const TrainingOccurrenceScalarFieldEnum = {
 } as const
 
 export type TrainingOccurrenceScalarFieldEnum = (typeof TrainingOccurrenceScalarFieldEnum)[keyof typeof TrainingOccurrenceScalarFieldEnum]
+
+
+export const TrainingGoalScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  effectiveWeek: 'effectiveWeek',
+  target: 'target'
+} as const
+
+export type TrainingGoalScalarFieldEnum = (typeof TrainingGoalScalarFieldEnum)[keyof typeof TrainingGoalScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2460,6 +2545,7 @@ export type GlobalOmitConfig = {
   workoutSet?: Prisma.WorkoutSetOmit
   trainingSchedule?: Prisma.TrainingScheduleOmit
   trainingOccurrence?: Prisma.TrainingOccurrenceOmit
+  trainingGoal?: Prisma.TrainingGoalOmit
 }
 
 /* Types for Logging */
