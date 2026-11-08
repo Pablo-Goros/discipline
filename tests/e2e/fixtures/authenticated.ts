@@ -1,29 +1,30 @@
-import { test as base, expect } from "@playwright/test";
+import { test as base, expect, type BrowserContext, type Page } from "@playwright/test";
 import { randomUUID, createHmac } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../../../src/generated/prisma/client";
 
 /** Test-only real sessions: never add an authentication bypass to the app. */
-export const test = base.extend<{ accountId: string }>({
-  accountId: async ({ context, baseURL }, provide) => {
-    const connectionString = process.env.E2E_DATABASE_URL;
-    if (!connectionString)
-      throw new Error("Set E2E_DATABASE_URL to an isolated PostgreSQL test database.");
-    const databaseUrl = new URL(connectionString);
-    if (
-      !["localhost", "127.0.0.1", "[::1]"].includes(databaseUrl.hostname) ||
-      !databaseUrl.pathname.includes("test")
-    )
-      throw new Error("E2E_DATABASE_URL must name an isolated local test database.");
-    const secret = process.env.BETTER_AUTH_SECRET;
-    if (!secret) throw new Error("Set BETTER_AUTH_SECRET to the test server's secret.");
-    const db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
-    const id = randomUUID();
-    const token = randomUUID();
+async function createTestAccount(context: BrowserContext, baseURL: string) {
+  const connectionString = process.env.E2E_DATABASE_URL;
+  if (!connectionString)
+    throw new Error("Set E2E_DATABASE_URL to an isolated PostgreSQL test database.");
+  const databaseUrl = new URL(connectionString);
+  if (
+    !["localhost", "127.0.0.1", "[::1]"].includes(databaseUrl.hostname) ||
+    !databaseUrl.pathname.includes("test")
+  )
+    throw new Error("E2E_DATABASE_URL must name an isolated local test database.");
+  const secret = process.env.BETTER_AUTH_SECRET;
+  if (!secret) throw new Error("Set BETTER_AUTH_SECRET to the test server's secret.");
+  const db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  const id = randomUUID();
+  const email = `${id}@example.test`;
+  const token = randomUUID();
+  try {
     await db.user.create({
       data: {
         id,
-        email: `${id}@example.test`,
+        email,
         name: "Training tester",
         timezone: "America/Argentina/Buenos_Aires",
         timezoneConfirmedAt: new Date(),
@@ -42,16 +43,52 @@ export const test = base.extend<{ accountId: string }>({
       {
         name: "better-auth.session_token",
         value: `${token}.${signature}`,
-        url: baseURL!,
+        url: baseURL,
         httpOnly: true,
         sameSite: "Lax",
       },
     ]);
+  } catch (error) {
+    await db.user.deleteMany({ where: { id } });
+    await db.$disconnect();
+    throw error;
+  }
+  return {
+    id,
+    email,
+    cleanup: async () => {
+      try {
+        await db.user.deleteMany({ where: { id } });
+      } finally {
+        await db.$disconnect();
+      }
+    },
+  };
+}
+
+type OtherAccount = { id: string; email: string; context: BrowserContext; page: Page };
+export const test = base.extend<{ accountId: string; otherAccount: OtherAccount }>({
+  accountId: async ({ context, baseURL }, provide) => {
+    const account = await createTestAccount(context, baseURL!);
     try {
-      await provide(id);
+      await provide(account.id);
     } finally {
-      await db.user.delete({ where: { id } });
-      await db.$disconnect();
+      await account.cleanup();
+    }
+  },
+  otherAccount: async ({ browser, baseURL }, provide) => {
+    const context = await browser.newContext({ baseURL: baseURL! });
+    const account = await createTestAccount(context, baseURL!);
+    try {
+      await provide({
+        id: account.id,
+        email: account.email,
+        context,
+        page: await context.newPage(),
+      });
+    } finally {
+      await context.close();
+      await account.cleanup();
     }
   },
   page: async ({ page, accountId }, provide) => {

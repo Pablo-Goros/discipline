@@ -1,3 +1,4 @@
+import { scheduledWorkoutStatus } from "@/lib/training-schedule";
 import Link from "next/link";
 import { ScheduledWorkoutAction } from "@/components/training/scheduled-workout-action";
 import { readTrainingSchedule } from "@/lib/training-schedules-db";
@@ -37,15 +38,17 @@ export async function TodayWorkouts({
               <div className="min-w-0">
                 <h3 className="break-words font-semibold">{occurrence.routine.name}</h3>
                 <p className="mt-1 text-sm text-[var(--muted)]">
-                  {occurrence.workout
-                    ? occurrence.workout.status === "DRAFT"
-                      ? "In progress"
-                      : "Completed"
-                    : occurrence.skipped
-                      ? "Skipped"
-                      : occurrence.routine.archivedAt
-                        ? "Archived routine"
-                        : "Planned"}
+                  {scheduledWorkoutStatus(
+                    occurrence.scheduledDate.toISOString().slice(0, 10),
+                    today,
+                    {
+                      skipped: occurrence.skipped,
+                      archived: Boolean(occurrence.routine.archivedAt),
+                      ...(occurrence.workout
+                        ? { workoutStatus: occurrence.workout.status }
+                        : {}),
+                    },
+                  )}
                 </p>
               </div>
               <ScheduledWorkoutAction occurrence={occurrence} today={today} />

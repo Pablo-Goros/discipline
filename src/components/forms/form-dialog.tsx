@@ -36,10 +36,10 @@ export function FormDialog({
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
-  async function submit(formData: FormData) {
+  async function submitAction(formData: FormData, mutation: FormDialogProps["action"]) {
     setError(null);
     try {
-      await action(formData);
+      await mutation(formData);
       setOpen(false);
       router.refresh();
     } catch (cause) {
@@ -48,23 +48,15 @@ export function FormDialog({
         cause instanceof Error ? cause.message : "Unable to save. Please retry.",
       );
     }
+  }
+
+  async function submit(formData: FormData) {
+    await submitAction(formData, action);
   }
 
   async function submitDestructive(formData: FormData) {
-    if (!destructiveAction) return;
-    setError(null);
-    try {
-      await destructiveAction(formData);
-      setOpen(false);
-      router.refresh();
-    } catch (cause) {
-      if (isRedirectError(cause)) throw cause;
-      setError(
-        cause instanceof Error ? cause.message : "Unable to save. Please retry.",
-      );
-    }
+    if (destructiveAction) await submitAction(formData, destructiveAction);
   }
-
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
