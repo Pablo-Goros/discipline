@@ -1,3 +1,4 @@
+import { TodayWorkouts } from "@/components/training/today-workouts";
 import Link from "next/link";
 import { Check, ChevronDown, Plus } from "lucide-react";
 import { completeHabit, undoHabitCompletion } from "@/app/actions/habits";
@@ -210,10 +211,7 @@ export default async function HomePage() {
               )}
             </div>
 
-            <Link
-              href="/tasks"
-              className="btn-primary mt-7 inline-flex"
-            >
+            <Link href="/tasks" className="btn-primary mt-7 inline-flex">
               <Plus aria-hidden="true" size={19} />
               Add a task
             </Link>
@@ -236,6 +234,7 @@ export default async function HomePage() {
           </section>
 
           <aside className="grid gap-6" aria-label="Today's supporting information">
+            <TodayWorkouts userId={user.id} today={today} />
             <section
               className="surface-card p-5 sm:p-6"
               aria-labelledby="today-habits-title"
