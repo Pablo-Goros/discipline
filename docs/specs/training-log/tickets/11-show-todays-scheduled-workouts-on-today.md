@@ -1,7 +1,7 @@
 # 11: Show today's scheduled workouts on Today
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -25,3 +25,5 @@ Deliver owner-scoped Today reads, responsive presentation and existing action in
 ## Blocked by
 
 - [10: Perform and fulfill scheduled workouts](10-perform-and-fulfill-scheduled-workouts.md)
+
+Verification: integrated checks and production build passed; browser/migration execution pending under user-authorized bypass.
