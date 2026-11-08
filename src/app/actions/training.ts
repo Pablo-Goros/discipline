@@ -100,7 +100,7 @@ export async function archiveRoutine(form: FormData) {
       })
     )
       throw new Error("Resume or discard the workout before archiving its routine.");
-    await stopRoutineSchedule(tx, user.id, id, localCalendarDate(user.timezone!));
+    await stopRoutineSchedule(tx, user.id, id, localCalendarDate(user.timezone!), true);
     await tx.routine.update({ where: { id }, data: { archivedAt: new Date() } });
   });
   revalidatePath("/training");

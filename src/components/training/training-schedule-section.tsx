@@ -1,3 +1,5 @@
+import { ScheduledWorkoutAction } from "@/components/training/scheduled-workout-action";
+import { scheduledWorkoutStatus } from "@/lib/training-schedule";
 import {
   saveTrainingSchedule,
   moveScheduledWorkout,
@@ -86,13 +88,17 @@ export async function TrainingScheduleSection({
                   {occurrence.scheduledDate.toISOString().slice(0, 10)}
                 </time>{" "}
                 ·{" "}
-                {occurrence.skipped
-                  ? "Skipped"
-                  : occurrence.routine.archivedAt
-                    ? "Archived routine"
-                    : occurrence.scheduledDate.toISOString().slice(0, 10) < today
-                      ? "Missed"
-                      : "Planned"}
+                {scheduledWorkoutStatus(
+                  occurrence.scheduledDate.toISOString().slice(0, 10),
+                  today,
+                  {
+                    skipped: occurrence.skipped,
+                    archived: Boolean(occurrence.routine.archivedAt),
+                    ...(occurrence.workout
+                      ? { workoutStatus: occurrence.workout.status }
+                      : {}),
+                  },
+                )}
               </span>
               {occurrence.isException &&
                 occurrence.originalDate.getTime() !==
@@ -101,7 +107,8 @@ export async function TrainingScheduleSection({
                     Moved from {occurrence.originalDate.toISOString().slice(0, 10)}
                   </p>
                 )}
-              {!occurrence.routine.archivedAt && (
+              <ScheduledWorkoutAction occurrence={occurrence} today={today} />
+              {!occurrence.routine.archivedAt && !occurrence.workout && (
                 <FormDialog
                   action={moveScheduledWorkout}
                   title="Change scheduled workout"

@@ -50,6 +50,16 @@ export default async function WorkoutPage({
             {workout.status === "DRAFT" ? "Workout draft" : "Completed workout"}
           </p>
           <p>Training date: {workout.trainingOn.toISOString().slice(0, 10)}</p>
+          {workout.occurrence && (
+            <p className="muted text-sm">
+              Scheduled date:{" "}
+              {workout.occurrence.scheduledDate.toISOString().slice(0, 10)}
+              {workout.occurrence.originalDate.getTime() !==
+              workout.occurrence.scheduledDate.getTime()
+                ? ` (moved from ${workout.occurrence.originalDate.toISOString().slice(0, 10)})`
+                : ""}
+            </p>
+          )}
           {workout.completedAt && (
             <p className="muted text-sm">
               Finished:{" "}

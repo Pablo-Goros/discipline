@@ -16,22 +16,35 @@ export async function startWorkout(form: FormData) {
   const user = await requireOnboardedUser();
   const routineId = String(form.get("routineId") ?? "");
   const trainingOn = trainingDate(form.get("trainingOn"), user.timezone!);
+  const occurrenceId = String(form.get("occurrenceId") ?? "") || null;
   const workout = await prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
-    const existing = await tx.workout.findFirst({
-      where: { userId: user.id, status: "DRAFT" },
-    });
-    if (existing) return existing;
     const locked = await tx.$queryRaw<
       { id: string }[]
-    >`SELECT id FROM routines WHERE id = ${routineId} AND "userId" = ${user.id} AND "archivedAt" IS NULL FOR UPDATE`;
-    if (!locked.length) throw new Error("Active routine not found.");
+    >`SELECT id FROM routines WHERE id = ${routineId} AND "userId" = ${user.id} FOR UPDATE`;
+    if (!locked.length) throw new Error("Routine not found.");
     const routine = await tx.routine.findUniqueOrThrow({
       where: { id: routineId },
       include: {
         exercises: { orderBy: { position: "asc" }, include: { exercise: true } },
       },
     });
+    if (occurrenceId) {
+      const occurrence = await tx.trainingOccurrence.findFirst({
+        where: { id: occurrenceId, userId: user.id, routineId },
+        include: { workout: true },
+      });
+      if (!occurrence)
+        throw new Error("Scheduled workout does not belong to this routine.");
+      if (occurrence.workout) return occurrence.workout;
+      if (occurrence.skipped || occurrence.cancelled)
+        throw new Error("Skipped or cancelled workouts cannot be started.");
+    }
+    if (routine.archivedAt) throw new Error("Archived routines cannot start workouts.");
+    const existing = await tx.workout.findFirst({
+      where: { userId: user.id, status: "DRAFT" },
+    });
+    if (existing) return existing;
     if (!routine.exercises.length)
       throw new Error("Add an exercise to this routine before starting.");
     return tx.workout.create({
@@ -39,6 +52,7 @@ export async function startWorkout(form: FormData) {
         userId: user.id,
         routineId,
         routineName: routine.name,
+        occurrenceId,
         trainingOn: new Date(`${trainingOn}T00:00:00.000Z`),
         exercises: {
           create: routine.exercises.map((entry) => ({
@@ -53,6 +67,7 @@ export async function startWorkout(form: FormData) {
     });
   });
   revalidatePath("/training");
+  revalidatePath("/home");
   redirect(`/training/workouts/${workout.id}`);
 }
 
@@ -60,6 +75,7 @@ export async function discardWorkout(form: FormData) {
   const user = await requireOnboardedUser();
   const id = String(form.get("id") ?? "");
   await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
     const workout = await tx.workout.findFirst({
       where: { id, userId: user.id, status: "DRAFT" },
     });
@@ -74,6 +90,7 @@ export async function discardWorkout(form: FormData) {
       );
   });
   revalidatePath("/training");
+  revalidatePath("/home");
   redirect("/training");
 }
 
@@ -170,6 +187,7 @@ async function saveWorkoutChanges(
     });
     if (result.status === "saved") {
       revalidatePath("/training");
+      revalidatePath("/home");
       revalidatePath(`/training/workouts/${id}`);
     }
     return result;
@@ -219,6 +237,13 @@ export async function deleteCompletedWorkout(form: FormData) {
   if (!Number.isSafeInteger(revision) || revision < 0)
     throw new Error("Invalid workout revision.");
   await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
+    const reference = await tx.workout.findFirst({
+      where: { id, userId: user.id },
+      select: { routineId: true },
+    });
+    if (!reference) return;
+    await tx.$queryRaw`SELECT id FROM routines WHERE id = ${reference.routineId} AND "userId" = ${user.id} FOR UPDATE`;
     await tx.$queryRaw`SELECT id FROM workouts WHERE id = ${id} AND "userId" = ${user.id} FOR UPDATE`;
     const workout = await tx.workout.findFirst({ where: { id, userId: user.id } });
     if (!workout) return;
@@ -231,6 +256,7 @@ export async function deleteCompletedWorkout(form: FormData) {
     await tx.workout.delete({ where: { id } });
   });
   revalidatePath("/training");
+  revalidatePath("/home");
   revalidatePath(`/training/workouts/${id}`);
   redirect("/training");
 }
@@ -243,6 +269,7 @@ export async function finishWorkout(
     return { status: "invalid", message: "Invalid workout revision." };
   try {
     const result = await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
       const reference = await tx.workout.findFirst({
         where: { id, userId: user.id },
         select: { routineId: true },
@@ -289,6 +316,7 @@ export async function finishWorkout(
     });
     if (result.status === "completed") {
       revalidatePath("/training");
+      revalidatePath("/home");
       revalidatePath(`/training/workouts/${id}`);
     }
     return result;

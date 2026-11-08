@@ -60,6 +60,8 @@ export async function moveScheduledWorkout(form: FormData) {
         where: { id, userId: user.id, cancelled: false },
       });
       if (!occurrence) throw new Error("Scheduled workout not found.");
+      if (await tx.workout.count({ where: { occurrenceId: id, userId: user.id } }))
+        throw new Error("A linked workout cannot be moved or skipped.");
       await expandRoutineSchedule(
         tx,
         user.id,
@@ -104,6 +106,8 @@ export async function skipScheduledWorkout(form: FormData) {
       { id: string }[]
     >`SELECT id FROM routines WHERE id = ${owned.routineId} AND "userId" = ${user.id} AND "archivedAt" IS NULL FOR UPDATE`;
     if (!routines.length) throw new Error("Active routine not found.");
+    if (await tx.workout.count({ where: { occurrenceId: id, userId: user.id } }))
+      throw new Error("A linked workout cannot be moved or skipped.");
     const result = await tx.trainingOccurrence.updateMany({
       where: { id, userId: user.id, cancelled: false },
       data: { skipped: true, isException: true },

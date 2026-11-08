@@ -252,6 +252,9 @@ enum WorkoutStatus {
 }
 
 model Workout {
+  occurrenceId String?             @unique
+  occurrence   TrainingOccurrence? @relation(fields: [occurrenceId, userId, routineId], references: [id, userId, routineId], onDelete: NoAction)
+
   id          String            @id @default(cuid())
   userId      String
   routineId   String
@@ -266,6 +269,7 @@ model Workout {
   exercises   WorkoutExercise[]
 
   @@unique([id, userId])
+  @@unique([occurrenceId, userId, routineId])
   @@index([userId, status, trainingOn])
   @@map("workouts")
 }
@@ -318,6 +322,8 @@ model TrainingSchedule {
 }
 
 model TrainingOccurrence {
+  workout Workout?
+
   id            String           @id @default(cuid())
   userId        String
   routineId     String
@@ -331,6 +337,7 @@ model TrainingOccurrence {
   routine       Routine          @relation(fields: [routineId, userId], references: [id, userId], onDelete: Cascade)
   schedule      TrainingSchedule @relation(fields: [scheduleId, userId, routineId], references: [id, userId, routineId], onDelete: Cascade)
 
+  @@unique([id, userId, routineId])
   @@unique([id, userId])
   @@unique([routineId, originalDate])
   @@index([userId, scheduledDate])

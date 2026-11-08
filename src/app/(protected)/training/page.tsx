@@ -1,3 +1,4 @@
+import { readTrainingSchedule } from "@/lib/training-schedules-db";
 import Link from "next/link";
 import { startWorkout } from "@/app/actions/workouts";
 import { TrainingScheduleSection } from "@/components/training/training-schedule-section";
@@ -15,6 +16,10 @@ import { requireOnboardedUser } from "@/lib/session";
 
 export default async function TrainingPage() {
   const user = await requireOnboardedUser();
+  const occurrences = await readTrainingSchedule(
+    user.id,
+    localCalendarDate(user.timezone!),
+  );
   const [exercises, routines, draft, completed] = await Promise.all([
     prisma.exercise.findMany({ where: { userId: user.id }, orderBy: { name: "asc" } }),
     prisma.routine.findMany({
@@ -113,6 +118,25 @@ export default async function TrainingPage() {
                       max={localCalendarDate(user.timezone!)}
                       defaultValue={localCalendarDate(user.timezone!)}
                     />
+                  </label>
+                  <label className="mt-3 grid gap-1 font-semibold">
+                    Scheduled workout (optional)
+                    <select className="field" name="occurrenceId" defaultValue="">
+                      <option value="">Unscheduled workout</option>
+                      {occurrences
+                        .filter(
+                          (occurrence) =>
+                            occurrence.routineId === routine.id &&
+                            !occurrence.workout &&
+                            !occurrence.skipped,
+                        )
+                        .map((occurrence) => (
+                          <option key={occurrence.id} value={occurrence.id}>
+                            {occurrence.scheduledDate.toISOString().slice(0, 10)} ·{" "}
+                            {routine.name}
+                          </option>
+                        ))}
+                    </select>
                   </label>
                 </FormDialog>
               )}

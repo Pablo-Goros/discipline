@@ -270,6 +270,7 @@ export type RoutineExerciseScalarFieldEnum = (typeof RoutineExerciseScalarFieldE
 
 
 export const WorkoutScalarFieldEnum = {
+  occurrenceId: 'occurrenceId',
   id: 'id',
   userId: 'userId',
   routineId: 'routineId',

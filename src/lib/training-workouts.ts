@@ -2,6 +2,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import type { WorkoutEditorData } from "@/lib/training";
 
 export const workoutEditorInclude = {
+  occurrence: true,
   exercises: {
     orderBy: { position: "asc" },
     include: { sets: { orderBy: { position: "asc" } } },
