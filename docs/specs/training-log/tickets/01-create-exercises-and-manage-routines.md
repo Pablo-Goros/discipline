@@ -13,14 +13,14 @@ Follow the [domain glossary](../../../../GLOSSARY.md) and the spec's implementat
 
 ## Acceptance criteria
 
-- [ ] Training is accessible in desktop and mobile navigation, with usable empty states and routine create/edit controls.
-- [ ] Users can manually create an exercise with a nonblank name and either repetitions or seconds. No supplied library or performance-target fields are required.
-- [ ] Measurement changes are rejected server-side even before any sets exist; a different measurement requires a new exercise.
-- [ ] Previously created exercises can be reused across routines by identity. Similar names are not automatically merged, and variants can remain separate.
-- [ ] Renaming an exercise retains its identity and references from routines.
-- [ ] Named routines persist ordered exercise references; users can add, remove, and reorder them outside workouts. Empty names are rejected, and a routine with no exercises is not startable.
-- [ ] Archiving retires a routine without destructive removal of its identity or exercise references. Archived routines are clearly distinguished from active routine choices.
-- [ ] Reads, writes, and nested exercise references are account-scoped; another account cannot access or attach foreign exercises or routines. New records participate in account deletion.
+- [x] Training is accessible in desktop and mobile navigation, with usable empty states and routine create/edit controls.
+- [x] Users can manually create an exercise with a nonblank name and either repetitions or seconds. No supplied library or performance-target fields are required.
+- [x] Measurement changes are rejected server-side even before any sets exist; a different measurement requires a new exercise.
+- [x] Previously created exercises can be reused across routines by identity. Similar names are not automatically merged, and variants can remain separate.
+- [x] Renaming an exercise retains its identity and references from routines.
+- [x] Named routines persist ordered exercise references; users can add, remove, and reorder them outside workouts. Empty names are rejected, and a routine with no exercises is not startable.
+- [x] Archiving retires a routine without destructive removal of its identity or exercise references. Archived routines are clearly distinguished from active routine choices.
+- [x] Reads, writes, and nested exercise references are account-scoped; another account cannot access or attach foreign exercises or routines. New records participate in account deletion.
 - [ ] Migrations apply to an isolated database and authenticated browser tests demonstrate creation, reuse, rename, editing, archiving, and ownership boundaries at desktop and phone sizes.
 
 ## Blocked by
@@ -28,3 +28,5 @@ Follow the [domain glossary](../../../../GLOSSARY.md) and the spec's implementat
 None
 
 Verification: source checks passed. Authenticated Playwright and isolated migration execution pending (missing browser/test database credentials); bypass authorized by user.
+
+Checklist: checked criteria are implemented and source-reviewed with available automated checks. Browser acceptance criteria remain unchecked pending execution; isolated migration execution is also pending.

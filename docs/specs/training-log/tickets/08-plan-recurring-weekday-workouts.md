@@ -11,19 +11,21 @@ Deliver owned schedule/occurrence persistence and migrations, validated schedule
 
 ## Acceptance criteria
 
-- [ ] A user can assign an active routine to one or more recurring weekdays and see its dated occurrences in Training without entering exact times.
-- [ ] The same routine may repeat on several weekdays; different routines may be planned on the same date. Duplicate assignments cannot generate duplicate occurrences of the same rule/date.
-- [ ] New recurrence begins when configured and creates no invented past planned workouts. Calendar dates and weekday expansion follow the account's date/timezone conventions.
-- [ ] Editing a recurring schedule changes unstarted occurrences from today onward while retaining earlier occurrence dates and stable identities.
-- [ ] Storage/read contracts preserve individually moved/skipped and fulfilled occurrences once those extensions exist; recurrence expansion does not replace occurrence identity with a transient displayed date.
-- [ ] Archiving a routine stops its unstarted current/upcoming schedule, excludes it from new schedule choices, and preserves earlier occurrence history without deleting the routine.
-- [ ] Merely scheduling a workout does not create a workout draft, completed session, or habit completion.
-- [ ] Schedule mutations validate routine ownership server-side, reject foreign references, and include their records in account deletion.
+- [x] A user can assign an active routine to one or more recurring weekdays and see its dated occurrences in Training without entering exact times.
+- [x] The same routine may repeat on several weekdays; different routines may be planned on the same date. Duplicate assignments cannot generate duplicate occurrences of the same rule/date.
+- [x] New recurrence begins when configured and creates no invented past planned workouts. Calendar dates and weekday expansion follow the account's date/timezone conventions.
+- [x] Editing a recurring schedule changes unstarted occurrences from today onward while retaining earlier occurrence dates and stable identities.
+- [x] Storage/read contracts preserve individually moved/skipped and fulfilled occurrences once those extensions exist; recurrence expansion does not replace occurrence identity with a transient displayed date.
+- [x] Archiving a routine stops its unstarted current/upcoming schedule, excludes it from new schedule choices, and preserves earlier occurrence history without deleting the routine.
+- [x] Merely scheduling a workout does not create a workout draft, completed session, or habit completion.
+- [x] Schedule mutations validate routine ownership server-side, reject foreign references, and include their records in account deletion.
 - [ ] Desktop/phone browser tests demonstrate recurring planning, multiple routines on a date, rule edits, and archive outcomes. Focused rule tests cover weekday/date boundaries where useful.
-- [ ] The schedule read model distinguishes a planned occurrence from its routine and later actual workout, permitting actual training dates to differ without redefining occurrence identity.
+- [x] The schedule read model distinguishes a planned occurrence from its routine and later actual workout, permitting actual training dates to differ without redefining occurrence identity.
 
 ## Blocked by
 
 - [01: Create exercises and manage routines](01-create-exercises-and-manage-routines.md)
 
 Verification: integrated checks passed; browser/migration execution pending under user-authorized bypass.
+
+Checklist: checked criteria are implemented and source-reviewed with available automated checks. Browser acceptance criteria remain unchecked pending execution; isolated migration execution is also pending.
