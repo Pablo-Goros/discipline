@@ -50,6 +50,7 @@ export async function saveRoutine(form: FormData) {
     exerciseIds: form.getAll("exerciseIds"),
   });
   await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
     if (id) {
       const rows = await tx.$queryRaw<
         { id: string }[]
@@ -90,6 +91,7 @@ export async function archiveRoutine(form: FormData) {
   const user = await requireOnboardedUser();
   const id = String(form.get("id") ?? "");
   await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
     const rows = await tx.$queryRaw<
       { id: string }[]
     >`SELECT id FROM routines WHERE id = ${id} AND "userId" = ${user.id} FOR UPDATE`;

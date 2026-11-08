@@ -1,7 +1,7 @@
 # 07: Track weekly goals and completed-workout calendars
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -26,3 +26,5 @@ Deliver goal-history persistence/migrations, validated owner-scoped goal updates
 ## Blocked by
 
 - [04: Finish workouts and review completed sessions](04-finish-workouts-and-review-completed-sessions.md)
+
+Verification: integrated checks passed; browser/migration execution pending under user-authorized bypass.

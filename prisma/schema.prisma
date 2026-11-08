@@ -25,6 +25,7 @@ model User {
   habitCompletions    HabitCompletion[]
   tasks               Task[]
   dailyPlans          DailyPlan[]
+  trainingGoals       TrainingGoal[]
   weightEntries       WeightEntry[]
   exercises           Exercise[]
   routines            Routine[]
@@ -342,4 +343,15 @@ model TrainingOccurrence {
   @@unique([routineId, originalDate])
   @@index([userId, scheduledDate])
   @@map("training_occurrences")
+}
+
+model TrainingGoal {
+  id            String   @id @default(cuid())
+  userId        String
+  effectiveWeek DateTime @db.Date
+  target        Int
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, effectiveWeek])
+  @@map("training_goals")
 }

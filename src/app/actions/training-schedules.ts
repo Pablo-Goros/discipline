@@ -25,6 +25,7 @@ export async function saveTrainingSchedule(form: FormData) {
   ];
   const today = localCalendarDate(user.timezone!);
   await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
     const rows = await tx.$queryRaw<
       { id: string }[]
     >`SELECT id FROM routines WHERE id = ${routineId} AND "userId" = ${user.id} AND "archivedAt" IS NULL FOR UPDATE`;
@@ -48,6 +49,7 @@ export async function moveScheduledWorkout(form: FormData) {
   const scheduledDate = scheduleDate(destination);
   try {
     await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
       const owned = await tx.trainingOccurrence.findFirst({
         where: { id, userId: user.id },
       });
@@ -98,6 +100,7 @@ export async function skipScheduledWorkout(form: FormData) {
   const user = await requireOnboardedUser();
   const id = z.string().min(1).parse(form.get("occurrenceId"));
   await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id = ${user.id} FOR UPDATE`;
     const owned = await tx.trainingOccurrence.findFirst({
       where: { id, userId: user.id },
     });
