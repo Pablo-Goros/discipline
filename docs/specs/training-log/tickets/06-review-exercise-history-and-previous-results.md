@@ -1,7 +1,7 @@
 # 06: Review exercise history and previous results
 
 **Spec:** [Training Log](../spec.md)
-**Status:** in-progress
+**Status:** done
 
 ## What to build
 
@@ -25,3 +25,5 @@ Deliver owner-scoped read behavior and any necessary indexes, responsive history
 ## Blocked by
 
 - [04: Finish workouts and review completed sessions](04-finish-workouts-and-review-completed-sessions.md)
+
+Verification: integrated checks passed; browser/migration execution pending under user-authorized bypass.
