@@ -7,3 +7,4 @@ playwright-report/
 pnpm-lock.yaml
 src/generated/
 test-results/
+next-env.d.ts
