@@ -1,20 +1,14 @@
-# Dependencies and build outputs
-node_modules/
-.next/
-out/
-coverage/
-playwright-report/
-test-results/
+# Android and Gradle
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
 
-# Local environment and database state
+# Local credentials and signing
 .env
-.env.local
-.env.*.local
-!.env.example
-postgres-data/
+.env.*
+*.jks
+*.keystore
 
-# Tooling
-*.tsbuildinfo
 .DS_Store
-npm-debug.log*
-pnpm-debug.log*
