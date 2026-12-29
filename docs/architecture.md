@@ -18,7 +18,9 @@ Workout history, last results, and exercise progress are views of the saved work
 
 ## Scheduled routines
 
-Store named routines and their recurrence rules locally. Weekly rules generate due dates by weekday. Interval rules generate due dates by counting calendar days from a fixed starting date. Link a completed scheduled workout to its occurrence while preserving the date the workout actually happened. Future due dates come from the rule even when a workout is completed early or late. Multiple routines can be due on the same date.
+Store named routines and their recurrence rules locally. Weekly rules generate due dates on each selected weekday. Interval rules generate due dates by counting calendar days from a fixed starting date. Link a completed scheduled workout to its occurrence while preserving the date the workout actually happened. Future due dates come from the rule even when a workout is completed early or late. Multiple routines can be due on the same date. See the [schedule rules](specs/android-strength-log/spec.md#schedule-rules).
+
+Store a move or skip as an exception for a single occurrence. Use the original occurrence identity for completion and reminder checks. Schedule and reminders read the effective due date after applying exceptions.
 
 When a scheduled workout starts, copy the routine’s exercise list into the new workout. Read previous sets from training history for reference and create new set records as the lifter logs them. A routine edit applies to future starts. A workout retains the exercise list it had when started, along with any edits made during that workout. Include routines, recurrence rules, and the links between workouts and their occurrences in the backup.
 

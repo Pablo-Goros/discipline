@@ -6,7 +6,8 @@ Discipline is a personal strength-training log for one person using an Android p
 
 - Install and launch Discipline on the owner’s Android phone from a privately shared APK.
 - Log exercises, sets, reps, and load while lifting. Resume an in-progress workout after leaving the app. Enter past workouts and correct saved entries afterward.
-- Name and schedule recurring workouts. Support routines on a weekly weekday, such as Upper on Mondays, and every-N-day routines, such as Lower Body A every five days. Training early or late keeps future due dates on the same schedule.
+- Name and schedule recurring workouts. Support routines on one or more weekdays, such as Upper on Mondays and Fridays, and every-N-day routines, such as Lower Body A every five days. Training early or late keeps future due dates on the same schedule.
+- Move or skip a single scheduled occurrence while keeping future dates on the same cadence.
 - See due and upcoming workouts in the app and receive phone reminders on due days near one configurable time shared by all routines.
 - Start a scheduled workout with the routine’s ordered exercise list and see past weights and reps while entering the current sets. Start a blank workout for training outside the schedule.
 - Browse past workouts, see the last recorded results for each exercise, and compare performance over time with exercise progress charts.
@@ -36,4 +37,4 @@ Discipline is a personal strength-training log for one person using an Android p
 
 The Android training log starts empty. The former web app’s implementation and planning files are available in Git history. Retirement of any hosted instance and its habit, task, plan, and body-weight data is separate from repository cleanup.
 
-The [decision map](decision-map.md) tracks project decisions for the Android replacement.
+The [decision map](decision-map.md) tracks project decisions. The [first-release spec](specs/android-strength-log/spec.md) and [implementation tickets](specs/android-strength-log/tickets/README.md) define the behavior and build order.

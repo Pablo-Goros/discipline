@@ -21,11 +21,14 @@ The first release has no open project-level decisions.
 - Starting a routine brings in its exercises and shows past results as a reference. See [scheduled routines](architecture.md#scheduled-routines).
 - Due and upcoming workouts appear in the app, and the phone sends reminders near one configurable time. See [reminders](architecture.md#reminders).
 - Use native Android with Kotlin and Jetpack Compose. See the [native Android decision](adr/0002-native-android.md).
+- The first design pass uses a week-first home and clean editorial styling. The owner wants a separate home refinement after trying the first implementation. See the [interaction and visual design](specs/android-strength-log/ux.md#home-screen-direction).
+- Exercise progress shows all sets and an estimated one-rep max. See [history and progress](specs/android-strength-log/spec.md#history-and-progress).
+- A scheduled occurrence can be moved or skipped independently. An older unresolved occurrence is skipped when a later one comes due under the conditions in the [schedule rules](specs/android-strength-log/spec.md#schedule-rules).
 
 ## Not yet specified
 
-- Chart measures and detailed screen behavior belong to feature design.
-- How the schedule presents older missed occurrences and edits to an existing recurrence rule belongs to feature design.
+- Detailed visual changes to the first iteration of the home screen are tracked in the [open design ticket](specs/android-strength-log/tickets/14-refine-the-week-first-home-design.md).
+- Move conflicts and the fate of a moved occurrence after a rule edit or missed date are tracked in the [open occurrence ticket](specs/android-strength-log/tickets/08-move-skip-and-log-individual-occurrences.md).
 - The minimum supported Android version can be set against the owner’s phone when setting up the build.
 
 ## Out of scope

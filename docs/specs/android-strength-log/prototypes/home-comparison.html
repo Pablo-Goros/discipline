@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discipline · Home screen prototype</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #faf6f4;
+  --surface: #fff;
+  --ink: #282a2a;
+  --muted: #6f6965;
+  --red: #af3a36;
+  --red-ink: #922e2c;
+  --wash: #f9e8e6;
+  --line: #e9e1dc;
+  --display: "Instrument Serif", Georgia, serif;
+  --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #eee8e4; color: var(--ink); font: 14px var(--sans); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.review { max-width: 1320px; margin: auto; padding: 44px 24px 115px; }
+.review > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 27px; }
+.review h1 { font: 400 clamp(38px, 5vw, 58px)/.98 var(--display); letter-spacing: -.05em; margin: 0 0 10px; }
+.review header p { margin: 0; color: var(--muted); line-height: 1.5; }
+.review .state-options { display: flex; gap: 3px; border: 1px solid #dfd3cc; padding: 3px; border-radius: 10px; background: #f8f3ef; }
+.state-options button { border: 0; background: transparent; min-height: 42px; border-radius: 7px; padding: 0 12px; color: var(--muted); }
+.state-options button[aria-pressed=true] { background: white; color: var(--ink); box-shadow: 0 1px 5px #38241d17; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.grid.focus { grid-template-columns: minmax(0, 398px); justify-content: center; }
+.concept { min-width: 0; }
+.concept h2 { margin: 0 0 7px; font-size: 15px; font-weight: 730; }
+.concept > p { color: var(--muted); margin: 0 0 14px; min-height: 36px; line-height: 1.4; }
+.phone { isolation: isolate; display: flex; flex-direction: column; min-height: 714px; overflow: hidden; border: 1px solid #d9cec8; border-radius: 27px; background: var(--paper); box-shadow: 0 10px 20px #3b221d0d; }
+.mast { min-height: 64px; display: flex; gap: 9px; align-items: center; padding: 12px 21px; }
+.logo { display: block; width: 31px; height: 31px; object-fit: contain; }
+.wordmark { font-size: 15px; font-weight: 750; letter-spacing: -.05em; }
+.mast time { margin-left: auto; color: var(--muted); font-weight: 610; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.screen { flex: 1; padding: 14px 21px 20px; }
+.title { font: 400 52px/.95 var(--display); letter-spacing: -.071em; margin: 0 0 8px; }
+.subtitle { margin: 0 0 23px; color: var(--muted); line-height: 1.45; }
+.label { color: var(--muted); font-size: 11px; font-weight: 740; letter-spacing: .09em; text-transform: uppercase; }
+.section-title { margin: 25px 0 10px; font-size: 15px; font-weight: 760; letter-spacing: -.024em; }
+.hero { color: white; background: var(--red); border-radius: 18px; padding: 17px; }
+.hero .label { color: #fff1ee; }
+.hero h3 { font: 400 40px/.95 var(--display); letter-spacing: -.045em; margin: 11px 0 8px; }
+.hero p { margin: 0 0 17px; color: #fff1ee; }
+.action { appearance: none; border: 1px solid var(--red); border-radius: 10px; background: var(--red); color: white; font-weight: 720; min-height: 48px; padding: 0 14px; text-align: left; }
+.action.wide { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hero .action { background: white; color: var(--red-ink); border-color: white; }
+.secondary { background: transparent; border: 0; color: var(--red-ink); font-weight: 710; min-height: 48px; padding: 0; text-align: left; }
+.rows { border-top: 1px solid var(--line); }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 0; min-height: 56px; border-bottom: 1px solid var(--line); }
+.row strong, .row small { display: block; }
+.row strong { font-weight: 710; letter-spacing: -.01em; }
+.row small { color: var(--muted); margin-top: 4px; }
+.row time { color: var(--muted); font-size: 12px; margin-left: auto; white-space: nowrap; }
+.available { appearance: none; display: flex; width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: inherit; text-align: left; }
+.available > span:last-child { margin-left: auto; color: var(--red-ink); font-size: 20px; }
+.tabs { display: flex; justify-content: space-around; margin: 0; padding: 10px 6px 15px; background: var(--surface); border-top: 1px solid var(--line); }
+.tabs span { min-width: 48px; text-align: center; font-size: 11px; color: var(--muted); }
+.tabs .active { color: var(--red-ink); font-weight: 740; }
+.tabs b { display: block; margin: auto auto 5px; font-size: 17px; line-height: 1.15; }
+.month { font-size: 15px; font-weight: 740; margin: 18px 0 9px; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 10px 7px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.day { color: var(--muted); border: 0; border-radius: 8px; background: transparent; padding: 6px 0; min-height: 60px; text-align: center; font-size: 10px; }
+.day strong { display: block; font-size: 14px; margin: 4px 0; color: var(--ink); }
+.day mark { display: block; margin: auto; width: 4px; height: 4px; border-radius: 100%; background: transparent; }
+.day.due mark { background: var(--red); }
+.day[aria-pressed=true] { color: var(--red-ink); background: var(--wash); }
+.date-title { margin: 20px 0 8px; font-weight: 760; }
+.calendar-detail { background: var(--surface); min-height: 138px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; }
+.calendar-detail h3 { font-size: 18px; margin: 0 0 4px; letter-spacing: -.034em; }
+.calendar-detail p { color: var(--muted); margin: 0 0 12px; }
+.launch .screen { display: flex; flex-direction: column; }
+.launch .title { margin-top: 17px; }
+.launch .rows { margin-bottom: 12px; }
+.launch .primary { margin-top: auto; }
+.launch .action { min-height: 55px; }
+.launch .row { min-height: 66px; }
+.launch .secondary { align-self: flex-start; }
+.routine-mark { display: grid; place-content: center; background: var(--wash); color: var(--red-ink); border-radius: 9px; width: 34px; height: 34px; font-weight: 750; }
+.switcher { position: fixed; z-index: 2; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 5px; white-space: nowrap; border-radius: 30px; padding: 5px; color: white; background: #282322; box-shadow: 0 7px 20px #2d20193d; }
+.switcher button { border: 0; color: white; min-height: 44px; min-width: 46px; padding: 0 12px; background: transparent; border-radius: 25px; }
+.switcher button:hover { background: #4a403c; }
+.switcher output { min-width: 108px; font-weight: 680; text-align: center; }
+dialog { width: min(92vw, 430px); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 23px; box-shadow: 0 8px 50px #3924203d; }
+dialog::backdrop { background: #2d201999; }
+dialog h2 { font: 400 38px/1 var(--display); letter-spacing: -.04em; margin: 8px 0 18px; }
+dialog form { display: grid; gap: 14px; }
+dialog .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+dialog label { display: grid; gap: 7px; font-weight: 730; }
+dialog input { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 9px; padding: 0 11px; background: white; color: var(--ink); }
+dialog input::placeholder { color: var(--muted); }
+dialog .previous, dialog .saved { margin: 0; color: var(--muted); }
+dialog .saved:empty { display: none; }
+[hidden] { display: none !important; }
+@media(max-width: 860px) { .grid { grid-template-columns: minmax(0, 398px); justify-content: center; gap: 28px; } }
+@media(max-width: 450px) { .review { padding: 24px 12px 97px; } .phone { border-radius: 19px; min-height: 686px; } .screen { padding-inline: 18px; } }
+</style>
+</head>
+<body>
+<main class="review">
+<header>
+  <div><h1>Discipline home</h1><p>Compare three prototypes. Start a workout or switch to the in-progress state.</p></div>
+  <div class="state-options" aria-label="Example app state"><button type="button" data-state="ready" aria-pressed="true">Ready to train</button><button type="button" data-state="resume" aria-pressed="false">Workout in progress</button></div>
+</header>
+<div id="grid" class="grid">
+  <article class="concept" data-variant="a">
+    <h2>A · Today first</h2><p>One main action, with the next two workouts underneath.</p>
+    <div class="phone">
+      <div class="mast"></div>
+      <div class="screen">
+        <h3 class="title">Today</h3><p class="subtitle">Monday, December 28</p>
+        <div class="hero">
+          <span class="label" data-ready="Scheduled today" data-resume="In progress">Scheduled today</span>
+          <h3>Upper</h3><p data-ready="5 exercises" data-resume="5 exercises · 2 sets logged">5 exercises</p>
+          <button class="action wide" data-workout="Upper"><span data-ready="Start workout" data-resume="Resume workout">Start workout</span><span aria-hidden="true">→</span></button>
+        </div>
+        <h4 class="section-title">Upcoming</h4>
+        <div class="rows">
+          <div class="row"><div><strong>Lower Body A</strong><small>Every 5 days</small></div><time>Wed, Dec 30</time></div>
+          <div class="row"><div><strong>Upper</strong><small>Every Monday</small></div><time>Mon, Jan 4</time></div>
+        </div>
+        <button class="secondary" data-workout="Blank workout">Start a blank workout</button>
+      </div>
+      <div class="tabs" data-tab="Today"></div>
+    </div>
+  </article>
+  <article class="concept" data-variant="b">
+    <h2>B · Week first</h2><p>A date strip sets the context. Pick a day to see what’s planned.</p>
+    <div class="phone">
+      <div class="mast"></div>
+      <div class="screen">
+        <h3 class="title">Schedule</h3><p class="subtitle">See what’s due this week.</p>
+        <div class="month">Dec 28 – Jan 3</div>
+        <div class="week" aria-label="Select a day">
+          <button class="day due" data-day="0" aria-pressed="true">Mon<strong>28</strong><mark></mark></button>
+          <button class="day" data-day="1" aria-pressed="false">Tue<strong>29</strong><mark></mark></button>
+          <button class="day due" data-day="2" aria-pressed="false">Wed<strong>30</strong><mark></mark></button>
+          <button class="day" data-day="3" aria-pressed="false">Thu<strong>31</strong><mark></mark></button>
+          <button class="day" data-day="4" aria-pressed="false">Fri<strong>1</strong><mark></mark></button>
+          <button class="day" data-day="5" aria-pressed="false">Sat<strong>2</strong><mark></mark></button>
+          <button class="day" data-day="6" aria-pressed="false">Sun<strong>3</strong><mark></mark></button>
+        </div>
+        <p class="date-title" id="selected-date">Monday, December 28</p>
+        <div class="calendar-detail" id="day-detail"></div>
+        <button class="secondary" data-workout="Blank workout">Start a blank workout</button>
+      </div>
+      <div class="tabs" data-tab="Schedule"></div>
+    </div>
+  </article>
+  <article class="concept" data-variant="c">
+    <h2>C · Quick start</h2><p>A routine picker leads. The main action sits close to your thumb.</p>
+    <div class="phone launch">
+      <div class="mast"></div>
+      <div class="screen">
+        <h3 class="title">Train</h3><p class="subtitle">Choose a routine or start from scratch.</p>
+        <div class="label">Routines</div>
+        <div class="rows">
+          <button class="row available" data-workout="Upper"><span class="routine-mark" aria-hidden="true">U</span><span><strong>Upper</strong><small data-ready="Due today · 5 exercises" data-resume="In progress · 2 sets logged">Due today · 5 exercises</small></span><span aria-hidden="true">›</span></button>
+          <button class="row available" data-workout="Lower Body A"><span class="routine-mark" aria-hidden="true">L</span><span><strong>Lower Body A</strong><small>Next Wed, Dec 30 · 4 exercises</small></span><span aria-hidden="true">›</span></button>
+        </div>
+        <div class="primary">
+          <button class="action wide" data-workout="Upper"><span data-ready="Start Upper" data-resume="Resume Upper">Start Upper</span><span aria-hidden="true">→</span></button>
+          <button class="secondary" data-workout="Blank workout">Start a blank workout</button>
+        </div>
+      </div>
+      <div class="tabs" data-tab="Today"></div>
+    </div>
+  </article>
+</div>
+</main>
+<div class="switcher" aria-label="Compare home layouts"><button type="button" id="previous" aria-label="Previous layout">←</button><output id="variant-name" aria-live="polite">Compare all</output><button type="button" id="next" aria-label="Next layout">→</button><button type="button" id="all">Show all</button></div>
+<dialog id="logger">
+  <form id="set-form">
+    <div class="label" id="workout-name"></div>
+    <h2 id="exercise-name">Bench press</h2>
+    <p class="previous" id="previous-set">Last workout · 8 reps at 60 kg</p>
+    <div class="fields">
+      <label>Reps<input id="reps" inputmode="numeric" pattern="[0-9]+" required placeholder="8"></label>
+      <label>Weight (kg)<input id="weight" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" placeholder="60"></label>
+    </div>
+    <button class="action wide" type="submit">Log set <span aria-hidden="true">✓</span></button>
+    <p class="saved" id="saved" role="status"></p>
+    <button class="secondary" id="close" type="button">Back to prototype</button>
+  </form>
+</dialog>
+<script>
+const grid = document.querySelector('#grid');
+const cards = [...document.querySelectorAll('.concept')];
+const names = {all: 'Compare all', a: 'A · Today', b: 'B · Week', c: 'C · Quick start'};
+const states = ['all', 'a', 'b', 'c'];
+const dates = ['Monday, December 28', 'Tuesday, December 29', 'Wednesday, December 30',
+  'Thursday, December 31', 'Friday, January 1', 'Saturday, January 2', 'Sunday, January 3'];
+let variant = new URLSearchParams(location.search).get('variant') || 'all';
+let appState = 'ready';
+let selectedDay = 0;
+const logger = document.querySelector('#logger');
+
+document.querySelectorAll('.mast').forEach(mast => {
+  mast.innerHTML = '<img class="logo" src="../../../../assets/discipline-logo.png" alt=""><span class="wordmark">Discipline</span><time datetime="2026-12-28">Mon, Dec 28</time>';
+});
+document.querySelectorAll('.tabs').forEach(tabs => {
+  [['Today','⌂'],['Schedule','▦'],['History','◷'],['Settings','⚙']].forEach(([label, icon]) => {
+    const tab = document.createElement('span');
+    if (label === tabs.dataset.tab) tab.className = 'active';
+    tab.innerHTML = '<b aria-hidden="true">' + icon + '</b>' + label;
+    tabs.append(tab);
+  });
+});
+function showVariant(key, updateUrl = true) {
+  variant = states.includes(key) ? key : 'all';
+  cards.forEach(card => card.hidden = variant !== 'all' && card.dataset.variant !== variant);
+  grid.classList.toggle('focus', variant !== 'all');
+  document.querySelector('#variant-name').textContent = names[variant];
+  if (updateUrl) {
+    const url = new URL(location.href);
+    if (variant === 'all') url.searchParams.delete('variant');
+    else url.searchParams.set('variant', variant);
+    try { history.replaceState(null, '', url); } catch {}
+  }
+}
+function cycle(direction) {
+  showVariant(states[(states.indexOf(variant) + direction + states.length) % states.length]);
+}
+function renderDay() {
+  document.querySelector('#selected-date').textContent = dates[selectedDay];
+  document.querySelectorAll('[data-day]').forEach(button => button.setAttribute('aria-pressed', +button.dataset.day === selectedDay));
+  const workout = selectedDay === 0 ? 'Upper' : selectedDay === 2 ? 'Lower Body A' : '';
+  if (!workout) {
+    document.querySelector('#day-detail').innerHTML = '<h3>No routine due</h3><p>You can still start a blank workout.</p>';
+    return;
+  }
+  const resume = selectedDay === 0 && appState === 'resume';
+  const detail = resume ? 'In progress · 2 sets logged' : (selectedDay === 0 ? '5 exercises' : '4 exercises');
+  document.querySelector('#day-detail').innerHTML = '<h3>' + workout + '</h3><p>' + detail + '</p><button class="action wide" data-workout="' + workout + '">' + (resume ? 'Resume workout' : 'Start workout') + '<span aria-hidden="true">→</span></button>';
+}
+function showState(state) {
+  appState = state;
+  document.querySelectorAll('[data-state]').forEach(button => button.setAttribute('aria-pressed', button.dataset.state === state));
+  document.querySelectorAll('[data-ready]').forEach(element => element.textContent = element.dataset[state]);
+  renderDay();
+}
+function openLogger(workout) {
+  const entry = workout === 'Lower Body A' ? ['Back squat', '6', '85'] : workout === 'Upper' ? ['Bench press', '8', '60'] : ['Add an exercise', '', ''];
+  document.querySelector('#workout-name').textContent = workout;
+  document.querySelector('#exercise-name').textContent = entry[0];
+  document.querySelector('#previous-set').textContent = entry[1] ? 'Last workout · ' + entry[1] + ' reps at ' + entry[2] + ' kg' : 'Example set entry for a new exercise.';
+  document.querySelector('#reps').placeholder = entry[1];
+  document.querySelector('#weight').placeholder = entry[2];
+  document.querySelector('#set-form').reset();
+  document.querySelector('#saved').textContent = '';
+  logger.showModal();
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.workout) openLogger(button.dataset.workout);
+  if (button.dataset.state) showState(button.dataset.state);
+  if (button.dataset.day) { selectedDay = +button.dataset.day; renderDay(); }
+});
+document.addEventListener('keydown', event => {
+  if (logger.open || /INPUT|TEXTAREA/.test(event.target.tagName) || event.target.isContentEditable) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') cycle(event.key === 'ArrowLeft' ? -1 : 1);
+});
+document.querySelector('#set-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (+document.querySelector('#reps').value < 1) return;
+  const load = document.querySelector('#weight').value;
+  const loadLabel = Number(load.replace(',', '.')) ? ' at ' + load + ' kg' : ' · no added weight';
+  document.querySelector('#saved').textContent = 'Set logged in this demo · ' + document.querySelector('#reps').value + ' reps' + loadLabel;
+  showState('resume');
+});
+document.querySelector('#close').addEventListener('click', () => logger.close());
+document.querySelector('#previous').addEventListener('click', () => cycle(-1));
+document.querySelector('#next').addEventListener('click', () => cycle(1));
+document.querySelector('#all').addEventListener('click', () => showVariant('all'));
+showVariant(variant, false);
+showState('ready');
+</script>
+</body>
+</html>

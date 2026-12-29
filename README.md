@@ -8,3 +8,5 @@ The Android app is in the planning stage.
 - [Architecture](docs/architecture.md)
 - [Decision map](docs/decision-map.md)
 - [Branding](docs/branding.md)
+- [First-release spec](docs/specs/android-strength-log/spec.md)
+- [Implementation tickets](docs/specs/android-strength-log/tickets/README.md)

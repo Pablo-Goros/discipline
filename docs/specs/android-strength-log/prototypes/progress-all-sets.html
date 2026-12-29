@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discipline · Progress chart comparison</title>
+<style>
+:root { --bg: #faf6f4; --paper: #fff; --ink: #282a2a; --muted: #6f6965; --red: #af3a36; --soft: #f9e8e6; --line: #e9e1dc; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+main { max-width: 580px; margin: auto; padding: 28px 14px 30px; }
+small, p { color: var(--muted); }
+h1 { margin: 4px 0 5px; font: 400 49px/.98 Georgia,serif; letter-spacing: -.06em; }
+h2 { font-size: 17px; margin: 0; letter-spacing: -.02em; }
+p { margin: 5px 0 17px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 17px; padding: 15px 12px 10px; }
+.card > h2,.card > p { padding-inline: 3px; }
+.plot { position: relative; height: 312px; margin: 25px 0 0 43px; border-bottom: 1px solid var(--line); }
+.gridline { position: absolute; left: 0; width: 100%; border-top: 1px solid var(--line); }
+.gridline span { position: absolute; top: -8px; right: calc(100% + 7px); color: var(--muted); font-size: 11px; white-space: nowrap; }
+.point { position: absolute; transform: translate(-50%, -50%); border: 0; padding: 0; border-radius: 100%; background: transparent; width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer; }
+.point span { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 100%; color: var(--red); background: var(--soft); font-weight: 800; font-variant-numeric: tabular-nums; }
+.point[data-active=true] span { background: var(--red); color: white; }
+.point:focus-visible { outline: 2px solid var(--red); }
+.dates { display: grid; grid-template-columns: repeat(4, 1fr); margin-left: 43px; color: var(--muted); font-size: 11px; text-align: center; padding-top: 7px; }
+.callout { padding: 12px; margin-top: 14px; background: var(--bg); border-radius: 9px; }
+.callout strong, .callout span { display: block; }
+.callout span { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 0 14px; }
+.controls label { display: grid; gap: 5px; font-weight: 700; }
+.controls select { min-height: 48px; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; background: white; color: var(--ink); font: inherit; }
+.controls label[hidden] { display: none; }
+.controls label:first-child:has(+ [hidden]) { grid-column: 1 / -1; }
+.point .summary { height: 16px; width: 16px; border: 2px solid var(--red); background: white; }
+.point[data-active=true] .summary { background: var(--red); }
+.trend { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.history { margin-top: 18px; }
+table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 13px; }
+th,td { text-align: left; padding: 9px 3px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <small>Discipline · Progress prototype</small>
+  <h1>Bench press</h1>
+  <p>Compare the same four workouts using different views.</p>
+  <div class="controls">
+    <label>Progress view<select id="mode"></select></label>
+    <label id="reps-control" hidden>Rep target<select id="target"></select></label>
+  </div>
+  <section class="card" aria-label="Bench press progress">
+    <h2 id="metric-title"></h2><p id="metric-description"></p>
+    <div class="plot" id="plot" aria-label="Bench press chart"></div>
+    <div class="dates" id="dates" aria-hidden="true"></div>
+    <div class="callout" aria-live="polite"><strong id="point-name"></strong><span id="point-detail"></span></div>
+  </section>
+  <section class="history"><h2 id="workout-date"></h2><table><thead><tr><th>Set</th><th>Weight</th><th>Reps</th></tr></thead><tbody id="sets"></tbody></table></section>
+</main>
+<script>
+const example = [
+  {date:'Dec 7', sets:[[75,3],[65,8],[57.5,12]]},
+  {date:'Dec 14', sets:[[77.5,2],[65,9],[60,10]]},
+  {date:'Dec 21', sets:[[80,2],[67.5,8],[60,12]]},
+  {date:'Dec 28', sets:[[82.5,2],[70,8],[62.5,11]]}
+];
+const plot = document.querySelector('#plot');
+const modeSelect = document.querySelector('#mode');
+const targetSelect = document.querySelector('#target');
+const number = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
+const modes = {
+  sets: ['All sets', 'Each dot is a set. Its height shows weight and the number inside shows reps.', 'kg'],
+  exact: ['Exact reps', 'The heaviest set at exactly the selected reps in each workout. Gaps mean the target was not logged.', 'kg'],
+  minimum: ['At least this many reps', 'The heaviest set that reached or exceeded the target. Each point shows the actual reps.', 'kg'],
+  heaviest: ['Heaviest set', 'The highest weight in each workout, with the reps from that set.', 'kg'],
+  volume: ['Total load moved', 'Add up weight × reps across the sets in each workout. This rises with either weight or reps.', 'kg'],
+  reps: ['Total reps', 'Add up reps across the sets in each workout. This also works for bodyweight exercises.', 'reps'],
+  estimate: ['Estimated one-rep max', 'An Epley estimate from logged sets of up to ten reps. It can move with both weight and reps.', 'kg']
+};
+function select(point) {
+  const workout = example[point.dateIndex];
+  document.querySelectorAll('.point').forEach((button,index) => button.dataset.active = index === point.index);
+  const entry = point.setIndex == null ? null : workout.sets[point.setIndex];
+  const value = number.format(point.value) + ' ' + modes[modeSelect.value][2];
+  document.querySelector('#point-name').textContent = entry
+    ? (modeSelect.value === 'estimate' ? value + ' estimated · ' : '') + entry[0] + ' kg × ' + entry[1] + ' reps'
+    : value;
+  document.querySelector('#point-detail').textContent = workout.date + (entry ? ' · Set ' + (point.setIndex + 1) : ' · ' + workout.sets.length + ' sets');
+  document.querySelector('#workout-date').textContent = 'Workout on ' + workout.date;
+  document.querySelector('#sets').innerHTML = workout.sets.map(([load,count],i) =>
+    '<tr><td>' + (i + 1) + '</td><td>' + load + ' kg</td><td>' + count + '</td></tr>').join('');
+}
+Object.entries(modes).forEach(([mode,[label]]) => modeSelect.add(new Option(label,mode)));
+[2,3,5,6,8,9,10,11,12].forEach(reps => targetSelect.add(new Option(reps,reps)));
+targetSelect.value = 8;
+example.forEach(({date}) => {
+  const label = document.createElement('span');
+  label.textContent = date;
+  document.querySelector('#dates').append(label);
+});
+function render() {
+  const mode = modeSelect.value;
+  const target = +targetSelect.value;
+  const [title,description,unit] = modes[mode];
+  document.querySelector('#metric-title').textContent = title;
+  document.querySelector('#metric-description').textContent = description;
+  document.querySelector('#reps-control').hidden = mode !== 'exact' && mode !== 'minimum';
+  plot.replaceChildren();
+  const points = example.flatMap(({sets},dateIndex) => {
+    if (mode === 'volume' || mode === 'reps') {
+      const value = sets.reduce((total,[weight,reps]) => total + (mode === 'volume' ? weight * reps : reps),0);
+      return [{dateIndex,value}];
+    }
+    const entries = sets.map(([weight,reps],setIndex) => ({dateIndex,setIndex,reps,
+      value: mode === 'estimate' && reps !== 1 ? weight * (1 + reps/30) : weight}));
+    if (mode === 'sets') return entries;
+    const eligible = entries.filter(({reps}) => (
+      mode === 'heaviest' || mode === 'exact' && reps === target || mode === 'minimum' && reps >= target || mode === 'estimate' && reps <= 10
+    )).sort((left,right) => right.value - left.value);
+    return eligible.slice(0,1);
+  });
+  if (!points.length) {
+    plot.textContent = 'No sets recorded at this rep target.';
+    document.querySelector('#point-name').textContent = '';
+    document.querySelector('#point-detail').textContent = '';
+    return;
+  }
+  const scale = mode === 'volume' ? 100 : mode === 'reps' ? 2 : 5;
+  const bottom = (Math.floor(Math.min(...points.map(point => point.value))/scale)-1)*scale;
+  const top = (Math.ceil(Math.max(...points.map(point => point.value))/scale)+1)*scale;
+  const y = value => 100*(top-value)/(top-bottom);
+  const x = dateIndex => 12.5 + 25 * dateIndex;
+  for (let tick=0; tick<=4; tick++) {
+    const value = top - (top-bottom)*tick/4;
+    const line = document.createElement('div');
+    line.className = 'gridline';
+    line.style.top = y(value) + '%';
+    line.innerHTML = '<span>' + number.format(value) + (tick === 0 ? ' ' + unit : '') + '</span>';
+    line.setAttribute('aria-hidden','true');
+    plot.append(line);
+  }
+  if (mode !== 'sets') {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'trend';
+    canvas.setAttribute('aria-hidden','true');
+    plot.append(canvas);
+    canvas.width = plot.clientWidth*2;
+    canvas.height = plot.clientHeight*2;
+    const context = canvas.getContext('2d');
+    context.strokeStyle = '#c87f79';
+    context.lineWidth = 4;
+    points.forEach((point,index) => {
+      const px = x(point.dateIndex)*canvas.width/100;
+      const py = y(point.value)*canvas.height/100;
+      if (index && point.dateIndex === points[index-1].dateIndex+1) context.lineTo(px,py);
+      else context.moveTo(px,py);
+    });
+    context.stroke();
+  }
+  points.forEach((entry,index) => {
+    entry.index = index;
+    const point = document.createElement('button');
+    point.className = 'point';
+    point.type = 'button';
+    point.style.top = y(entry.value) + '%';
+    point.style.left = x(entry.dateIndex) + '%';
+    point.setAttribute('aria-label',example[entry.dateIndex].date + ', ' + number.format(entry.value) + ' ' + unit + (entry.reps ? ', ' + entry.reps + ' reps' : ''));
+    point.innerHTML = entry.reps && mode !== 'estimate'
+      ? '<span aria-hidden="true">' + entry.reps + '</span>' : '<span class="summary" aria-hidden="true"></span>';
+    point.addEventListener('click',() => select(entry));
+    plot.append(point);
+  });
+  select(mode === 'sets' ? points.at(-2) : points.at(-1));
+}
+modeSelect.addEventListener('change',render);
+targetSelect.addEventListener('change',render);
+window.addEventListener('resize',render);
+render();
+</script>
+</body>
+</html>
