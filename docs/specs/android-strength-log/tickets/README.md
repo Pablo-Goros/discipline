@@ -4,7 +4,7 @@ Start with [01](01-build-shared-compose-components.md) to establish the Android 
 
 | Ticket | Blocked by | Status |
 | --- | --- | --- |
-| [01 Build shared Compose components](01-build-shared-compose-components.md) | None | Ready for agent |
+| [01 Build shared Compose components](01-build-shared-compose-components.md) | None | In progress |
 | [02 Log a blank workout offline](02-log-a-blank-workout-offline.md) | [01](01-build-shared-compose-components.md) | Ready for agent |
 | [03 Resume a workout and see previous sets](03-resume-a-workout-and-see-previous-sets.md) | [02](02-log-a-blank-workout-offline.md) | Ready for agent |
 | [04 Backdate and correct workouts](04-backdate-and-correct-workouts.md) | [02](02-log-a-blank-workout-offline.md) | Ready for agent |
