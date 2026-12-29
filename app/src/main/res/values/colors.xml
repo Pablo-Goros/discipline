@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="discipline_background">#FAF6F4</color>
+    <color name="discipline_surface">#FFFFFF</color>
     <color name="discipline_ink">#282A2A</color>
     <color name="discipline_secondary_ink">#69635F</color>
     <color name="discipline_subtle_surface">#F3ECE9</color>

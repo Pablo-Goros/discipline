@@ -20,6 +20,12 @@ Launch **Discipline** on the connected device or emulator to see the component g
 
 The base application ID is `io.github.pablogoros.discipline`. Debug builds use the `.debug` suffix. The development minimum is Android 8.0 (API 26), pending confirmation against the target phone.
 
+### Design tokens
+
+- Edit `res/values/colors.xml` for palette values. `ui/theme/Color.kt` maps them to roles such as primary, surface, and error.
+- Edit `ui/theme/Type.kt` for font families, weights, sizes, line heights, and letter spacing. Size and line height use `sp` to follow Android's text settings.
+- Edit `ui/theme/DisciplineTheme.kt` for shared spacing and corner radii. `ui/theme/ActionTokens.kt` sets the action outline, padding, and minimum touch target, and selects the shared button label and shape.
+
 ## Project docs
 
 - [Project plan](docs/project.md)
