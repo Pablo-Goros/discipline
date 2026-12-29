@@ -54,6 +54,7 @@ internal fun ComponentGallery() {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            WorkoutActionsSample()
         }
     }
 }

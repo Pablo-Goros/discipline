@@ -2,4 +2,16 @@
 <resources>
     <string name="app_name">Discipline</string>
     <string name="component_gallery">Component gallery</string>
+    <string name="finish_workout">Finish workout</string>
+    <string name="add_set">Add set</string>
+    <string name="discard_workout">Discard workout</string>
+    <string name="workout_actions_preview">Workout actions</string>
+    <string name="sample_workout_name">Upper A</string>
+    <string name="sample_exercise_name">Barbell bench press</string>
+    <string name="sample_set_result">Set 1 · 8 reps × 60 kg</string>
+    <string name="sample_no_sets">No sets logged</string>
+    <string name="sample_preview_empty_workout">Preview with no logged sets</string>
+    <string name="sample_finish_feedback">Preview of saving Upper A to History.</string>
+    <string name="sample_add_set_feedback">Preview of opening set entry for Barbell bench press.</string>
+    <string name="sample_discard_feedback">Preview of asking for confirmation to discard Upper A.</string>
 </resources>
