@@ -12,7 +12,7 @@ Open the repository in Android Studio with Android SDK Platform 36 installed and
 ./gradlew :app:testDebugUnitTest :app:lintDebug
 ```
 
-Launch **Discipline** on the connected device or emulator and choose a component in the gallery. The gallery uses in-app routes. `components` lists the previews and `components/actions` opens the workout action variants. The catalog and action detail also have Android Studio Compose previews.
+Launch **Discipline** on the connected device or emulator and choose a component in the gallery. The gallery uses in-app routes. `components` lists the previews, `components/actions` opens the workout action variants, and `components/fields` compares two labeled field designs. The catalog and component detail screens also have Android Studio Compose previews.
 
 - `app/src/main/java/io/github/pablogoros/discipline/ui/theme` holds the shared Material 3 theme and layout values.
 - `ui/preview` holds the gallery. To add a preview, register its sample and route in `ComponentGallery.kt`. Shared controls live alongside it in `ui/components`.

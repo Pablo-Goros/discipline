@@ -16,4 +16,19 @@
     <string name="sample_finish_feedback">Preview of saving Upper A to History.</string>
     <string name="sample_add_set_feedback">Preview of opening set entry for Barbell bench press.</string>
     <string name="sample_discard_feedback">Preview of asking for confirmation to discard Upper A.</string>
+    <string name="labeled_fields_preview">Labeled fields</string>
+    <string name="labeled_fields_description">Exercise name, reps, weight, hints, and errors</string>
+    <string name="sample_fields_outlined">A · Outlined</string>
+    <string name="sample_fields_filled">B · Filled</string>
+    <string name="exercise_name">Exercise name</string>
+    <string name="reps">Reps</string>
+    <string name="weight_kg">Weight (kg)</string>
+    <string name="sample_exercise_name_hint">Example: Paused close-grip barbell bench press</string>
+    <string name="sample_exercise_name_error">Enter an exercise name.</string>
+    <string name="sample_reps_hint">Last workout: 8 reps</string>
+    <string name="sample_reps_error">Enter a positive whole number of reps.</string>
+    <string name="sample_weight_hint">Last workout: 62.5 kg</string>
+    <string name="sample_weight_error">Enter a weight of 0 kg or more.</string>
+    <string name="sample_check_fields">Check fields</string>
+    <string name="sample_valid_fields">All fields are valid.</string>
 </resources>

@@ -17,6 +17,10 @@ The app opens the catalog at `components`. Each implemented component has its ow
 
 The owner chose option A, which groups the primary, secondary, and destructive actions in one stack. The comparison is archived on `prototype/workout-actions` at `db41f4e`. The Compose gallery shows the action variants together, including the disabled Finish workout state when the sample has no logged sets. Verified 48 dp touch targets and the disabled state on the emulator.
 
+## Labeled field preview
+
+The gallery compares outlined fields with labels above them and filled fields with floating labels at `components/fields`. Both options share the sample inputs, previous-set hints, and inline validation. The field design is awaiting review.
+
 ## Acceptance criteria
 
 - [x] Build and launch the branded Android development app with the shared Compose theme. Define reusable color roles, typography, spacing, and shapes using the branding reference.
