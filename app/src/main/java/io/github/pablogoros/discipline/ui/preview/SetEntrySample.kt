@@ -144,15 +144,15 @@ private fun SetEntryRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val automatic = stringResource(R.string.sample_automatic_set_number)
-        SetGridCell(modifier = Modifier.width(ActionTokens.minimumSize)) {
-            Text(
-                text = number.toString(),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.semantics { stateDescription = automatic },
-            )
-        }
+        Text(
+            text = number.toString(),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .width(ActionTokens.minimumSize)
+                .semantics { stateDescription = automatic },
+        )
         SetNumberField(
             value = set.weight,
             label = stringResource(R.string.sample_set_weight_accessible, number),
@@ -179,7 +179,13 @@ private fun SetNumberField(
     modifier: Modifier,
 ) {
     val palette = MaterialTheme.colorScheme
+    val shape = MaterialTheme.shapes.small
     var focused by remember { mutableStateOf(false) }
+    val focusOutline = if (focused) {
+        Modifier.border(ActionTokens.outlineWidth, palette.primary, shape)
+    } else {
+        Modifier
+    }
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
@@ -195,7 +201,15 @@ private fun SetNumberField(
         singleLine = true,
         cursorBrush = SolidColor(palette.primary),
         decorationBox = { input ->
-            SetGridCell(modifier = Modifier.fillMaxWidth(), focused = focused) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = ActionTokens.minimumSize)
+                    .background(palette.surfaceContainerLow, shape)
+                    .then(focusOutline)
+                    .padding(DisciplineSpacing.small),
+                contentAlignment = Alignment.Center,
+            ) {
                 if (value.isEmpty() && !focused) {
                     Text(
                         text = stringResource(R.string.sample_empty_set_value),
@@ -208,29 +222,4 @@ private fun SetNumberField(
             }
         },
     )
-}
-
-@Composable
-private fun SetGridCell(
-    modifier: Modifier,
-    focused: Boolean = false,
-    content: @Composable () -> Unit,
-) {
-    val palette = MaterialTheme.colorScheme
-    val shape = MaterialTheme.shapes.small
-    val focusOutline = if (focused) {
-        Modifier.border(ActionTokens.outlineWidth, palette.primary, shape)
-    } else {
-        Modifier
-    }
-    Box(
-        modifier = modifier
-            .heightIn(min = ActionTokens.minimumSize)
-            .background(palette.surfaceContainerLow, shape)
-            .then(focusOutline)
-            .padding(DisciplineSpacing.small),
-        contentAlignment = Alignment.Center,
-    ) {
-        content()
-    }
 }
