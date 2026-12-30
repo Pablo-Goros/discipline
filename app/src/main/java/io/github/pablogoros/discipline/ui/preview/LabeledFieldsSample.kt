@@ -73,7 +73,6 @@ internal fun LabeledFieldsSample() {
         value = reps,
         onValueChange = { reps = it },
         keyboardType = KeyboardType.Number,
-        hint = stringResource(R.string.sample_reps_hint),
         error = if (badReps) stringResource(R.string.sample_reps_error) else null,
     )
     FieldExample(
@@ -82,7 +81,6 @@ internal fun LabeledFieldsSample() {
         value = load,
         onValueChange = { load = it },
         keyboardType = KeyboardType.Decimal,
-        hint = stringResource(R.string.sample_weight_hint),
         error = if (badLoad) stringResource(R.string.sample_weight_error) else null,
     )
     DisciplineAction(
@@ -106,8 +104,8 @@ private fun FieldExample(
     value: String,
     onValueChange: (String) -> Unit,
     keyboardType: KeyboardType,
-    hint: String,
     error: String?,
+    hint: String? = null,
 ) {
     val keyboardOptions = KeyboardOptions(keyboardType = keyboardType)
     val supportingText: @Composable () -> Unit = {
@@ -118,9 +116,12 @@ private fun FieldExample(
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
             }
-            Text(text = hint, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (hint != null) {
+                Text(text = hint, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
+    val messages = supportingText.takeIf { hint != null || error != null }
 
     if (filled) {
         val palette = MaterialTheme.colorScheme
@@ -129,7 +130,7 @@ private fun FieldExample(
             onValueChange = onValueChange,
             modifier = Modifier.fillMaxWidth(),
             label = { Text(label) },
-            supportingText = supportingText,
+            supportingText = messages,
             isError = error != null,
             keyboardOptions = keyboardOptions,
             singleLine = true,
@@ -152,7 +153,7 @@ private fun FieldExample(
                 modifier = Modifier
                     .fillMaxWidth()
                     .semantics { contentDescription = label },
-                supportingText = supportingText,
+                supportingText = messages,
                 isError = error != null,
                 keyboardOptions = keyboardOptions,
                 singleLine = true,

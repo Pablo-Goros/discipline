@@ -19,7 +19,9 @@ The owner chose option A, which groups the primary, secondary, and destructive a
 
 ## Labeled field preview
 
-The gallery compares outlined fields with labels above them and filled fields with floating labels at `components/fields`. Both options share the sample inputs, previous-set hints, and inline validation. The field design is awaiting review.
+The gallery compares outlined fields with labels above them and filled fields with floating labels at `components/fields`. Both options show the same sample inputs and inline validation.
+
+The owner chose **Set · kg · Reps** as the set editor's visible column labels, with automatic set numbering. The preview at `components/set-entry` compares inline and outlined editable cells with the same row controls. The preview omits previous-workout hints.
 
 ## Acceptance criteria
 

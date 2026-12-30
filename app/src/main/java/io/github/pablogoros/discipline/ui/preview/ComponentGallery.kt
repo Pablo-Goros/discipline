@@ -54,7 +54,14 @@ private val LabeledFields = GalleryEntry(
     sample = { LabeledFieldsSample() },
 )
 
-private val GalleryEntries = listOf(WorkoutActions, LabeledFields)
+private val SetEntry = GalleryEntry(
+    route = "$CatalogRoute/set-entry",
+    title = R.string.set_entry_preview,
+    description = R.string.set_entry_description,
+    sample = { SetEntrySample() },
+)
+
+private val GalleryEntries = listOf(WorkoutActions, LabeledFields, SetEntry)
 
 @Composable
 internal fun ComponentGallery() {
@@ -167,5 +174,13 @@ private fun WorkoutActionsPreview() {
 private fun LabeledFieldsPreview() {
     DisciplineTheme {
         ComponentDetail(entry = LabeledFields, onBack = {})
+    }
+}
+
+@Preview
+@Composable
+private fun SetEntryPreview() {
+    DisciplineTheme {
+        ComponentDetail(entry = SetEntry, onBack = {})
     }
 }
