@@ -11,6 +11,8 @@ Set up the Android project and build the shared Compose components the workout a
 
 The Android app, shared theme, and component gallery are in place. The debug APK built and launched on the API 37 emulator, and the gallery was checked at default and enlarged text sizes. Review component states, numeric keyboard entry, long names, larger text, and TalkBack as the controls are added.
 
+The app opens the catalog at `components`. Each implemented component has its own detail destination for review, starting with `components/actions`.
+
 ## Workout actions
 
 The owner chose option A, which groups the primary, secondary, and destructive actions in one stack. The comparison is archived on `prototype/workout-actions` at `db41f4e`. The Compose gallery shows the action variants together, including the disabled Finish workout state when the sample has no logged sets. Verified 48 dp touch targets and the disabled state on the emulator.

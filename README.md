@@ -12,10 +12,10 @@ Open the repository in Android Studio with Android SDK Platform 36 installed and
 ./gradlew :app:testDebugUnitTest :app:lintDebug
 ```
 
-Launch **Discipline** on the connected device or emulator to see the component gallery. The same screen has an Android Studio Compose preview.
+Launch **Discipline** on the connected device or emulator and choose a component in the gallery. The gallery uses in-app routes. `components` lists the previews and `components/actions` opens the workout action variants. The catalog and action detail also have Android Studio Compose previews.
 
 - `app/src/main/java/io/github/pablogoros/discipline/ui/theme` holds the shared Material 3 theme and layout values.
-- `ui/preview` holds the gallery. Shared controls live alongside it in `ui/components`.
+- `ui/preview` holds the gallery. To add a preview, register its sample and route in `ComponentGallery.kt`. Shared controls live alongside it in `ui/components`.
 - `app/src/main/res` holds the logo, bundled fonts, and app strings. Font licenses ship in `app/src/main/assets/licenses`.
 
 The base application ID is `io.github.pablogoros.discipline`. Debug builds use the `.debug` suffix. The development minimum is Android 8.0 (API 26), pending confirmation against the target phone.

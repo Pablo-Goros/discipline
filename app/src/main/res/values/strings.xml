@@ -2,10 +2,12 @@
 <resources>
     <string name="app_name">Discipline</string>
     <string name="component_gallery">Component gallery</string>
+    <string name="back_to_component_gallery">Back to components</string>
     <string name="finish_workout">Finish workout</string>
     <string name="add_set">Add set</string>
     <string name="discard_workout">Discard workout</string>
     <string name="workout_actions_preview">Workout actions</string>
+    <string name="workout_actions_description">Primary, secondary, and destructive buttons</string>
     <string name="sample_workout_name">Upper A</string>
     <string name="sample_exercise_name">Barbell bench press</string>
     <string name="sample_set_result">Set 1 · 8 reps × 60 kg</string>

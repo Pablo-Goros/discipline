@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import io.github.pablogoros.discipline.R
@@ -36,11 +35,6 @@ internal fun WorkoutActionsSample() {
     var hasLoggedSets by rememberSaveable { mutableStateOf(true) }
     var feedback by rememberSaveable { mutableIntStateOf(0) }
 
-    Text(
-        text = stringResource(R.string.workout_actions_preview),
-        style = MaterialTheme.typography.headlineMedium,
-        modifier = Modifier.semantics { heading() },
-    )
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
