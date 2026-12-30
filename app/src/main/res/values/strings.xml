@@ -35,5 +35,6 @@
     <string name="kg_header">kg</string>
     <string name="sample_set_weight_accessible">Set %1$d, weight in kilograms</string>
     <string name="sample_set_reps_accessible">Set %1$d, reps</string>
+    <string name="sample_automatic_set_number">Assigned automatically</string>
     <string name="sample_empty_set_value">—</string>
 </resources>
