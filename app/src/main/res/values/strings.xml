@@ -31,11 +31,9 @@
     <string name="sample_valid_fields">All fields are valid.</string>
     <string name="set_entry_preview">Set entry</string>
     <string name="set_entry_description">Numbered sets with inline weight and reps</string>
-    <string name="sample_sets_inline">A · Inline</string>
-    <string name="sample_sets_outlined">B · Outlined</string>
     <string name="set_number_header">Set</string>
     <string name="kg_header">kg</string>
     <string name="sample_set_weight_accessible">Set %1$d, weight in kilograms</string>
     <string name="sample_set_reps_accessible">Set %1$d, reps</string>
-    <string name="sample_log_set_accessible">Log set %1$d</string>
+    <string name="sample_empty_set_value">—</string>
 </resources>
