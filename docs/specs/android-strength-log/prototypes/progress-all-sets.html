@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discipline · Progress chart comparison</title>
 <style>
-:root { --bg: #faf6f4; --paper: #fff; --ink: #282a2a; --muted: #6f6965; --red: #af3a36; --soft: #f9e8e6; --line: #e9e1dc; }
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../../../../app/src/main/res/font/instrument_sans.ttf") format("truetype");
+  font-weight: 400 700;
+}
+:root { --bg: #faf6f4; --paper: #fff; --ink: #282a2a; --muted: #6f6965; --red: #af3a36; --soft: #f9e8e6; --line: #e9e1dc; --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(--sans); }
+button { font: inherit; }
 main { max-width: 580px; margin: auto; padding: 28px 14px 30px; }
 small, p { color: var(--muted); }
-h1 { margin: 4px 0 5px; font: 400 49px/.98 Georgia,serif; letter-spacing: -.06em; }
+h1 { margin: 4px 0 5px; font: 400 49px/.98 var(--sans); letter-spacing: -.06em; }
 h2 { font-size: 17px; margin: 0; letter-spacing: -.02em; }
 p { margin: 5px 0 17px; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 17px; padding: 15px 12px 10px; }

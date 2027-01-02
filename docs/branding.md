@@ -17,4 +17,4 @@ Keep the Discipline name and [original red logo](../assets/discipline-logo.png).
 | Error | `#A62F2F` |
 | Success | `#166534` |
 
-The existing type pairing is Instrument Serif for display headings and Instrument Sans for body text and controls. Use this palette and type pairing as visual references when designing the Android screens.
+Use Instrument Sans throughout Discipline, including display headings, workout data, and controls. The [Compose typography tokens](../app/src/main/java/io/github/pablogoros/discipline/ui/theme/Type.kt) define the text sizes, weights, line heights, and letter spacing.

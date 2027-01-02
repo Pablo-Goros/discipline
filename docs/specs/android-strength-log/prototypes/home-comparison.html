@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discipline · Home screen prototype</title>
 <style>
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../../../../app/src/main/res/font/instrument_sans.ttf") format("truetype");
+  font-weight: 400 700;
+}
 :root {
   color-scheme: light;
   --paper: #faf6f4;
@@ -15,7 +20,6 @@
   --red-ink: #922e2c;
   --wash: #f9e8e6;
   --line: #e9e1dc;
-  --display: "Instrument Serif", Georgia, serif;
   --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -25,7 +29,7 @@ button { cursor: pointer; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .review { max-width: 1320px; margin: auto; padding: 44px 24px 115px; }
 .review > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 27px; }
-.review h1 { font: 400 clamp(38px, 5vw, 58px)/.98 var(--display); letter-spacing: -.05em; margin: 0 0 10px; }
+.review h1 { font: 400 clamp(38px, 5vw, 58px)/.98 var(--sans); letter-spacing: -.05em; margin: 0 0 10px; }
 .review header p { margin: 0; color: var(--muted); line-height: 1.5; }
 .review .state-options { display: flex; gap: 3px; border: 1px solid #dfd3cc; padding: 3px; border-radius: 10px; background: #f8f3ef; }
 .state-options button { border: 0; background: transparent; min-height: 42px; border-radius: 7px; padding: 0 12px; color: var(--muted); }
@@ -41,13 +45,13 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--red); outli
 .wordmark { font-size: 15px; font-weight: 750; letter-spacing: -.05em; }
 .mast time { margin-left: auto; color: var(--muted); font-weight: 610; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .screen { flex: 1; padding: 14px 21px 20px; }
-.title { font: 400 52px/.95 var(--display); letter-spacing: -.071em; margin: 0 0 8px; }
+.title { font: 400 52px/.95 var(--sans); letter-spacing: -.071em; margin: 0 0 8px; }
 .subtitle { margin: 0 0 23px; color: var(--muted); line-height: 1.45; }
 .label { color: var(--muted); font-size: 11px; font-weight: 740; letter-spacing: .09em; text-transform: uppercase; }
 .section-title { margin: 25px 0 10px; font-size: 15px; font-weight: 760; letter-spacing: -.024em; }
 .hero { color: white; background: var(--red); border-radius: 18px; padding: 17px; }
 .hero .label { color: #fff1ee; }
-.hero h3 { font: 400 40px/.95 var(--display); letter-spacing: -.045em; margin: 11px 0 8px; }
+.hero h3 { font: 400 40px/.95 var(--sans); letter-spacing: -.045em; margin: 11px 0 8px; }
 .hero p { margin: 0 0 17px; color: #fff1ee; }
 .action { appearance: none; border: 1px solid var(--red); border-radius: 10px; background: var(--red); color: white; font-weight: 720; min-height: 48px; padding: 0 14px; text-align: left; }
 .action.wide { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -65,17 +69,25 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--red); outli
 .tabs span { min-width: 48px; text-align: center; font-size: 11px; color: var(--muted); }
 .tabs .active { color: var(--red-ink); font-weight: 740; }
 .tabs b { display: block; margin: auto auto 5px; font-size: 17px; line-height: 1.15; }
-.month { font-size: 15px; font-weight: 740; margin: 18px 0 9px; }
-.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 10px 7px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.week-home .mast time { display: none; }
+.week-home .screen { display: flex; flex-direction: column; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.week-home[data-calendar="framed"] .week { padding: 10px 7px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .day { color: var(--muted); border: 0; border-radius: 8px; background: transparent; padding: 6px 0; min-height: 60px; text-align: center; font-size: 10px; }
 .day strong { display: block; font-size: 14px; margin: 4px 0; color: var(--ink); }
 .day mark { display: block; margin: auto; width: 4px; height: 4px; border-radius: 100%; background: transparent; }
 .day.due mark { background: var(--red); }
 .day[aria-pressed=true] { color: var(--red-ink); background: var(--wash); }
-.date-title { margin: 20px 0 8px; font-weight: 760; }
-.calendar-detail { background: var(--surface); min-height: 138px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; }
-.calendar-detail h3 { font-size: 18px; margin: 0 0 4px; letter-spacing: -.034em; }
+.week-home .tabs .active { background: var(--wash); border-radius: 10px; }
+.week-home .tabs span { flex: 1; padding-block: 5px; min-height: 48px; }
+.week-home .tabs { gap: 4px; padding-inline: 12px; }
+.date-title { margin: 24px 0 12px; border-top: 1px solid var(--line); padding-top: 20px; font: 400 30px/1.1 var(--sans); }
+.calendar-detail { margin-bottom: 16px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.calendar-detail h4 { font-size: 18px; margin: 0 0 4px; letter-spacing: -.034em; }
+.calendar-detail h4:only-child { margin-bottom: 0; }
+.calendar-detail h4:has(+ .action) { margin-bottom: 12px; }
 .calendar-detail p { color: var(--muted); margin: 0 0 12px; }
+.week-home .blank-workout { align-self: flex-end; margin-top: auto; padding: 0 14px; border: 1px solid var(--red); border-radius: 10px; }
 .launch .screen { display: flex; flex-direction: column; }
 .launch .title { margin-top: 17px; }
 .launch .rows { margin-bottom: 12px; }
@@ -90,7 +102,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--red); outli
 .switcher output { min-width: 108px; font-weight: 680; text-align: center; }
 dialog { width: min(92vw, 430px); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 23px; box-shadow: 0 8px 50px #3924203d; }
 dialog::backdrop { background: #2d201999; }
-dialog h2 { font: 400 38px/1 var(--display); letter-spacing: -.04em; margin: 8px 0 18px; }
+dialog h2 { font: 400 38px/1 var(--sans); letter-spacing: -.04em; margin: 8px 0 18px; }
 dialog form { display: grid; gap: 14px; }
 dialog .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 dialog label { display: grid; gap: 7px; font-weight: 730; }
@@ -101,6 +113,16 @@ dialog .saved:empty { display: none; }
 [hidden] { display: none !important; }
 @media(max-width: 860px) { .grid { grid-template-columns: minmax(0, 398px); justify-content: center; gap: 28px; } }
 @media(max-width: 450px) { .review { padding: 24px 12px 97px; } .phone { border-radius: 19px; min-height: 686px; } .screen { padding-inline: 18px; } }
+[data-presentation="app"] .review { padding: 24px 12px; }
+[data-presentation="app"] .review > header,
+[data-presentation="app"] .concept > :is(h2, p),
+[data-presentation="app"] .switcher { display: none; }
+[data-presentation="app"] .phone { min-height: clamp(620px, calc(100dvh - 48px), 780px); }
+@media(max-width: 450px) {
+  [data-presentation="app"] .review { padding: 0; }
+  [data-presentation="app"] .grid.focus { grid-template-columns: minmax(0, 1fr); }
+  [data-presentation="app"] .phone { border: 0; border-radius: 0; min-height: 100dvh; }
+}
 </style>
 </head>
 <body>
@@ -133,12 +155,10 @@ dialog .saved:empty { display: none; }
   </article>
   <article class="concept" data-variant="b">
     <h2>B · Week first</h2><p>A date strip sets the context. Pick a day to see what’s planned.</p>
-    <div class="phone">
+    <div class="phone week-home" aria-label="Discipline Home">
       <div class="mast"></div>
       <div class="screen">
-        <h3 class="title">Schedule</h3><p class="subtitle">See what’s due this week.</p>
-        <div class="month">Dec 28 – Jan 3</div>
-        <div class="week" aria-label="Select a day">
+        <div class="week" role="group" aria-label="Workout schedule, December 28 to January 3">
           <button class="day due" data-day="0" aria-pressed="true">Mon<strong>28</strong><mark></mark></button>
           <button class="day" data-day="1" aria-pressed="false">Tue<strong>29</strong><mark></mark></button>
           <button class="day due" data-day="2" aria-pressed="false">Wed<strong>30</strong><mark></mark></button>
@@ -147,11 +167,11 @@ dialog .saved:empty { display: none; }
           <button class="day" data-day="5" aria-pressed="false">Sat<strong>2</strong><mark></mark></button>
           <button class="day" data-day="6" aria-pressed="false">Sun<strong>3</strong><mark></mark></button>
         </div>
-        <p class="date-title" id="selected-date">Monday, December 28</p>
+        <h3 class="date-title" id="selected-date">Today’s workouts</h3>
         <div class="calendar-detail" id="day-detail"></div>
-        <button class="secondary" data-workout="Blank workout">Start a blank workout</button>
+        <button class="secondary blank-workout" data-workout="Blank workout">Create workout</button>
       </div>
-      <div class="tabs" data-tab="Schedule"></div>
+      <div class="tabs" data-tab="Home"></div>
     </div>
   </article>
   <article class="concept" data-variant="c">
@@ -176,7 +196,7 @@ dialog .saved:empty { display: none; }
 </div>
 </main>
 <div class="switcher" aria-label="Compare home layouts"><button type="button" id="previous" aria-label="Previous layout">←</button><output id="variant-name" aria-live="polite">Compare all</output><button type="button" id="next" aria-label="Next layout">→</button><button type="button" id="all">Show all</button></div>
-<dialog id="logger">
+<dialog id="logger" aria-labelledby="workout-name">
   <form id="set-form">
     <div class="label" id="workout-name"></div>
     <h2 id="exercise-name">Bench press</h2>
@@ -197,18 +217,42 @@ const names = {all: 'Compare all', a: 'A · Today', b: 'B · Week', c: 'C · Qui
 const states = ['all', 'a', 'b', 'c'];
 const dates = ['Monday, December 28', 'Tuesday, December 29', 'Wednesday, December 30',
   'Thursday, December 31', 'Friday, January 1', 'Saturday, January 2', 'Sunday, January 3'];
-let variant = new URLSearchParams(location.search).get('variant') || 'all';
+const params = new URLSearchParams(location.search);
+const appView = document.documentElement.dataset.presentation === 'app' || params.get('view') === 'app';
+if (appView) document.documentElement.dataset.presentation = 'app';
+let variant = appView ? 'b' : params.get('variant') || 'all';
+document.querySelector('.week-home').dataset.calendar = params.get('calendar') === 'plain' ? 'plain' : 'framed';
 let appState = 'ready';
 let selectedDay = 0;
 const logger = document.querySelector('#logger');
+const days = [...document.querySelectorAll('[data-day]')];
+const plannedWorkouts = {0: 'Workout A', 2: 'Workout B'};
+const loggedSetCounts = new Map();
+const exerciseExamples = {
+  'Upper': ['Bench press', '8', '60'],
+  'Workout A': ['Bench press', '8', '60'],
+  'Lower Body A': ['Back squat', '6', '85'],
+  'Workout B': ['Back squat', '6', '85'],
+};
+days.forEach((button, index) => {
+  const today = index === 0 ? 'Today, ' : '';
+  const workout = plannedWorkouts[index] ? ', ' + plannedWorkouts[index] : '';
+  button.setAttribute('aria-label', today + dates[index] + workout);
+});
 
 document.querySelectorAll('.mast').forEach(mast => {
   mast.innerHTML = '<img class="logo" src="../../../../assets/discipline-logo.png" alt=""><span class="wordmark">Discipline</span><time datetime="2026-12-28">Mon, Dec 28</time>';
 });
 document.querySelectorAll('.tabs').forEach(tabs => {
-  [['Today','⌂'],['Schedule','▦'],['History','◷'],['Settings','⚙']].forEach(([label, icon]) => {
+  const destinations = tabs.dataset.tab === 'Home'
+    ? [['History', '◷'], ['Home', '⌂'], ['Settings', '⚙']]
+    : [['Today', '⌂'], ['Schedule', '▦'], ['History', '◷'], ['Settings', '⚙']];
+  destinations.forEach(([label, icon]) => {
     const tab = document.createElement('span');
-    if (label === tabs.dataset.tab) tab.className = 'active';
+    if (label === tabs.dataset.tab) {
+      tab.className = 'active';
+      tab.setAttribute('aria-current', 'page');
+    }
     tab.innerHTML = '<b aria-hidden="true">' + icon + '</b>' + label;
     tabs.append(tab);
   });
@@ -229,16 +273,18 @@ function cycle(direction) {
   showVariant(states[(states.indexOf(variant) + direction + states.length) % states.length]);
 }
 function renderDay() {
-  document.querySelector('#selected-date').textContent = dates[selectedDay];
-  document.querySelectorAll('[data-day]').forEach(button => button.setAttribute('aria-pressed', +button.dataset.day === selectedDay));
-  const workout = selectedDay === 0 ? 'Upper' : selectedDay === 2 ? 'Lower Body A' : '';
+  document.querySelector('#selected-date').textContent = selectedDay === 0 ? 'Today’s workouts' : dates[selectedDay];
+  days.forEach((button, index) => button.setAttribute('aria-pressed', index === selectedDay));
+  const workout = plannedWorkouts[selectedDay];
   if (!workout) {
-    document.querySelector('#day-detail').innerHTML = '<h3>No routine due</h3><p>You can still start a blank workout.</p>';
+    document.querySelector('#day-detail').innerHTML = '<h4>No workout planned</h4>';
     return;
   }
-  const resume = selectedDay === 0 && appState === 'resume';
-  const detail = resume ? 'In progress · 2 sets logged' : (selectedDay === 0 ? '5 exercises' : '4 exercises');
-  document.querySelector('#day-detail').innerHTML = '<h3>' + workout + '</h3><p>' + detail + '</p><button class="action wide" data-workout="' + workout + '">' + (resume ? 'Resume workout' : 'Start workout') + '<span aria-hidden="true">→</span></button>';
+  const exampleCount = !appView && selectedDay === 0 && appState === 'resume' ? 2 : 0;
+  const count = loggedSetCounts.get(workout) ?? exampleCount;
+  const detail = count ? '<p>In progress · ' + count + (count === 1 ? ' set logged' : ' sets logged') + '</p>' : '';
+  const resume = count > 0;
+  document.querySelector('#day-detail').innerHTML = '<h4>' + workout + '</h4>' + detail + '<button class="action wide" data-workout="' + workout + '">' + (resume ? 'Resume workout' : 'Start workout') + '<span aria-hidden="true">→</span></button>';
 }
 function showState(state) {
   appState = state;
@@ -247,7 +293,8 @@ function showState(state) {
   renderDay();
 }
 function openLogger(workout) {
-  const entry = workout === 'Lower Body A' ? ['Back squat', '6', '85'] : workout === 'Upper' ? ['Bench press', '8', '60'] : ['Add an exercise', '', ''];
+  const entry = exerciseExamples[workout] ?? ['Add an exercise', '', ''];
+  logger.dataset.workout = workout;
   document.querySelector('#workout-name').textContent = workout;
   document.querySelector('#exercise-name').textContent = entry[0];
   document.querySelector('#previous-set').textContent = entry[1] ? 'Last workout · ' + entry[1] + ' reps at ' + entry[2] + ' kg' : 'Example set entry for a new exercise.';
@@ -265,7 +312,7 @@ document.addEventListener('click', event => {
   if (button.dataset.day) { selectedDay = +button.dataset.day; renderDay(); }
 });
 document.addEventListener('keydown', event => {
-  if (logger.open || /INPUT|TEXTAREA/.test(event.target.tagName) || event.target.isContentEditable) return;
+  if (appView || logger.open || /INPUT|TEXTAREA/.test(event.target.tagName) || event.target.isContentEditable) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') cycle(event.key === 'ArrowLeft' ? -1 : 1);
 });
 document.querySelector('#set-form').addEventListener('submit', event => {
@@ -273,6 +320,8 @@ document.querySelector('#set-form').addEventListener('submit', event => {
   if (+document.querySelector('#reps').value < 1) return;
   const load = document.querySelector('#weight').value;
   const loadLabel = Number(load.replace(',', '.')) ? ' at ' + load + ' kg' : ' · no added weight';
+  const workout = logger.dataset.workout;
+  loggedSetCounts.set(workout, (loggedSetCounts.get(workout) ?? 0) + 1);
   document.querySelector('#saved').textContent = 'Set logged in this demo · ' + document.querySelector('#reps').value + ' reps' + loadLabel;
   showState('resume');
 });

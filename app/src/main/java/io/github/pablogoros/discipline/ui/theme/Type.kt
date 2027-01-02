@@ -13,8 +13,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import io.github.pablogoros.discipline.R
 
-private val InstrumentSerif = FontFamily(Font(R.font.instrument_serif))
-
 @OptIn(ExperimentalTextApi::class)
 private val InstrumentSans = FontFamily(
     Font(
@@ -37,13 +35,12 @@ private val LineHeight = LineHeightStyle(
 private fun typeStyle(
     fontSize: TextUnit,
     lineHeight: TextUnit,
-    fontFamily: FontFamily = InstrumentSans,
     fontWeight: FontWeight = FontWeight.Normal,
     letterSpacing: TextUnit = 0.sp,
 ) = TextStyle(
     fontSize = fontSize,
     lineHeight = lineHeight,
-    fontFamily = fontFamily,
+    fontFamily = InstrumentSans,
     fontWeight = fontWeight,
     letterSpacing = letterSpacing,
     lineHeightStyle = LineHeight,
@@ -51,12 +48,12 @@ private fun typeStyle(
 )
 
 internal val DisciplineTypography = Typography(
-    displayLarge = typeStyle(57.sp, 64.sp, fontFamily = InstrumentSerif, letterSpacing = (-0.2).sp),
-    displayMedium = typeStyle(45.sp, 52.sp, fontFamily = InstrumentSerif),
-    displaySmall = typeStyle(36.sp, 44.sp, fontFamily = InstrumentSerif),
-    headlineLarge = typeStyle(32.sp, 40.sp, fontFamily = InstrumentSerif),
-    headlineMedium = typeStyle(28.sp, 36.sp, fontFamily = InstrumentSerif),
-    headlineSmall = typeStyle(24.sp, 32.sp, fontFamily = InstrumentSerif),
+    displayLarge = typeStyle(57.sp, 64.sp, letterSpacing = (-0.2).sp),
+    displayMedium = typeStyle(45.sp, 52.sp),
+    displaySmall = typeStyle(36.sp, 44.sp),
+    headlineLarge = typeStyle(32.sp, 40.sp),
+    headlineMedium = typeStyle(28.sp, 36.sp),
+    headlineSmall = typeStyle(24.sp, 32.sp),
     titleLarge = typeStyle(22.sp, 28.sp),
     titleMedium = typeStyle(16.sp, 24.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp),
     titleSmall = typeStyle(14.sp, 20.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),

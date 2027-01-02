@@ -2,11 +2,11 @@
 
 Use the [brand palette, typography, and original logo](../../branding.md) throughout the app. Keep the primary action clear on each screen, make saved workout numbers easy to scan, and place controls for logging within comfortable reach on a phone.
 
-The visual direction is clean and editorial. Use warm white and white surfaces, bold red actions, Instrument Serif for the main display headings, and Instrument Sans for workout data and controls. Give weights and reps large, aligned numerals, with the unit visible where it matters.
+Use warm white and white surfaces, bold red actions, and Instrument Sans throughout. Give weights and reps large, aligned numerals, with the unit visible where it matters.
 
 ## Home screen direction
 
-The functional first iteration uses the [week-first prototype](prototypes/home-comparison.html?variant=b). Open on the current week with today selected. The week strip marks days with planned workouts. Below it, show the selected date and its workouts with a direct start action. Show a blank workout action on any date. Keep an in-progress workout easy to resume even when a different day is selected. The owner wants a separate home design pass after trying this baseline, so its detailed visual changes stay open.
+The functional first iteration uses the [week-first prototype](prototypes/home-comparison.html?view=app). Home is the schedule and opens on the current week with today selected. The week strip marks days with planned workouts. Below it, show the selected date and its workouts with a direct start action. Show a blank workout action on any date. Keep an in-progress workout easy to resume even when a different day is selected. The owner wants a separate home design pass after trying this baseline, so its detailed visual changes stay open.
 
 ## Phone interaction baseline
 
